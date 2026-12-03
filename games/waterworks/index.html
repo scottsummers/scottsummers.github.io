@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterworks · Scott Summers</title>
+<meta name="description" content="Waterworks: turn the pipes so water from the spring reaches every garden with no leaks. A pipe-rotation puzzle with four sizes, a daily puzzle, hints and best times. Works offline, no sign-in.">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23463820'/%3E%3Cpath d='M16 0v16H32M16 16v16' stroke='%2394a3b8' stroke-width='9' fill='none'/%3E%3Cpath d='M16 0v16H32M16 16v16' stroke='%2338bdf8' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--acc:#38bdf8;--acc2:#2dd4bf}
+:root{--bg:#07080f;--text:#eef0f7;--muted:#a9b0c6;--faint:#7d859e;--line:rgba(255,255,255,.10);--line-hi:rgba(255,255,255,.22);--glass:rgba(255,255,255,.05);--font:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;--acc-glow:color-mix(in srgb,var(--acc) 26%,transparent);--acc2-glow:color-mix(in srgb,var(--acc2) 22%,transparent)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 12% -12%,var(--acc-glow),transparent 62%),radial-gradient(800px 600px at 105% 110%,var(--acc2-glow),transparent 60%),radial-gradient(1200px 700px at 50% -20%,#141a3a,var(--bg) 62%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.28;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 10%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 10%,#000 15%,transparent 75%)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top{max-width:1000px;margin:0 auto;padding:.9rem 1.2rem .6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line-hi);background:var(--glass);color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;transition:color .2s,background .2s}
+.home:hover{color:var(--text);background:rgba(255,255,255,.09)}
+.title{display:flex;align-items:center;gap:.6rem;margin:0;flex:1;min-width:0;font:800 clamp(1.25rem,3vw,1.7rem)/1.1 var(--font);letter-spacing:-.03em}
+.title i{flex:none;width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 18px var(--acc)}
+.title .sub{font-weight:600;font-size:.62em;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.actions{display:flex;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line-hi);background:var(--glass);font-weight:600;font-size:.93rem;line-height:1.2;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#0a0b14;border-color:transparent;background:linear-gradient(110deg,var(--acc),var(--acc2));box-shadow:0 10px 26px -12px var(--acc)}
+.btn.primary:hover{box-shadow:0 14px 32px -12px var(--acc);filter:brightness(1.06)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.wrap{max-width:1000px;margin:0 auto;padding:.4rem 1.2rem 2.5rem}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -30px rgba(0,0,0,.8)}
+.seg{display:inline-flex;padding:.25rem;gap:.2rem;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.seg button{border:0;background:transparent;padding:.45rem .85rem;border-radius:9px;color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap}
+.seg button[aria-pressed="true"]{color:#0a0b14;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+.seg button:not([aria-pressed="true"]):hover{color:var(--text);background:rgba(255,255,255,.07)}
+.muted{color:var(--muted)}
+.kbd{font:600 .74rem var(--mono);padding:.08rem .4rem;border-radius:6px;border:1px solid var(--line-hi);background:rgba(255,255,255,.06);color:var(--text)}
+.hint{margin:.9rem 0 0;color:var(--faint);font-size:.84rem;text-align:center}
+dialog{max-width:min(540px,calc(100vw - 2rem));padding:1.5rem 1.5rem 1.3rem;color:var(--text);border:1px solid var(--line-hi);border-radius:20px;background:linear-gradient(160deg,#171a2c,#0d0f1c);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03)}
+dialog::backdrop{background:rgba(4,5,12,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 .6rem;font:800 1.35rem var(--font);letter-spacing:-.02em}
+dialog h2 span{background:linear-gradient(110deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog ul{margin:.4rem 0 1.1rem;padding-left:1.15rem;color:var(--muted);font-size:.94rem}
+dialog li{margin:.32rem 0}
+dialog li b{color:var(--text)}
+dialog .btn{width:100%}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:1.4rem;z-index:30;transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s;padding:.7rem 1.1rem;border-radius:14px;border:1px solid var(--line-hi);background:rgba(16,18,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;box-shadow:0 16px 40px -16px rgba(0,0,0,.9);pointer-events:none;max-width:calc(100vw - 2rem);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:1rem;border-radius:18px;background:rgba(7,8,15,.76);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;animation:fade .3s both}
+.overlay[hidden]{display:none}
+.overlay h2{margin:0 0 .3rem;font:800 clamp(1.5rem,4vw,2.1rem) var(--font);letter-spacing:-.03em}
+.overlay .big{font:800 clamp(2.4rem,7vw,3.4rem)/1 var(--font);background:linear-gradient(110deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;margin:.3rem 0}
+.badge{display:inline-block;margin:.3rem 0 .6rem;padding:.2rem .7rem;border-radius:999px;font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#0a0b14;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.1rem;align-items:start}
+.stage{position:relative;padding:1rem;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bar{width:100%;max-width:600px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.55rem;align-items:center;margin-bottom:.8rem}
+.pill{display:flex;flex-direction:column;align-items:center;padding:.35rem .7rem;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);min-width:108px;text-align:center}
+.pill b{font:750 .86rem var(--font);white-space:nowrap}
+.pill small{font:600 .68rem var(--mono);color:var(--faint);white-space:nowrap}
+.pill.again{border-color:rgba(255,210,63,.55);animation:pop .4s}.pill.again small{color:#ffd23f}
+@keyframes pop{40%{transform:scale(1.08)}}
+.under{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;color:var(--muted);font-size:.9rem;min-height:1.6rem}
+.side{display:flex;flex-direction:column;gap:1rem}
+.panel{padding:1rem}
+.panel h3{margin:0 0 .7rem;font:750 .95rem var(--font)}
+.opt{margin:0 0 .75rem}
+.opt label{display:block;font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:.3rem}
+.opt .seg{flex-wrap:wrap}
+.opt .seg button{padding:.45rem .75rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:0;padding:0}
+.stat{margin:0;padding:.5rem .7rem;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.035);min-width:0}
+.stat dt{font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.stat dd{margin:.1rem 0 0;font:750 1.2rem/1.2 var(--font);font-variant-numeric:tabular-nums}
+.stat.hi dd{color:var(--acc)}
+.small{font-size:.82rem;color:var(--muted);margin:.6rem 0 0;line-height:1.45}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.side{display:contents}}
+.bar{max-width:600px}
+.bar .info{display:flex;align-items:center;gap:.55rem;padding:.45rem .7rem;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);min-width:0}
+.bar .info.r{flex-direction:row-reverse;text-align:right}
+.bar .info .sw{flex:none;min-width:42px;height:42px;padding:0 .35rem;border-radius:11px;display:grid;place-items:center;font:800 1.1rem/1 var(--font);font-variant-numeric:tabular-nums;color:#06202b;background:linear-gradient(140deg,#7dd3fc,#38bdf8)}
+.bar .info.r .sw{background:linear-gradient(140deg,#99f6e4,#2dd4bf)}
+.bar .info .meta{min-width:0;line-height:1.15}
+.bar .info .nm{display:block;font:800 .95rem var(--font);white-space:nowrap}
+.bar .info .role{display:block;font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.pill.win{border-color:rgba(45,212,191,.7);box-shadow:0 0 24px -8px rgba(45,212,191,.8)}
+.board-wrap{position:relative;width:100%;max-width:560px}
+.pboard{--n:7;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;padding:clamp(6px,1.6vw,12px);border-radius:clamp(14px,3vw,22px);background:linear-gradient(160deg,#2b2417,#1a150d);border:1px solid rgba(253,224,71,.18);box-shadow:inset 0 2px 0 rgba(255,255,255,.05),0 24px 50px -28px rgba(0,0,0,.9);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tile{position:relative;aspect-ratio:1;width:100%;padding:0;border:0;margin:0;background:radial-gradient(circle at 50% 45%,#5b4a2c,#463820 85%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.tile:hover{background:radial-gradient(circle at 50% 45%,#6b5734,#4f3f24 85%)}
+.tile.locked{background:radial-gradient(circle at 50% 45%,#3b3222,#2c2518 85%);cursor:default}
+.tile.locked::before{content:"";position:absolute;right:6%;top:6%;width:14%;height:14%;border-radius:3px;background:#94a3b8;opacity:.7;z-index:3}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:-3px;z-index:4}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .16s ease-out}
+.tile .pipe{stroke:#94a3b8;transition:stroke .25s}
+.tile .pipe-in{stroke:#64748b;transition:stroke .25s}
+.tile.wet .pipe{stroke:#0ea5e9}
+.tile.wet .pipe-in{stroke:#7dd3fc}
+.tile .ico{position:absolute;inset:0;pointer-events:none;z-index:2}
+.tile .ico svg{transition:none}
+.tile.leaf .bud{fill:#78716c;transition:fill .25s}
+.tile.leaf.wet .bud{fill:#4ade80}
+.tile.leaf .petal{fill:#a8a29e;opacity:.0;transition:opacity .3s,fill .3s}
+.tile.leaf.wet .petal{fill:#facc15;opacity:1}
+.tile.hinted{animation:hintp .9s ease 2}
+@keyframes hintp{50%{box-shadow:inset 0 0 0 3px #facc15}}
+.pboard.won .tile .pipe-in{stroke:#bae6fd}
+.pboard.won{border-color:rgba(45,212,191,.55);box-shadow:0 0 40px -10px rgba(45,212,191,.6)}
+.under .btn{font-size:.88rem}
+.under .btn[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:rgba(56,189,248,.12)}
+.stars{font-size:2rem;letter-spacing:.2rem;margin:.2rem 0;color:#facc15}
+.stars .off{color:rgba(255,255,255,.18)}
+@media (max-width:640px){
+  .top{padding:.7rem .9rem .4rem;gap:.55rem}
+  .title{order:-1;flex-basis:100%}
+  .actions{margin-left:auto}
+  .wrap{padding:.3rem .9rem 2rem}
+  .btn{padding:.55rem .8rem;font-size:.88rem}
+  .stage{padding:.6rem .45rem}.panel{padding:.75rem}
+  .bar{gap:.4rem}
+  .bar .info{padding:.35rem;gap:.35rem}.bar .info .sw{min-width:34px;height:34px;font-size:.9rem;border-radius:8px}
+  .bar .info .nm{font-size:.8rem}.bar .info .role{font-size:.64rem}
+  .pill{min-width:0;max-width:7rem;padding:.3rem .45rem}.pill b{font-size:.8rem;white-space:normal;line-height:1.15}.pill small{white-space:normal}
+  .opt .seg button{padding:.36rem .55rem}
+}
+@media (max-width:380px){.bar{gap:.3rem}.bar .info{padding:.3rem;gap:.3rem}.bar .info .sw{min-width:30px;height:30px}.pill{padding:.3rem .35rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/" aria-label="Back to scottsummers.github.io">← Home</a>
+  <h1 class="title"><i aria-hidden="true"></i>Waterworks <span class="sub">Turn the pipes</span></h1>
+  <div class="actions">
+    <button class="btn" id="helpBtn" type="button">How to play</button>
+    <button class="btn" id="newBtn" type="button">New puzzle</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <section class="stage glass" aria-label="Waterworks">
+      <div class="bar" id="bar">
+        <div class="info"><div class="sw" id="gardens">0/0</div><div class="meta"><span class="nm">Gardens</span><span class="role">watered</span></div></div>
+        <div class="pill" id="pill" aria-live="polite"><b id="pillTxt">Normal · 7×7</b><small id="pillSub">tap a pipe to turn it</small></div>
+        <div class="info r"><div class="sw" id="moves">0</div><div class="meta"><span class="nm">Turns</span><span class="role" id="parTxt">par 0</span></div></div>
+      </div>
+      <div class="board-wrap">
+        <div class="pboard" id="board" role="grid" aria-label="Pipe grid"></div>
+        <div class="overlay" id="ov" hidden>
+          <div>
+            <div class="badge" id="ovBadge">Solved</div>
+            <h2 id="ovTitle">All gardens watered!</h2>
+            <div class="stars" id="ovStars" aria-label="3 stars">★★★</div>
+            <p class="muted" id="ovText" style="max-width:22rem;margin:.4rem auto 1rem"></p>
+            <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+              <button class="btn primary" id="againBtn" type="button">Next puzzle →</button>
+              <button class="btn" id="peekBtn" type="button">See the pipes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="under" id="under"><button class="btn" id="undoBtn" type="button">↶ Undo</button><button class="btn" id="lockBtn" type="button" aria-pressed="false">🔒 Lock mode: off</button><button class="btn" id="hintBtn" type="button">💡 Hint</button></div>
+    </section>
+
+    <aside class="side">
+      <section class="panel glass p-opts">
+        <h3>Setup</h3>
+        <div class="opt"><label>Size</label><div class="seg" role="group" aria-label="Size" id="sizeSeg"><button type="button" data-v="5">Easy 5×5</button><button type="button" data-v="7">Normal 7×7</button><button type="button" data-v="9">Hard 9×9</button><button type="button" data-v="11">Expert 11×11</button></div></div>
+        <div class="opt"><label>Puzzle</label><div class="seg" role="group" aria-label="Puzzle type" id="modeSeg"><button type="button" data-v="random">New every time</button><button type="button" data-v="daily">Daily puzzle</button></div></div>
+        <p class="small">Changing size or puzzle type starts a new puzzle. Your progress on the current puzzle isn't saved.</p>
+      </section>
+      <section class="panel glass p-stats">
+        <h3 id="recTitle">Records · Normal 7×7</h3>
+        <dl class="stats">
+          <div class="stat hi"><dt>Time</dt><dd id="timeTxt">0:00</dd></div>
+          <div class="stat"><dt>Best</dt><dd id="bestTxt">–</dd></div>
+          <div class="stat"><dt>Solved</dt><dd id="solvedTxt">0</dd></div>
+        </dl>
+        <p class="small"><b style="color:var(--text)">Tip:</b> start at the edges and corners. A pipe on the border can't point off the board, and a straight pipe in a corner is impossible, so those tiles often have only one way to fit. Lock them once you're sure.</p>
+      </section>
+    </aside>
+  </div>
+  <p class="hint">Tap or click a pipe to turn it · Right-click or Lock mode to lock a tile · Keys: arrows move, <span class="kbd">Space</span> turn, <span class="kbd">L</span> lock, <span class="kbd">U</span> undo, <span class="kbd">H</span> hint, <span class="kbd">N</span> new</p>
+</main>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">How to play <span>Waterworks</span></h2>
+  <ul>
+    <li>The pipes are all twisted around. <b>Tap a pipe to turn it</b> a quarter turn.</li>
+    <li>Water flows from the <b>blue spring</b>. Every pipe connected to it fills up blue.</li>
+    <li>Get water to <b>every garden</b> so the flowers bloom.</li>
+    <li>You win when <b>every tile is full of water and no pipe leaks</b> (no open end pointing at the edge or at a wall).</li>
+    <li><b>Lock</b> a tile you're sure about (right-click, or turn on Lock mode and tap) so you can't bump it by mistake.</li>
+    <li>Finish in <b>par turns or fewer for 3 stars</b>. Hints turn one tile the right way for you.</li>
+  </ul>
+  <button class="btn primary" data-close type="button">Got it, let's play</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function openHelp(){var d=$('#help');if(d.open)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
+function closeHelp(){var d=$('#help');if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
+function helpOpen(){var d=$('#help');return d&&d.open}
+function setupHelp(key){$('#helpBtn').addEventListener('click',openHelp);$('#help [data-close]').addEventListener('click',closeHelp);$('#help').addEventListener('click',function(e){if(e.target===this)closeHelp()});if(!store.get(key+':seenHelp',false)){store.set(key+':seenHelp',true);openHelp()}}
+var _tt;function toast(m,ms){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show')},ms||1800)}
+
+var KEY='waterworks';
+var NAMES={5:'Easy',7:'Normal',9:'Hard',11:'Expert'};
+// bits: up=1 right=2 down=4 left=8
+var DIRS=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];
+var opts={size:store.get(KEY+':size',7),mode:store.get(KEY+':mode','random')};
+if(!NAMES[opts.size])opts.size=7;
+var G=null,els=[],lockMode=false,focusIdx=0,timer=null;
+
+function rot(m){return ((m<<1)&15)|(m>>3)}
+function rotN(m,k){k=((k%4)+4)%4;while(k--)m=rot(m);return m}
+function bits(m){return (m&1)+(m>>1&1)+(m>>2&1)+(m>>3&1)}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+
+// ---- puzzle generator: random spanning tree from the spring ----
+function generate(n,rnd){
+  var N=n*n,sol=new Array(N).fill(0),inT=new Array(N).fill(false),src=Math.floor(n/2)*n+Math.floor(n/2),front=[];
+  function addF(i){var x=i%n,y=(i/n)|0;for(var d=0;d<4;d++){var nx=x+DIRS[d][0],ny=y+DIRS[d][1];if(nx>=0&&ny>=0&&nx<n&&ny<n&&!inT[ny*n+nx])front.push([i,ny*n+nx,d])}}
+  inT[src]=true;addF(src);
+  while(front.length){
+    var k=(rnd()*front.length)|0,tries=0;
+    // keep crosses and big junctions rare so the puzzle has more to think about
+    while(tries<6&&front.length>1){var f=front[k],deg=bits(sol[f[0]]);if(inT[f[1]]||deg<2||(deg===2&&rnd()<.45)||rnd()<.12)break;k=(rnd()*front.length)|0;tries++}
+    var e=front[k];front[k]=front[front.length-1];front.pop();
+    if(inT[e[1]])continue;
+    sol[e[0]]|=DIRS[e[2]][2];sol[e[1]]|=DIRS[e[2]][3];inT[e[1]]=true;addF(e[1]);
+  }
+  return {sol:sol,src:src};
+}
+function period(m){return rot(m)===m?1:rotN(m,2)===m?2:4}
+function stepsToSolve(t){var p=period(t.base),r=((t.r%p)+p)%p;return r===0?0:p-r}
+function newPuzzle(){
+  var n=opts.size,seed=opts.mode==='daily'?hashStr('ww:'+today()+':'+n):(Math.random()*4294967296)>>>0;
+  var rnd=mulberry(seed),g=generate(n,rnd),tiles=[];
+  for(var i=0;i<n*n;i++)tiles.push({base:g.sol[i],r:0,turns:0,lock:false});
+  var tries=0;
+  do{for(var j=0;j<tiles.length;j++){var r=(rnd()*4)|0;tiles[j].r=r;tiles[j].turns=r}tries++}while(tries<20&&(flow(tiles,n,g.src).solved));
+  var par=0;for(var q=0;q<tiles.length;q++)par+=stepsToSolve(tiles[q]);
+  G={n:n,src:g.src,tiles:tiles,moves:0,hints:0,par:par,undo:[],start:0,elapsed:0,done:false,daily:opts.mode==='daily'};
+  stopTimer();build();update();$('#ov').hidden=true;
+}
+function mask(t){return rotN(t.base,t.r)}
+function flow(tiles,n,src){
+  var wet=new Array(n*n).fill(false),q=[src],leaks=0,count=0;wet[src]=true;
+  while(q.length){
+    var i=q.shift(),x=i%n,y=(i/n)|0,m=rotN(tiles[i].base,tiles[i].r);count++;
+    for(var d=0;d<4;d++){if(!(m&DIRS[d][2]))continue;var nx=x+DIRS[d][0],ny=y+DIRS[d][1];
+      if(nx<0||ny<0||nx>=n||ny>=n){leaks++;continue}
+      var j=ny*n+nx,mj=rotN(tiles[j].base,tiles[j].r);
+      if(!(mj&DIRS[d][3])){leaks++;continue}
+      if(!wet[j]){wet[j]=true;q.push(j)}}
+  }
+  return {wet:wet,leaks:leaks,solved:count===n*n&&leaks===0};
+}
+
+// ---- drawing ----
+var SVGNS='http://www.w3.org/2000/svg';
+var ARM=['M50 50V-2','M50 50H102','M50 50V102','M50 50H-2'];
+function pipeSVG(m){
+  var d='';for(var k=0;k<4;k++)if(m&DIRS[k][2])d+=ARM[k];
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><path class="pipe" d="'+d+'" stroke-width="30" fill="none"/>'+(bits(m)>1?'<circle class="pipe" cx="50" cy="50" r="0.1" stroke-width="30" stroke-linecap="round"/>':'')+'<path class="pipe-in" d="'+d+'" stroke-width="13" fill="none"/>'+(bits(m)>1?'<circle class="pipe-in" cx="50" cy="50" r="0.1" stroke-width="13" stroke-linecap="round"/>':'')+'</svg>';
+}
+var SRC_ICO='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="25" fill="#075985" stroke="#7dd3fc" stroke-width="5"/><path d="M50 32c8 10 11 15 11 21a11 11 0 0 1-22 0c0-6 3-11 11-21Z" fill="#e0f2fe"/></svg>';
+var LEAF_ICO='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="24" fill="#3f2d16" stroke="#1c1408" stroke-width="4"/><g class="petal"><circle cx="50" cy="38" r="8"/><circle cx="61.4" cy="46.3" r="8"/><circle cx="57" cy="59.7" r="8"/><circle cx="43" cy="59.7" r="8"/><circle cx="38.6" cy="46.3" r="8"/></g><circle class="bud" cx="50" cy="50" r="8"/></svg>';
+function build(){
+  var b=$('#board'),n=G.n;b.innerHTML='';b.style.setProperty('--n',n);b.classList.remove('won');els=[];
+  b.setAttribute('aria-label','Pipe grid, '+n+' by '+n);
+  for(var i=0;i<n*n;i++){
+    var t=G.tiles[i],el=document.createElement('button');el.type='button';el.className='tile';el.setAttribute('role','gridcell');el.dataset.i=i;el.tabIndex=i===0?0:-1;
+    el.innerHTML=pipeSVG(t.base)+(i===G.src?'<span class="ico">'+SRC_ICO+'</span>':bits(t.base)===1?'<span class="ico">'+LEAF_ICO+'</span>':'');
+    if(i===G.src)el.classList.add('src');else if(bits(t.base)===1)el.classList.add('leaf');
+    b.appendChild(el);els.push(el);
+  }
+  focusIdx=0;
+  for(var j=0;j<els.length;j++)paintTile(j,true);
+}
+function paintTile(i,instant){
+  var el=els[i],t=G.tiles[i],s=el.firstChild;
+  if(instant){s.style.transition='none';s.style.transform='rotate('+t.turns*90+'deg)';s.getBoundingClientRect();s.style.transition=''}
+  else s.style.transform='rotate('+t.turns*90+'deg)';
+  el.classList.toggle('locked',t.lock);
+  el.setAttribute('aria-label',(i===G.src?'Spring':bits(t.base)===1?'Garden':'Pipe')+', row '+(((i/G.n)|0)+1)+' column '+(i%G.n+1)+(t.lock?', locked':''));
+}
+function update(){
+  var f=flow(G.tiles,G.n,G.src),leaves=0,wetLeaves=0;
+  for(var i=0;i<els.length;i++){els[i].classList.toggle('wet',f.wet[i]);if(bits(G.tiles[i].base)===1&&i!==G.src){leaves++;if(f.wet[i])wetLeaves++}}
+  $('#gardens').textContent=wetLeaves+'/'+leaves;
+  $('#moves').textContent=G.moves;
+  $('#parTxt').textContent='par '+G.par;
+  $('#pillTxt').textContent=(G.daily?'Daily · ':'')+NAMES[G.n]+' · '+G.n+'×'+G.n;
+  $('#pillSub').textContent=G.done?'solved!':G.moves===0?'tap a pipe to turn it':f.leaks?f.leaks+' leak'+(f.leaks===1?'':'s')+' in the water':'keep going';
+  $('#pill').classList.toggle('win',G.done);
+  $('#undoBtn').disabled=!G.undo.length||G.done;
+  $('#hintBtn').disabled=G.done;
+  $('#recTitle').textContent='Records · '+NAMES[G.n]+' '+G.n+'×'+G.n;
+  var best=store.get(KEY+':best:'+G.n,null);$('#bestTxt').textContent=best==null?'–':fmt(best);
+  $('#solvedTxt').textContent=store.get(KEY+':solved:'+G.n,0);
+  showTime();
+  if(f.solved&&!G.done)win();
+}
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function nowMs(){return G.start?G.elapsed+(Date.now()-G.start):G.elapsed}
+function showTime(){$('#timeTxt').textContent=fmt(nowMs())}
+function startTimer(){if(G.start||G.done)return;G.start=Date.now();timer=setInterval(showTime,500)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}if(G&&G.start){G.elapsed+=Date.now()-G.start;G.start=0}}
+
+// ---- actions ----
+function turn(i,dir){
+  if(!G||G.done)return;var t=G.tiles[i];
+  if(t.lock){toast('That tile is locked. Unlock it first.');return}
+  startTimer();
+  G.undo.push({i:i,r:t.r,turns:t.turns,lock:t.lock,moves:G.moves});
+  t.r=(t.r+dir+4)%4;t.turns+=dir;G.moves++;
+  paintTile(i);update();
+}
+function toggleLock(i){
+  if(!G||G.done)return;var t=G.tiles[i];
+  G.undo.push({i:i,r:t.r,turns:t.turns,lock:t.lock,moves:G.moves});
+  t.lock=!t.lock;paintTile(i);update();
+}
+function undo(){
+  if(!G||G.done||!G.undo.length)return;var u=G.undo.pop(),t=G.tiles[u.i];
+  t.r=u.r;t.turns=u.turns;t.lock=u.lock;G.moves=u.moves;paintTile(u.i);update();
+}
+function hint(){
+  if(!G||G.done)return;
+  var f=flow(G.tiles,G.n,G.src),best=-1,score=-1;
+  for(var i=0;i<G.tiles.length;i++){
+    var t=G.tiles[i];if(mask(t)===t.base)continue;
+    var s=t.lock?50:0;
+    var x=i%G.n,y=(i/G.n)|0;for(var d=0;d<4;d++){var nx=x+DIRS[d][0],ny=y+DIRS[d][1];if(nx>=0&&ny>=0&&nx<G.n&&ny<G.n&&f.wet[ny*G.n+nx])s+=10}
+    s+=Math.random();
+    if(s>score){score=s;best=i}
+  }
+  if(best<0){toast('Everything is turned the right way. Check for locked tiles!');return}
+  startTimer();
+  var t2=G.tiles[best],k=stepsToSolve(t2);
+  G.undo.push({i:best,r:t2.r,turns:t2.turns,lock:t2.lock,moves:G.moves});
+  t2.r=(t2.r+k)%4;t2.turns+=k;t2.lock=true;G.hints++;
+  els[best].classList.remove('hinted');void els[best].offsetWidth;els[best].classList.add('hinted');
+  paintTile(best);update();
+  if(!G.done)toast('Hint: that tile is now turned the right way and locked.');
+}
+function win(){
+  G.done=true;stopTimer();
+  var ms=G.elapsed,stars=G.hints>0?(G.moves<=G.par*1.5?2:1):(G.moves<=G.par?3:G.moves<=Math.ceil(G.par*1.5)?2:1);
+  var bk=KEY+':best:'+G.n,best=store.get(bk,null),rec=false;
+  if(G.hints===0&&(best==null||ms<best)){store.set(bk,ms);rec=best!=null}
+  store.set(KEY+':solved:'+G.n,store.get(KEY+':solved:'+G.n,0)+1);
+  if(G.daily)store.set(KEY+':daily:'+today()+':'+G.n,true);
+  $('#board').classList.add('won');
+  $('#ovBadge').textContent=G.daily?'Daily puzzle solved':NAMES[G.n]+' '+G.n+'×'+G.n;
+  $('#ovTitle').textContent='All gardens watered!';
+  var st='';for(var s=0;s<3;s++)st+=s<stars?'★':'<span class="off">★</span>';
+  $('#ovStars').innerHTML=st;$('#ovStars').setAttribute('aria-label',stars+' of 3 stars');
+  $('#ovText').textContent='Solved in '+fmt(ms)+' with '+G.moves+' turn'+(G.moves===1?'':'s')+' (par '+G.par+')'+(G.hints?' and '+G.hints+' hint'+(G.hints===1?'':'s')+'.':'.')+(rec?' New best time!':'')+(stars<3&&!G.hints?' Match par for 3 stars.':'');
+  $('#againBtn').textContent=G.daily?'Random puzzle →':'Next puzzle →';
+  update();
+  setTimeout(function(){if(G.done)$('#ov').hidden=false},650);
+}
+
+// ---- input ----
+var lpTimer=null,lpFired=false;
+$('#board').addEventListener('click',function(e){
+  var el=e.target.closest('.tile');if(!el)return;var i=+el.dataset.i;setFocus(i,false);
+  if(lpFired){lpFired=false;return}
+  if(lockMode)toggleLock(i);else turn(i,1);
+});
+$('#board').addEventListener('contextmenu',function(e){var el=e.target.closest('.tile');if(!el)return;e.preventDefault();if(lpFired)return;toggleLock(+el.dataset.i)});
+$('#board').addEventListener('touchstart',function(e){var el=e.target.closest('.tile');if(!el)return;lpFired=false;clearTimeout(lpTimer);lpTimer=setTimeout(function(){lpFired=true;toggleLock(+el.dataset.i);if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}},500)},{passive:true});
+['touchend','touchmove','touchcancel'].forEach(function(ev){$('#board').addEventListener(ev,function(){clearTimeout(lpTimer)},{passive:true})});
+function setFocus(i,move){els.forEach(function(el,k){el.tabIndex=k===i?0:-1});focusIdx=i;if(move)els[i].focus()}
+document.addEventListener('keydown',function(e){
+  if(helpOpen()||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=e.key.toLowerCase(),inBoard=document.activeElement&&document.activeElement.classList.contains('tile');
+  if(k==='u'){undo();return}
+  if(k==='h'){hint();return}
+  if(k==='n'){newPuzzle();return}
+  if(!inBoard)return;
+  var n=G.n,x=focusIdx%n,y=(focusIdx/n)|0;
+  if(k==='arrowleft'&&x>0){setFocus(focusIdx-1,true);e.preventDefault()}
+  else if(k==='arrowright'&&x<n-1){setFocus(focusIdx+1,true);e.preventDefault()}
+  else if(k==='arrowup'&&y>0){setFocus(focusIdx-n,true);e.preventDefault()}
+  else if(k==='arrowdown'&&y<n-1){setFocus(focusIdx+n,true);e.preventDefault()}
+  else if(k===' '||k==='enter'){e.preventDefault();turn(focusIdx,e.shiftKey?-1:1)}
+  else if(k==='l'){toggleLock(focusIdx)}
+});
+$('#undoBtn').addEventListener('click',undo);
+$('#hintBtn').addEventListener('click',hint);
+$('#newBtn').addEventListener('click',newPuzzle);
+$('#lockBtn').addEventListener('click',function(){lockMode=!lockMode;this.setAttribute('aria-pressed',lockMode);this.textContent='🔒 Lock mode: '+(lockMode?'on':'off')});
+$('#againBtn').addEventListener('click',function(){if(G.daily){opts.mode='random';store.set(KEY+':mode','random');syncSegs()}newPuzzle()});
+$('#peekBtn').addEventListener('click',function(){$('#ov').hidden=true});
+function syncSegs(){
+  $$('#sizeSeg button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.v===opts.size)});
+  $$('#modeSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===opts.mode)});
+}
+$('#sizeSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;opts.size=+b.dataset.v;store.set(KEY+':size',opts.size);syncSegs();newPuzzle()});
+$('#modeSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;opts.mode=b.dataset.v;store.set(KEY+':mode',opts.mode);syncSegs();newPuzzle();if(opts.mode==='daily'&&store.get(KEY+':daily:'+today()+':'+opts.size,false))toast('You already solved today\'s '+NAMES[opts.size]+' puzzle. Try another size!',2600)});
+document.addEventListener('visibilitychange',function(){if(!G||G.done)return;if(document.hidden)stopTimer();else if(G.moves>0)startTimer()});
+
+// read-only peek for automated tests
+window.__waterworks={state:function(){return G?{n:G.n,src:G.src,done:G.done,moves:G.moves,par:G.par,hints:G.hints,tiles:G.tiles.map(function(t){return {base:t.base,r:t.r,lock:t.lock,need:stepsToSolve(t)}})}:null}};
+
+syncSegs();
+newPuzzle();
+setupHelp(KEY);
+</script>
+</body>
+</html>
