@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirement Presentations · Scouting · Scott Summers</title>
+  <meta name="description" content="Slide presentations for the Tenderfoot, Second Class and First Class requirements, organized by skill area. Free to open on a projector or phone. An unofficial resource page.">
+  <meta name="theme-color" content="#07080f">
+  <meta property="og:title" content="Requirement Presentations · Scouting">
+  <meta property="og:description" content="Slide presentations for the Tenderfoot, Second Class and First Class requirements, organized by skill area.">
+  <meta property="og:url" content="https://scottsummers.github.io/scouting/presentations/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://scottsummers.github.io/scouting/presentations/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../scouting.css">
+  <link rel="stylesheet" href="presentations.css">
+</head>
+<body class="scouting-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+    <span class="grid"></span><span class="grain"></span>
+  </div>
+
+  <div class="nav-wrap"><header class="nav">
+    <a class="brand" href="/" aria-label="Scott Summers, home">
+      <img src="../../assets/favicon.svg" alt="" width="28" height="28"><span>Scott Summers</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#games">Games</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/scouting/" aria-current="page">Scouting</a></li>
+        <li><a class="nav-gh" href="/scouting/">← Resources</a></li>
+      </ul>
+    </nav>
+  </header></div>
+
+  <main id="main">
+    <section class="sc-hero" aria-labelledby="rp-title">
+      <span class="sc-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21h8M7 12l3-3 2 2 4-4"/></g></svg>
+      </span>
+      <p class="kicker">Resources · Scouting</p>
+      <h1 id="rp-title" class="sc-h1">Requirement <span class="grad">presentations</span></h1>
+      <p class="tagline">Slide decks for the Tenderfoot, Second Class and First Class requirements, organized by skill area. Each deck puts the three ranks side by side, in rank order, with the official requirement text, teaching points, a demo or activity, and a sign-off check. They open in any browser, on a projector or a phone.</p>
+      <p class="sc-note">This is an unofficial resource page. It isn't affiliated with or endorsed by any scouting organization. Requirement text comes from the official Scouting America publications listed below.</p>
+      <div class="cta"><a class="btn primary" href="#decks">Pick a skill area</a><a class="btn ghost" href="#crosswalk">Find a requirement</a></div>
+    </section>
+
+    <section class="section" id="decks" aria-labelledby="decks-title">
+      <div class="section-head">
+        <p class="kicker">Decks</p>
+        <h2 id="decks-title">By skill area</h2>
+        <p class="lede">Arrow keys, space, or the on-screen buttons move through the slides. Press F for full screen and M for the slide list.</p>
+      </div>
+      <p class="sc-status" id="deck-status" aria-live="polite">Loading the decks…</p>
+      <ul class="cards rp-decks" id="deck-cards" role="list"></ul>
+    </section>
+
+    <section class="section" id="crosswalk" aria-labelledby="cw-title">
+      <div class="section-head">
+        <p class="kicker">Crosswalk</p>
+        <h2 id="cw-title">Where is each requirement taught?</h2>
+        <p class="lede">Every Tenderfoot, Second Class and First Class requirement is in exactly one deck. Pick a rank, then open the deck at that requirement's slide.</p>
+      </div>
+      <div class="sc-tools glass rp-tools" role="group" aria-label="Filter by rank">
+        <div class="sc-chips" id="rank-chips"></div>
+      </div>
+      <div class="rp-table-wrap glass">
+        <table class="rp-table" id="crosswalk-table">
+          <caption class="sr-only">Requirement crosswalk: rank, requirement number, and the deck that teaches it</caption>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Req.</th><th scope="col">Starts with</th><th scope="col">Deck</th></tr></thead>
+          <tbody id="crosswalk-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="src-title">
+      <div class="section-head">
+        <p class="kicker">Sources</p>
+        <h2 id="src-title">Official sources</h2>
+      </div>
+      <ul class="rp-sources" id="source-list" role="list"></ul>
+      <p class="sc-note">Handbook page references are left out of the requirement slides; footnotes are kept. Teaching points and activities are general ideas, not official requirements. Where the official sources word a requirement slightly differently, the slide says to verify it against the current Scouts BSA Requirements book. To add a deck, see the <a href="https://github.com/scottsummers/scottsummers.github.io/blob/main/scouting/presentations/README.md">README</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="yr">2026</span> Scott Summers · Unofficial scouting resource page</p>
+    <a href="/scouting/">← Back to scouting resources</a>
+  </footer>
+
+  <script src="engine/slides-model.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "slug": "cooking-fire-stoves",
+  "category": "cooking",
+  "title": "Cooking, Fire & Stoves",
+  "tagline": "Camp meals, cleanup, fires, stoves, menus, and food safety.",
+  "lessons": [
+    {
+      "id": "share",
+      "title": "Sharing meals and cleanup as a patrol",
+      "reqs": ["TF-2a", "TF-2b", "TF-2c"],
+      "teach": [
+        "Every patrol member helps with meals and cleanup: a rotating duty roster keeps it fair and quick.",
+        "Wash in order: scrape food into the trash, wash in hot soapy water, rinse, then sanitize. Let items air dry on a clean surface.",
+        "Strain wash water and dispose of it where your site and area rules allow. Do not rinse dishes in streams or lakes.",
+        "Eating together builds patrol spirit: it is a time for planning, stories, and checking on each other."
+      ],
+      "activity": [
+        "Three-bucket wash demo: set up wash, rinse, and sanitize stations and have each Scout clean a dirty pot and cup.",
+        "Patrol discussion: what happens to the patrol when one person does all the cooking and cleaning?"
+      ],
+      "check": [
+        "Did the Scout help prepare a meal on a campout (Tenderfoot 2a)?",
+        "Can the Scout explain why every patrol member should share the work (2a) and why to eat together (2c)?",
+        "Did the Scout demonstrate a safe way to clean cooking and eating items on a campout (2b)?"
+      ]
+    },
+    {
+      "id": "fire-when",
+      "title": "When to use a fire, and when not to",
+      "reqs": ["SC-2a"],
+      "teach": [
+        "Fire is a tool, not a toy. Ask: Is a fire allowed? Is it needed? Is it safe in today's conditions?",
+        "Fire restrictions, dry and windy weather, and campsite rules can mean no fire at all. A stove may be the better choice.",
+        "Fires leave marks. Think about wood supply, the impact on the site, and the alternatives."
+      ],
+      "activity": [
+        "Scenario cards: dry grass and wind, a rainy night, an established fire ring in a busy camp, a fire ban. Is a fire appropriate? Why?",
+        "Compare the cost, time, and impact of cooking on a fire versus a stove."
+      ],
+      "check": [
+        "Can the Scout explain when a fire is appropriate and when it is not?",
+        "Does the Scout mention rules, weather, safety, and impact on the site?"
+      ]
+    },
+    {
+      "id": "fire-build",
+      "title": "Preparing wood and building a fire",
+      "reqs": ["SC-2b", "SC-2c"],
+      "teach": [
+        "Sort fuel into tinder (fine and dry), kindling (pencil-sized and smaller), and fuel wood (larger). Keep everything dry and gather before lighting.",
+        "Use a knife, saw, or axe safely: clear a circle, keep the blade away from your body, and pass tools handle-first.",
+        "Build with a plan: tinder in the center, kindling leaned or stacked, fuel wood added as the fire grows. Keep water and a shovel close by.",
+        "Put it out when done: let it burn down, spread and soak the ashes, stir, and feel for heat before leaving. Dispose of ashes and charred remains properly.",
+        "Use a minimum-impact method and an approved location and time. Follow any local fire restrictions."
+      ],
+      "safety": "Learn safe handling for the knife, saw, and axe before you use them, and follow the Guide to Safe Scouting and your leader's instructions around tools and fire.",
+      "activity": [
+        "Fuel sort: give the patrol a pile of wood, bark, and leaves; they sort into tinder, kindling, and fuel wood.",
+        "With a leader at an approved fire ring (or a mound fire or fire pan), each Scout builds, lights, tends, and extinguishes a small fire, timing the two-minute burn."
+      ],
+      "check": [
+        "Did the Scout prepare tinder, kindling, and fuel wood safely with a pocketknife (and a saw or axe if needed)?",
+        "Did the Scout build and light the fire, let it burn safely for at least two minutes, and put it out with minimal impact?",
+        "Were the ashes and any charred remains disposed of properly?"
+      ]
+    },
+    {
+      "id": "stoves",
+      "title": "Lightweight and propane stoves",
+      "reqs": ["SC-2d"],
+      "teach": [
+        "Lightweight (backpacking) stoves suit small groups and travel: compact, fast, and good where fires are not allowed. Propane stoves suit larger groups and car camping: stable, with more cooking space.",
+        "Set up on a flat, stable surface away from tents, dry grass, and overhanging branches. Keep fuel containers away from the flame.",
+        "Light the stove as the instructions say, and never leave it burning unattended. Let it cool before moving or packing.",
+        "Never use a stove inside a tent or enclosed space."
+      ],
+      "safety": "Check the Guide to Safe Scouting for current stove, fuel, and fire guidance, and have an adult leader present when lighting.",
+      "activity": [
+        "Stove stations: set up each type, then take turns lighting them under supervision and describing the safety steps aloud.",
+        "Pros and cons chart: when would you choose each stove?"
+      ],
+      "check": [
+        "Can the Scout explain when each type of stove is appropriate?",
+        "Did the Scout set up and light a stove, unless local fire restrictions prohibit it?",
+        "Can the Scout describe safety procedures for these stoves?"
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Planning menus, budgets, and gear",
+      "reqs": ["FC-2a", "FC-2b", "FC-2c"],
+      "teach": [
+        "Start with the activity: a hard hike needs more calories than a quiet weekend. Plan at least a breakfast, a lunch, and a dinner, with at least two meals cooked.",
+        "Use MyPlate or the current USDA nutritional model: balance grains, protein, fruits, vegetables, and dairy, and explain how it meets the needs of the trip.",
+        "Turn the menu into a shopping list: amounts for three or more youth, prices, and a total. Compare options to stay within budget.",
+        "List the pans, utensils, and gear needed to cook and serve each meal, so nothing gets left behind."
+      ],
+      "activity": [
+        "Menu-building workshop: patrols plan one weekend menu, calculate amounts for three or more people, and compare totals.",
+        "Gear match: for each menu item, list the pot, utensil, or stove it needs, and spot gaps."
+      ],
+      "check": [
+        "Did the Scout help plan a menu with breakfast, lunch, and dinner, at least two cooked meals, and explain the nutrition (2a)?",
+        "Is there a list showing budget and food amounts for three or more youth, and were the ingredients secured (2b)?",
+        "Did the Scout show the pans, utensils, and other gear needed (2c)?"
+      ]
+    },
+    {
+      "id": "cook",
+      "title": "Cooking the meals on a campout",
+      "reqs": ["SC-2e", "FC-2e"],
+      "teach": [
+        "Second Class: plan and cook one hot breakfast or lunch with good nutrition, and show how to transport, store, and prepare the food.",
+        "First Class: serve as cook for the planned breakfast, lunch, and dinner, supervise your assistants at the stove or fire, and supervise the cleanup.",
+        "Cooking lead jobs: read the plan, set times backward from mealtime, assign jobs, wash hands, and keep raw and ready foods apart.",
+        "Leadership matters as much as cooking: explain, delegate, check, and thank."
+      ],
+      "activity": [
+        "Practice a one-pot breakfast at a meeting or home with a leader nearby, then talk about timing and teamwork.",
+        "Role-play: the cook gives each assistant a clear job and checks in at the halfway point."
+      ],
+      "check": [
+        "Did the Scout cook a hot breakfast or lunch with foods chosen from MyPlate or the current USDA model and show how it was transported and stored (Second Class 2e)?",
+        "Did the Scout serve as cook for the planned meals, supervise assistants, and supervise cleanup (First Class 2e)?"
+      ]
+    },
+    {
+      "id": "food-safety",
+      "title": "Food safety and camp waste",
+      "reqs": ["FC-2d"],
+      "teach": [
+        "Keep cold foods cold and hot foods hot. Use a cooler with ice, keep it shaded, and pack raw meats on the bottom, sealed.",
+        "Wash hands, utensils, and surfaces before and after handling raw meat, eggs, and produce.",
+        "Cook meats to safe temperatures, use a thermometer, and discard leftovers that sat out too long.",
+        "Camp waste: pack out garbage, rinse and crush cans and containers, strain wash water, and keep food from animals."
+      ],
+      "activity": [
+        "Cooler-packing challenge: patrols pack a cooler for a weekend and explain their order.",
+        "Garbage station: set up a trash, recycle, and wastewater routine for a meal and walk it through."
+      ],
+      "check": [
+        "Did the Scout show safe handling and storage of fresh meats, dairy, eggs, vegetables, and other perishables?",
+        "Did the Scout show how to dispose of camp garbage, cans, plastic containers, waste water, and other rubbish?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" },
+    { "title": "Leave No Trace (Scouting America)", "url": "https://www.scouting.org/outdoor-programs/leave-no-trace/" },
+    { "title": "MyPlate (USDA)", "url": "https://www.myplate.gov/" }
+  ]
+}

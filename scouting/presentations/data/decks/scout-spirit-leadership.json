@@ -1,0 +1,108 @@
+{
+  "slug": "scout-spirit-leadership",
+  "category": "spirit",
+  "title": "Scout Spirit, Leadership & Advancement",
+  "tagline": "Teaching EDGE, living the Oath and Law, inviting others, and the Scoutmaster conference and board of review.",
+  "lessons": [
+    {
+      "id": "edge",
+      "title": "Teaching EDGE",
+      "reqs": ["TF-8"],
+      "teach": [
+        "EDGE stands for Explain, Demonstrate, Guide, Enable. It is Scouting's method for teaching a skill.",
+        "Explain: say what you will teach and why it matters. Demonstrate: show it while you talk. Guide: let the learner try with your help. Enable: let the learner do it on their own, and offer feedback.",
+        "Practice it by teaching a real skill, like the square knot, to another person.",
+        "Great teaching is patient, clear, and kind."
+      ],
+      "activity": [
+        "Pair up: one Scout teaches the square knot to another using all four EDGE steps, then they swap.",
+        "Observer role: a third Scout watches and notes where each step happened."
+      ],
+      "check": [
+        "Can the Scout describe each step of the Teaching EDGE method?",
+        "Did the Scout use Teaching EDGE to teach another person how to tie the square knot?"
+      ]
+    },
+    {
+      "id": "spirit",
+      "title": "Scout spirit",
+      "reqs": ["TF-9", "SC-10", "FC-11"],
+      "teach": [
+        "Scout spirit means living the Scout Oath and Scout Law in daily life, at home, at school, and in the troop.",
+        "At each rank, tell how you have done your duty to God and how you have lived four different points of the Scout Law. Each rank uses different points than the ranks before.",
+        "Use real stories: a time you were helpful, kind, or brave, and what you learned.",
+        "Duty to God can mean different things to different families. Respect each Scout's beliefs."
+      ],
+      "activity": [
+        "Scout Law storytelling: each Scout picks a point and tells a real example without naming others.",
+        "Make a Scout Law tracker with a place to record which points you have used for each rank."
+      ],
+      "check": [
+        "Can the Scout tell how they have done their duty to God and how they have lived four points of the Scout Law?",
+        "At Second Class, are they different from the points used for Tenderfoot, and at First Class, different from those used for previous ranks?"
+      ]
+    },
+    {
+      "id": "invite",
+      "title": "Inviting someone to join Scouting",
+      "reqs": ["FC-10"],
+      "teach": [
+        "Pick someone who is eligible to join Scouts BSA, or an inactive Scout, and tell them about your Scouting activities.",
+        "Invite them to an outing, activity, service project, or meeting. Share what you enjoy and what they might enjoy.",
+        "Give them information on how to join, or encourage the inactive Scout to come back.",
+        "Share your efforts with your Scoutmaster or other adult leader."
+      ],
+      "activity": [
+        "Practice your one-minute invite with a partner.",
+        "Plan a friend-friendly activity in the patrol, such as a game night or service morning."
+      ],
+      "check": [
+        "Did the Scout tell someone about their Scouting activities and invite them to something?",
+        "Did the Scout give information about how to join, or encourage the inactive Scout to become active?",
+        "Did the Scout share the effort with an adult leader?"
+      ]
+    },
+    {
+      "id": "sm-conference",
+      "title": "Scoutmaster conference",
+      "reqs": ["TF-10", "SC-11", "FC-12"],
+      "teach": [
+        "A Scoutmaster conference is a conversation, not a test. It is a time to talk about how you are doing, what you have learned, and your goals.",
+        "It happens while working toward the rank and after the earlier steps named in each requirement.",
+        "Come prepared with your handbook, a few stories about your experiences, and questions you want to ask.",
+        "Each rank has its own conference."
+      ],
+      "activity": [
+        "Practice conversation: pair up and ask each other what has been fun, hard, and surprising in Scouting.",
+        "Write down two goals and one question for your next conference."
+      ],
+      "check": [
+        "Did the Scout participate in a Scoutmaster conference while working toward the rank?",
+        "Was it held after the earlier step named in the requirement (Scout rank requirement 7 for Tenderfoot, Tenderfoot requirement 10 for Second Class, Second Class requirement 11 for First Class)?"
+      ]
+    },
+    {
+      "id": "bor",
+      "title": "Board of review",
+      "reqs": ["TF-11", "SC-12", "FC-13"],
+      "teach": [
+        "A board of review is a group of adults, committee members from your troop or unit, who talk with you about your experience. It is not a retest.",
+        "It is the last step toward a rank. The board checks that you have done the work and asks about your experience in Scouting.",
+        "Be on time, wear your uniform if your unit does, and answer honestly. It is fine to say you don't know.",
+        "Afterward, you learn the result and celebrate your progress."
+      ],
+      "activity": [
+        "Mock board: a small group of adults or older Scouts asks friendly questions about camping, service, and goals.",
+        "Make a list of what you are proud of and what you want to do next."
+      ],
+      "check": [
+        "Did the Scout successfully complete a board of review for the rank?",
+        "Does the Scout understand the board is a conversation, not a retest?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Teaching EDGE method (Scouting America)", "url": "https://www.scouting.org/wp-content/uploads/2019/01/Teaching-Edge-Method.pdf" },
+    { "title": "Advancement and Awards (Scouting America)", "url": "https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/" }
+  ]
+}
