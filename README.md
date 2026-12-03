@@ -8,7 +8,7 @@ This repo is a static GitHub Pages site. There is no build step.
 
 ## Games
 
-Seventeen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games.
+Eighteen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games.
 
 ### Featured
 
@@ -30,6 +30,7 @@ The drop log and rotation rules live in [`games/weekly-drops.md`](games/weekly-d
 - **[Snowman](https://scottsummers.github.io/games/snowman/)** (2026-11-12) — Guess the word before the snowman melts. Kid-friendly word lists, hints, and a 2-player mode.
 - **[Brick Breaker](https://scottsummers.github.io/games/brick-breaker/)** (2026-11-19) — Paddle-and-ball Breakout with stages, power-ups, and touch controls.
 - **[Reversi](https://scottsummers.github.io/games/reversi/)** (2026-11-26) — Classic Othello-rules disc-flipping board game, vs the computer (Easy, Normal, Hard) or a friend.
+- **[Waterworks](https://scottsummers.github.io/games/waterworks/)** (2026-12-03) — Pipe-rotation puzzle: turn the pipes so water from the spring reaches every garden with no leaks. Four sizes, a daily puzzle, hints and par turns.
 
 **Bonus games**
 
