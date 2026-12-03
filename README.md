@@ -55,6 +55,8 @@ Each game in this repo is a single self-contained HTML file (`games/<slug>/index
 
 [scottsummers.github.io/scouting](https://scottsummers.github.io/scouting/) is an unofficial library of briefs, presentations, handouts, and how-tos that scouts can open or download. Free to use, nothing to sign in to. It isn't affiliated with or endorsed by any scouting organization.
 
+**Requirement presentations:** [scottsummers.github.io/scouting/presentations](https://scottsummers.github.io/scouting/presentations/) has browser-based slide decks for the Tenderfoot, Second Class and First Class requirements, one deck per skill area, with a requirement crosswalk. They are plain HTML, CSS and JS driven by JSON files; see [`scouting/presentations/README.md`](scouting/presentations/README.md) for how to add or change a deck.
+
 Files live in `scouting/files/` and are listed in `scouting/resources.json`. See [`scouting/HOW_TO_ADD.md`](scouting/HOW_TO_ADD.md) for the format. Because the page is public and used by minors, resources stay generic: no troop numbers, names, photos, or places.
 
 ## Repo layout
@@ -66,6 +68,7 @@ chess/                 Featured chess game
 games/                 Browser games, one folder per title
   weekly-drops.md      Thursday drop log and rotation rules
 scouting/              Scouting resources page
+  presentations/       Requirement slide decks (engine + JSON data)
 ```
 
 The homepage also has a Projects section (Hadoop-era cluster tools, data pipelines, and the games' source) and a short list of the data-platform technologies I work with.

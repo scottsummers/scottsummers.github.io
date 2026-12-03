@@ -6,5 +6,15 @@
     { "id": "skills", "name": "Skills / How-tos", "blurb": "Step-by-step help for scout skills." },
     { "id": "links", "name": "Links", "blurb": "Useful pages elsewhere on the web." }
   ],
-  "resources": []
+  "resources": [
+    {
+      "title": "Requirement Presentations: Tenderfoot, Second Class and First Class",
+      "description": "Ten slide decks organized by skill area (camping, cooking, knots and tools, first aid, navigation, nature, aquatics, citizenship, fitness, Scout spirit). Each shows the official requirements in rank order with teaching points, an activity, and a sign-off check. Works on a projector or phone.",
+      "category": "presentations",
+      "type": "link",
+      "url": "https://scottsummers.github.io/scouting/presentations/",
+      "updated": "2026-12",
+      "tags": ["tenderfoot", "second class", "first class", "requirements", "slides", "advancement", "skills"]
+    }
+  ]
 }

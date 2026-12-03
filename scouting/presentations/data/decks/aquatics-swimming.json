@@ -1,0 +1,113 @@
+{
+  "slug": "aquatics-swimming",
+  "category": "aquatics",
+  "title": "Aquatics & Swimming",
+  "tagline": "Safe swimming, swim tests, rescues from shore, and safe time afloat.",
+  "safetyNote": "All swimming and boating activities must follow Safe Swim Defense and Safety Afloat. Slides never replace qualified supervision. See the Guide to Safe Scouting, Aquatics Safety.",
+  "lessons": [
+    {
+      "id": "ssd",
+      "title": "Safe swim precautions",
+      "reqs": ["SC-5a"],
+      "teach": [
+        "Scouting America uses Safe Swim Defense for all swimming activities. It has eight points: Qualified Supervision, Personal Health Review, Safe Area, Response Personnel, Lookout, Ability Groups, Buddy System, and Discipline.",
+        "Every swimmer needs a buddy, and the whole group needs a lookout and trained supervision. Swimmers stay in ability groups.",
+        "Know the rules for the swim area, and follow every instruction from the supervisor and lifeguards.",
+        "For the official wording of each point, read Safe Swim Defense in the Guide to Safe Scouting (Aquatics Safety) and take the training your leaders use."
+      ],
+      "safety": "Do not invent or relax swim rules. Safe Swim Defense is the standard; ask a trained leader.",
+      "activity": [
+        "Walk through a real or photo swim area and have patrols point out each of the eight points in action.",
+        "Buddy-board practice: set up a buddy check, recall signal, and a lookout rotation."
+      ],
+      "check": [
+        "Can the Scout tell what precautions must be taken for a safe swim?",
+        "Does the Scout's answer match Safe Swim Defense, not a made-up list?"
+      ]
+    },
+    {
+      "id": "tests",
+      "title": "Beginner and swimmer tests",
+      "reqs": ["SC-5b", "FC-6a"],
+      "teach": [
+        "The beginner test (Second Class) is written into the requirement: jump feetfirst into water over your head, level off, swim 25 feet on the surface, stop, turn sharply, resume swimming, and return to the start.",
+        "The Scouting America swimmer test (First Class) is a longer test. See the Swimming merit badge requirements for the details of the test.",
+        "Tests are done at a supervised swim area under Safe Swim Defense, with qualified people watching and a buddy.",
+        "Practice endurance and breathing comfort with a qualified instructor. Rest and float are part of safe swimming."
+      ],
+      "safety": "Tests happen only under qualified supervision at an approved swim area.",
+      "activity": [
+        "At a supervised pool or waterfront, a trained instructor gives a practice test and coaches breathing, strokes, and turning.",
+        "Pre-test: discuss what makes a smooth start, level-off, and turn."
+      ],
+      "check": [
+        "Did the Scout complete the beginner test with the exact steps in the requirement (Second Class 5b)?",
+        "Did the Scout complete the Scouting America swimmer test (First Class 6a)?"
+      ]
+    },
+    {
+      "id": "rescues",
+      "title": "Rescues from shore",
+      "reqs": ["SC-5c", "SC-5d", "FC-6e"],
+      "teach": [
+        "Reach, throw, row, go: choose the safest first. Reaching and throwing rescues keep the rescuer out of the water.",
+        "Reaching: use an arm or leg while lying on the deck or shore, or use a pole, paddle, or towel. Throwing: use a throw rope, ring, or bag, and aim past the person so the line lands where they can grab it.",
+        "Why not swim to the rescue: a panicked person can pull a rescuer under. A rescue swimmer should avoid direct contact with the person.",
+        "First Class adds a line rescue with a tender and a rescuer and a practice victim about 30 feet from shore in deep water."
+      ],
+      "safety": "Practice only under qualified supervision at an approved swim area. Never practice real rescues unsupervised.",
+      "activity": [
+        "Throw-bag accuracy game on land: targets at increasing distance, with scoring.",
+        "Walk through a line rescue on land first, then in the water with a trained instructor and safe practice victim."
+      ],
+      "check": [
+        "Does the Scout demonstrate reaching with an arm or leg, reaching with a suitable object, and throwing lines and objects (5c)?",
+        "Can the Scout explain why swimming rescues should be avoided when a reaching or throwing rescue is possible, and how a rescue swimmer avoids contact (5d)?",
+        "Does the Scout show a line rescue as tender and as rescuer (First Class 6e)?"
+      ]
+    },
+    {
+      "id": "afloat",
+      "title": "Safe trips afloat",
+      "reqs": ["FC-6b"],
+      "teach": [
+        "Safety Afloat has nine points: Qualified Supervision, Personal Health Review, Swimming Ability, Life Jackets, Buddy System, Skill Proficiency, Planning, Equipment, and Discipline.",
+        "Wear a properly fitted life jacket whenever you are afloat, and be sure it is approved for the activity.",
+        "Check weather, water, and your route; tell someone the plan.",
+        "For the official wording, see Safety Afloat in the Guide to Safe Scouting (Aquatics Safety)."
+      ],
+      "safety": "Use the official Safety Afloat points. Do not invent your own rules.",
+      "activity": [
+        "Dock-side or classroom discussion: patrols plan a safe canoe or kayak trip and check each Safety Afloat point.",
+        "Life jacket fit check: partners adjust and test jackets."
+      ],
+      "check": [
+        "Can the Scout tell what precautions must be taken for a safe trip afloat?",
+        "Does the Scout's answer match Safety Afloat?"
+      ]
+    },
+    {
+      "id": "boats",
+      "title": "Boat parts and body position",
+      "reqs": ["FC-6c", "FC-6d"],
+      "teach": [
+        "Know the parts of a canoe: bow, stern, gunwale, thwart, seat, hull, and keel line. Kayak parts include cockpit, deck, and hull. Paddles have a blade, shaft, and grip; oars add an oarlock.",
+        "Body position: keep your weight low and centered, and keep three points of contact when moving in a boat.",
+        "Different boats need different positions: a canoe is tippy, a rowboat is stable but can swamp, and a kayak needs a balanced core.",
+        "Good position keeps the boat stable and everyone safe, and it helps you paddle efficiently."
+      ],
+      "activity": [
+        "Label a diagram of a canoe, kayak, and paddle, then find the parts on a real boat on land.",
+        "Practice boarding, sitting, and switching places on a beached boat before going out."
+      ],
+      "check": [
+        "Can the Scout identify the basic parts of a canoe, kayak, or other boat, and the parts of a paddle or oar (6c)?",
+        "Can the Scout describe proper body positioning depending on the boat and explain why it matters (6d)?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Aquatics Safety: Safe Swim Defense and Safety Afloat (Guide to Safe Scouting)", "url": "https://www.scouting.org/health-and-safety/gss/gss02/" },
+    { "title": "Aquatics Program (Scouting America)", "url": "https://www.scouting.org/outdoor-programs/aquatics/" }
+  ]
+}
