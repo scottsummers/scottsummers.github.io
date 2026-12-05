@@ -254,6 +254,8 @@ h2{margin:0;font:700 clamp(1.9rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:
 .game-art.art-rv{color:#bbf7d0;background:radial-gradient(circle at 25% 25%,rgba(52,211,153,.3),transparent 55%),radial-gradient(circle at 75% 80%,rgba(163,230,53,.24),transparent 55%),linear-gradient(135deg,#0b1f18,#101a14)}
 .art-ww{--g:#38bdf8;--g2:#2dd4bf}
 .art-tr{--g:#4ade80;--g2:#fbbf24}
+.art-tq{--g:#4ade80;--g2:#fde047}
+.game-art.art-tq{color:#fde68a;background:radial-gradient(circle at 25% 25%,rgba(74,222,128,.28),transparent 55%),radial-gradient(circle at 78% 80%,rgba(253,224,71,.22),transparent 55%),linear-gradient(135deg,#0a1a12,#1a150b)}
 .game-art.art-tr{color:#bbf7d0;background:radial-gradient(circle at 70% 70%,rgba(74,222,128,.3),transparent 55%),radial-gradient(circle at 25% 25%,rgba(251,191,36,.2),transparent 55%),linear-gradient(135deg,#0c1a12,#18140b)}
 .game-art.art-ww{color:#bae6fd;background:radial-gradient(circle at 25% 25%,rgba(56,189,248,.3),transparent 55%),radial-gradient(circle at 75% 80%,rgba(45,212,191,.24),transparent 55%),linear-gradient(135deg,#0b1a24,#1a150d)}
 .game-art.art-cf{color:#fed7aa;background:radial-gradient(circle at 70% 25%,rgba(251,146,60,.3),transparent 55%),radial-gradient(circle at 25% 80%,rgba(74,222,128,.22),transparent 55%),linear-gradient(135deg,#0d1a14,#1c140c)}

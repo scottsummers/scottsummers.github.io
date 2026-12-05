@@ -22,6 +22,23 @@
         "game",
         "practice"
       ]
+    },
+    {
+      "title": "Trail Quiz Board: scouting quiz game",
+      "description": "Test what you know about knots, first aid, navigation, Outdoor Ethics, camping and cooking, the Oath and Law, citizenship, nature, water safety and Scout through First Class requirements. Solo or in teams, nothing to install.",
+      "category": "skills",
+      "type": "link",
+      "url": "https://scottsummers.github.io/games/trail-quiz-board/",
+      "updated": "2026-12",
+      "tags": [
+        "quiz",
+        "game",
+        "practice",
+        "rank requirements",
+        "knots",
+        "first aid",
+        "navigation"
+      ]
     }
   ]
 }
