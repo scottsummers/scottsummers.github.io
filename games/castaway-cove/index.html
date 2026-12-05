@@ -170,6 +170,20 @@ dialog .svbtns .btn{width:auto}
 @keyframes fgPulse{0%{box-shadow:0 0 0 0 rgba(253,224,71,.55)}100%{box-shadow:0 0 0 12px rgba(253,224,71,0)}}
 .mbar .forgebtn{border-color:rgba(253,224,71,.7);color:#fde68a;animation:fgPulse 1.6s infinite}
 .mbar .forgebtn[hidden]{display:none}
+#shopDlg{width:min(560px,calc(100vw - 1.2rem));padding:1.2rem 1.1rem 1.1rem;max-height:calc(100dvh - 1.2rem);overflow:auto}
+#shopDlg h2 b{font:inherit;color:#5eead4}
+#shopDlg h3{margin:.9rem 0 .4rem;font:750 .95rem var(--font)}
+.shtop{display:flex;gap:.7rem;align-items:center;justify-content:space-between;padding:.6rem .7rem;border-radius:14px;border:1px solid rgba(94,234,212,.4);background:rgba(94,234,212,.06)}
+.shtop p{margin:0;font-size:.86rem;color:var(--muted)}
+.shgold{flex:none;font:800 .9rem var(--mono);color:#fde68a;white-space:nowrap}
+.shrow{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;padding:.5rem .6rem;border-radius:12px;border:1px solid var(--line-hi);background:rgba(255,255,255,.03)}
+.shrow canvas{width:44px;height:44px;flex:none;border-radius:10px;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(0,0,0,.25))}
+.shrow .sht{flex:1;min-width:0}.shrow b{display:block;font:750 .94rem/1.2 var(--font)}
+.shrow small{display:block;font-size:.76rem;color:var(--muted);margin-top:.1rem}
+#shopDlg .shrow .btn{width:auto;flex:none;min-width:5.6rem;padding:.5rem .7rem;font-size:.86rem}
+.shrow.need{border-color:rgba(94,234,212,.8);box-shadow:inset 0 0 0 1px rgba(94,234,212,.5);background:rgba(94,234,212,.08)}
+.shrow.have{opacity:.75}
+#shopDlg .close{margin-top:1rem}
 #forgeDlg{width:min(620px,calc(100vw - 1.2rem));padding:1.2rem 1.1rem 1.1rem}
 #forgeDlg h3{margin:1rem 0 .45rem;font:750 .95rem var(--font)}
 .fgcur{display:flex;gap:.8rem;align-items:center;padding:.6rem .7rem;border-radius:14px;border:1px solid var(--line-hi);background:rgba(255,255,255,.04)}
@@ -300,6 +314,13 @@ dialog .svbtns .btn{width:auto}
   <h3>Sidearm <span class="fgsm">· ranged, reloads after every shot</span></h3>
   <div class="fggun" id="fgGun"></div>
   <p class="sverr" id="fgErr" role="alert"></p>
+  <button class="btn close" data-close type="button">Back to the island</button>
+</dialog>
+<dialog id="shopDlg" aria-labelledby="shopTitle">
+  <h2 id="shopTitle"><b>The Quartermaster:</b> <span>tools &amp; weapons</span></h2>
+  <div class="shtop"><p id="shNote"></p><span class="shgold" id="shGold"></span></div>
+  <div id="shList"></div>
+  <p class="sverr" id="shErr" role="alert"></p>
   <button class="btn close" data-close type="button">Back to the island</button>
 </dialog>
 <dialog id="saveDlg" aria-labelledby="saveTitle">
@@ -483,6 +504,27 @@ var EVO={heavy:{n:'Heavy',full:'Heavy · Cleave',c:'#fb923c',dmg:1.4,cd:1.2,sw:.
   soul:{n:'Soulfire',full:'Elemental · Soulfire',c:'#5eead4',dmg:1,cd:1,sw:.24,arc:1.05,kb:14,burn:.4,steal:.07,d:'Ghostly fire sets foes ablaze and heals you for part of every hit.',stats:['Burns for +40% over time','Heals 7% of damage dealt','Glowing spirit trail','Normal swing speed']}};
 function evoCost(first){var c=costScale(ISLE);return Math.round((first?40:25)*c/5)*5}
 function wepName(t,path){var n=gearName('wep',t);return path&&EVO[path]&&t>=EVOMIN?EVO[path].n+' '+n:n}
+/* ---------- Quartermaster's stall: buy the tools and gear of earlier islands for doubloons ---------- */
+/* what the stall carries on island k: pick/axe/blade up to the tier crafted on the island before, armor one lower, sidearms up to the previous island's cap */
+function gmOf(j){return IM(Math.max(0,j)).gold}
+function r5(x){return Math.max(5,Math.round(x/5)*5)}
+function toolU(t){return t<=2?20:r5(30*gmOf(t-3))}
+var SHOPK=['pick','axe','wep','gun','arm'];
+function shopMax(kind,k){return kind==='gun'?(k>=1?2*k:0):kind==='arm'?k+1:k+2}
+function shopPrice(kind,t){
+  if(kind==='pick')return toolU(t);
+  if(kind==='axe')return r5(.8*toolU(t));
+  if(kind==='wep')return t<=1?15:r5(1.4*toolU(t));
+  if(kind==='arm')return t<=1?20:r5(1.6*toolU(t+1));
+  return r5(35*(1+.15*t)*gmOf(Math.ceil(Math.max(0,t-2)/2)))}
+/* the pickaxe tier that mines this island's ore (the one forged on the island before) */
+function needPick(k){return k+2}
+var _tp=null;
+function traderPos(){var key=ISLE+'|'+CAMP.x+'|'+CAMP.y+'|'+MW;if(_tp&&_tp.key===key)return _tp;
+  var c=[[2.8,3.8],[-2.8,3.8],[2.8,3],[-2.8,3],[1.8,2.9],[-1.8,2.9],[3.2,1],[-3.2,1],[0,2.8]],pick=null;
+  for(var i=0;i<c.length&&!pick;i++){var tx=CAMP.x+Math.round(c[i][0]),ty=CAMP.y+Math.round(c[i][1]),ok=true;
+    for(var oy=-1;oy<=1;oy++)for(var ox=-1;ox<=1;ox++)if(!floorT(map.t[(ty+oy)*MW+tx+ox]))ok=false;if(ok)pick=c[i]}
+  if(!pick)pick=[0,2.8];_tp={key:key,x:(CAMP.x+.5+pick[0])*T,y:(CAMP.y+.5+pick[1])*T};return _tp}
 function tierCol(t,kind){var base=['#a8a29e','#a8a29e','#d1d5db','#f1f5f9'];var off=kind==='arm'?2:3;if(t<=off)return base[Math.min(t,3)];var c=cfgOf(t-off);return c?MATS[c.mat].c:'#f8fafc'}
 
 var NT={
@@ -870,6 +912,7 @@ function bfsFrom(tx,ty,solidNodes,targetIdx){var t=map.t,d=new Int16Array(MW*MH)
 function needLeft(k){var r=padRecipe(k),o={};if(!r)return o;Object.keys(r.need).forEach(function(x){var left=r.need[x]-(S.pads[k].paid[x]||0);if(left>0)o[x]=left});return o}
 function computeObj(){var p=S.p,pt=tileAt(p.x,p.y);
   if(!_bfs||_bfsAt!==pt.y*MW+pt.x){_bfs=bfsFrom(pt.x,pt.y);_bfsAt=pt.y*MW+pt.x}
+  if(ISLE>=1&&S.gear.pick<needPick(ISLE)){var tq=traderPos();return {t:'Visit the Quartermaster',s:'Buy a '+gearName('pick',needPick(ISLE))+' for '+shopPrice('pick',needPick(ISLE))+' doubloons',x:tq.x,y:tq.y,kind:'camp'}}
   for(var m=0;m<MILESTONES.length;m++){var ms=MILESTONES[m];
     if(ms[0]==='gate'){if(S.gates[ms[1]])continue;var g=GATES[ms[1]];
       return {t:ms[1]===0?'Cut a path to the '+I.zn[3]:'Break down the '+g.n,s:S.gear.axe>=g.tier?(ms[1]===0?'Chop the '+g.n.toLowerCase()+' beyond the '+I.zn[1].toLowerCase():'Chop through it to reach '+I.zn[4]):'You need a '+gearName('axe',g.tier)+' first',x:g.x,y:g.y,kind:'gate'}}
@@ -936,7 +979,7 @@ function step(dt){
   // enemies
   var safe=inCamp(p);
   for(var ei=0;ei<S.enemies.length;ei++){updEnemy(S.enemies[ei],dt,safe);palCollide(S.enemies[ei],false);updBurn(S.enemies[ei],dt)}if(S.boss&&!S.boss.dead)updBurn(S.boss,dt);
-  updShots(dt);S.atForge=forgeNear();S.atShop=S.atForge?'forge':benchNear()?'bench':null;if(S.atShop&&!(S.gear.gun>0)&&gunCap(ISLE)>=1)say('gunhint','I could craft a flintlock pistol here!',30);if(S.atForge&&S.gear.wep>=EVOMIN&&!S.evo)say('evo','This Forge can evolve your blade! Tap Forge to pick a path.',20);
+  updShots(dt);S.atForge=forgeNear();S.atShop=S.atForge?'forge':benchNear()?'bench':null;S.atTrader=traderNear();softLockGuard(dt);if(S.atShop&&!(S.gear.gun>0)&&gunCap(ISLE)>=1)say('gunhint','I could craft a flintlock pistol here!',30);if(S.atForge&&S.gear.wep>=EVOMIN&&!S.evo)say('evo','This Forge can evolve your blade! Tap Forge to pick a path.',20);
   var evp=evoNow();if(evp&&evp.burn&&Math.random()<dt*5&&S.parts.length<280){var fa=p.face+.9,bl=wform(S.gear.wep).L;S.parts.push({x:p.x+Math.cos(fa)*bl*.7,y:p.y-4+Math.sin(fa)*bl*.7,vx:rnd(-8,8),vy:-40,l:.45,c:evp.c,s:2.6})}
   if(S.boss&&!S.boss.dead){updBoss(S.boss,dt);palCollide(S.boss,true)}updTower(dt);
   updProj(dt);
@@ -945,6 +988,15 @@ function step(dt){
   S.objT-=dt;if(S.objT<=0){S.objT=.4;S.obj=computeObj()}
   S.saveT+=dt;if(S.saveT>6){S.saveT=0;save()}}
 /* standing by a built Forge opens weapon evolution */
+function traderNear(){if(S.state!=='play'||!PADS)return false;var tp=traderPos();return d2(S.p.x,S.p.y,tp.x,tp.y)<(2.9*T)*(2.9*T)}
+/* soft-lock guard: from island 2 on, the pickaxe that mines this island's ore must always be within reach.
+   If you lack it and can't afford it at the Quartermaster, he lends it to you (you keep it). Runs on arrival, on load, and after anything that spends your doubloons. */
+function softLockGuard(dt){if(ISLE<1||S.state!=='play')return;S.guardT=(S.guardT||0)-dt;if(S.guardT>0)return;S.guardT=.5;
+  var need=needPick(ISLE);if(S.gear.pick>=need)return;
+  if(have('gold')>=shopPrice('pick',need)){say('qmhint',"The Quartermaster's stall at camp sells the "+gearName('pick',need)+' you need.',25);return}
+  if(S.banner&&S.banner.l>0)return;
+  S.gear.pick=need;var p=S.p;banner('The Quartermaster lends a hand',"You can't mine here without a "+gearName('pick',need)+'. He lent you one to keep.',4,'#5eead4');
+  puff(p.x,p.y-10,'#5eead4',22,180);sfx('build');S.obj=computeObj();save()}
 function benchNear(){if(S.state!=='play'||!S.pads.bench||S.pads.bench.i<1)return false;var pp=padPos('bench');return d2(S.p.x,S.p.y,pp.x,pp.y)<(2.6*T)*(2.6*T)}
 function forgeNear(){if(S.state!=='play'||!S.pads.forge||S.pads.forge.i<1)return false;var pp=padPos('forge');return d2(S.p.x,S.p.y,pp.x,pp.y)<(2.6*T)*(2.6*T)}
 function completePad(k){var r=padRecipe(k);S.pads[k].i++;S.pads[k].paid={};var pp=padPos(k),built=S.pads[k].i===1&&k!=='raft';
@@ -1312,7 +1364,7 @@ function draw(){if(!S.p)return;if(S.state==='voyage'||S.final){drawVoyage();retu
     ctx.beginPath();ctx.ellipse(pr.x,pr.y,30,18,0,0,6.28);ctx.fill();ctx.stroke();ctx.setLineDash([]);
     if(!un){ctx.fillStyle='rgba(226,232,240,.7)';ctx.fillRect(pr.x-6,pr.y-4,12,9);ctx.strokeStyle='rgba(226,232,240,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(pr.x,pr.y-4,4,Math.PI,0);ctx.stroke()}
     else{ctx.fillStyle='#fde68a';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(S.pads[k].i?'⚒':'+',pr.x,pr.y+5)}});
-  drawForgeEvo();
+  drawForgeEvo();drawTraderPrompt();
   // bombs (shadows on the ground)
   S.bombs.forEach(function(b){var f=1-b.t/b.T;ctx.fillStyle='rgba(239,68,68,'+(.15+f*.25)+')';ctx.beginPath();ctx.ellipse(b.x,b.y,b.r,b.r*.6,0,0,6.28);ctx.fill();ctx.strokeStyle='rgba(239,68,68,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(b.x,b.y,b.r*f,b.r*.6*f,0,0,6.28);ctx.stroke();
     circ(b.x,b.y-(1-f)*220,I.boss==='kraken'||I.boss==='leviathan'?10:8,b.c||'#1f2937')});
@@ -1323,7 +1375,7 @@ function draw(){if(!S.p)return;if(S.state==='voyage'||S.final){drawVoyage();retu
   S.nodes.forEach(function(n){if(vis(n))L.push({y:n.y,f:drawNode,o:n})});
   S.enemies.forEach(function(e){if(!e.dead&&vis(e))L.push({y:e.y,f:drawEnemy,o:e})});
   if(S.boss&&!S.boss.dead&&!S.boss.sub&&vis(S.boss))L.push({y:S.boss.y,f:drawBoss,o:S.boss});
-  PK.forEach(function(k){if(k==='raft')return;if(S.pads[k].i>=1){var pp=padPos(k);if(vis(pp))L.push({y:pp.y,f:drawStation,o:k})}});drawPalisade(L,vis);
+  PK.forEach(function(k){if(k==='raft')return;if(S.pads[k].i>=1){var pp=padPos(k);if(vis(pp))L.push({y:pp.y,f:drawStation,o:k})}});var tqp=traderPos();if(vis(tqp))L.push({y:tqp.y,f:drawTrader,o:null});drawPalisade(L,vis);
   if(S.state!=='sail')L.push({y:p.y,f:drawPlayer,o:null});
   L.sort(function(a,b){return a.y-b.y});
   // ship sits on the water below everything at camp
@@ -1576,6 +1628,36 @@ function drawGateUI(){if(S.state==='title')return;var p=S.p,tm=S.time||0;
 /* Soulfire flames on burning foes */
 function drawBurns(){var tm=S.time||0,list=S.enemies.concat(S.boss&&!S.boss.dead?[S.boss]:[]);list.forEach(function(e){if(!(e.burn>0)||e.dead)return;var r=e.r;ctx.save();ctx.globalAlpha=clamp(e.burn,0,1)*.85;
   for(var i=0;i<3;i++){var ox=(i-1)*r*.55,fy=e.y-r*.2,hgt=r*.7+Math.sin(tm*14+i*2)*r*.2;ctx.fillStyle=i===1?'#5eead4':'#99f6e4';ctx.beginPath();ctx.moveTo(e.x+ox-5,fy);ctx.quadraticCurveTo(e.x+ox-4,fy-hgt*.6,e.x+ox+Math.sin(tm*9+i)*3,fy-hgt);ctx.quadraticCurveTo(e.x+ox+4,fy-hgt*.6,e.x+ox+5,fy);ctx.closePath();ctx.fill()}ctx.restore()})}
+/* Quartermaster Wick's stall: striped awning, counter of wares, a lantern and a gold coin that bobs above the sign */
+function drawTrader(){var tp=traderPos(),x=tp.x,y=tp.y,tm=S.time||0,bob=Math.sin(tm*2.2)*1.5,near=S.atTrader&&S.state==='play';
+  ctx.save();ell(x,y+4,40,10,'rgba(0,0,0,.22)');
+  ctx.fillStyle='#7c4a1e';ctx.fillRect(x-30,y-52,4,56);ctx.fillRect(x+26,y-52,4,56);
+  // little keeper behind the counter
+  ctx.fillStyle='#0f766e';rrect(x-9,y-30,18,20,6);ctx.fill();ell(x,y-28,6,3,'#0d9488');circ(x,y-37+bob*.4,8,'#f2c28f');
+  ctx.fillStyle='#134e4a';ctx.beginPath();ctx.moveTo(x-10,y-39+bob*.4);ctx.lineTo(x,y-50+bob*.4);ctx.lineTo(x+10,y-39+bob*.4);ctx.closePath();ctx.fill();ctx.fillRect(x-11,y-40+bob*.4,22,3);
+  ctx.strokeStyle='#fde047';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+6,y-45+bob*.4);ctx.quadraticCurveTo(x+16,y-56,x+13,y-62);ctx.stroke();
+  circ(x-3,y-37+bob*.4,1.3,'#1f2937');circ(x+3,y-37+bob*.4,1.3,'#1f2937');
+  // counter
+  ctx.fillStyle='#92400e';rrect(x-28,y-14,56,18,3);ctx.fill();ctx.fillStyle='#b45309';ctx.fillRect(x-28,y-14,56,5);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-9,y-9);ctx.lineTo(x-9,y+4);ctx.moveTo(x+9,y-9);ctx.lineTo(x+9,y+4);ctx.stroke();
+  // wares on the counter: pick, blade, coin stack
+  ctx.save();ctx.translate(x-17,y-20);ctx.rotate(-.5);ctx.fillStyle='#78350f';ctx.fillRect(-1.5,-9,3,16);ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.moveTo(-9,-8);ctx.quadraticCurveTo(0,-14,9,-8);ctx.lineTo(7,-6);ctx.quadraticCurveTo(0,-10,-7,-6);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(x+17,y-19);ctx.rotate(.45);ctx.fillStyle='#e2e8f0';ctx.fillRect(-1.2,-14,2.4,17);ctx.fillStyle='#d4a72c';ctx.fillRect(-4,2,8,2);ctx.fillStyle='#78350f';ctx.fillRect(-1.2,4,2.4,5);ctx.restore();
+  for(var c=0;c<3;c++)ell(x+1,y-15-c*2.4,4.5,1.8,c%2?'#fde047':'#facc15');
+  // crates and a barrel to the side
+  ctx.fillStyle='#a16207';ctx.fillRect(x+31,y-10,15,14);ctx.strokeStyle='#713f12';ctx.lineWidth=1.5;ctx.strokeRect(x+31,y-10,15,14);ctx.beginPath();ctx.moveTo(x+31,y-10);ctx.lineTo(x+46,y+4);ctx.moveTo(x+46,y-10);ctx.lineTo(x+31,y+4);ctx.stroke();
+  ell(x-38,y-2,8,3,'#78350f');ctx.fillStyle='#92400e';ctx.fillRect(x-46,y-14,16,13);ell(x-38,y-14,8,3,'#b45309');ctx.fillStyle='#fde68a';ctx.fillRect(x-46,y-9,16,2);
+  // striped awning with scalloped edge
+  var aw=34,ay=y-60;for(var i=0;i<8;i++){var x0=x-aw-6+i*(2*aw+12)/8;ctx.fillStyle=i%2?'#f8fafc':'#0d9488';ctx.beginPath();ctx.moveTo(x0,ay);ctx.lineTo(x0+(2*aw+12)/8,ay);ctx.lineTo(x0+(2*aw+12)/8+(i%2?1:-1)*0,ay+20);ctx.arc(x0+(2*aw+12)/16,ay+20,(2*aw+12)/16,0,Math.PI);ctx.closePath();ctx.fill()}
+  ctx.fillStyle='#0f766e';ctx.beginPath();ctx.moveTo(x-aw-6,ay);ctx.lineTo(x-aw+4,ay-14);ctx.lineTo(x+aw-4,ay-14);ctx.lineTo(x+aw+6,ay);ctx.closePath();ctx.fill();ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(x-8,ay);ctx.lineTo(x-4,ay-14);ctx.lineTo(x+4,ay-14);ctx.lineTo(x+8,ay);ctx.closePath();ctx.fill();
+  // hanging sign and lantern
+  ctx.strokeStyle='#44403c';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-12,ay+21);ctx.lineTo(x-12,ay+25);ctx.moveTo(x+12,ay+21);ctx.lineTo(x+12,ay+25);ctx.stroke();
+  ctx.fillStyle='#78350f';rrect(x-20,ay+24,40,13,3);ctx.fill();ctx.fillStyle='#fde68a';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('WARES',x,ay+34);
+  ctx.strokeStyle='#44403c';ctx.beginPath();ctx.moveTo(x+aw-2,ay+12);ctx.lineTo(x+aw-2,ay+22);ctx.stroke();var fl=.6+Math.sin(tm*9)*.15;ctx.fillStyle='rgba(253,224,71,'+(.25+fl*.2)+')';ctx.beginPath();ctx.arc(x+aw-2,ay+27,9,0,6.28);ctx.fill();circ(x+aw-2,ay+27,4,'#fde047');ctx.fillStyle='#44403c';ctx.fillRect(x+aw-5,ay+22,6,2);
+  // a gold coin bobbing over the awning so it is easy to spot
+  var cy=y-92+Math.sin(tm*3)*3;ctx.globalAlpha=near?.4:1;circ(x,cy,8,'#b45309');circ(x,cy,6.5,'#fde047');ctx.fillStyle='#b45309';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('D',x,cy+3.2);ctx.restore()}
+function drawTraderPrompt(){if(!S.atTrader||S.state!=='play')return;var tp=traderPos(),t1='Quartermaster: tools & weapons',t2=PADON?'Tap Shop below':'Press B or click Shop';
+  ctx.save();ctx.font='bold 13px system-ui';var w=Math.max(ctx.measureText(t1).width,120)+22,y=tp.y+34;
+  ctx.fillStyle='rgba(10,14,26,.85)';rrect(tp.x-w/2,y-16,w,38,9);ctx.fill();ctx.strokeStyle='#5eead4';ctx.lineWidth=1.5;ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#5eead4';ctx.fillText(t1,tp.x,y);ctx.font='11px system-ui';ctx.fillStyle='#cbd5e1';ctx.fillText(t2,tp.x,y+14);ctx.restore()}
 /* the Forge glows once it can evolve your blade */
 function drawForgeEvo(){if(S.state==='title')return;var tm=S.time||0,pu=Math.sin(tm*3)*.5+.5,ev=evoNow();
   if(S.pads.forge&&S.pads.forge.i>=1&&S.gear.wep>=EVOMIN){var fp=padPos('forge'),c0=ev?ev.c:'#fde047';ctx.save();ctx.globalAlpha=.25+pu*.25;ctx.strokeStyle=c0;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(fp.x,fp.y+18,46+pu*4,20+pu*2,0,0,6.28);ctx.stroke();ctx.restore()}
@@ -1935,6 +2017,7 @@ document.addEventListener('keydown',function(e){S.gesture=true;if(e.metaKey||e.c
   if(k==='m'){setMute(!mute);return}
   if(k==='f'){fsToggle();return}
   if(k==='g'&&S.state==='play'&&S.atShop){openForge();e.preventDefault();return}
+  if((k==='g'||k==='b')&&S.state==='play'&&S.atTrader){openShop();e.preventDefault();return}
   if(S.state!=='play'&&S.state!=='sea'){if(k==='enter'&&!ov.hidden&&document.activeElement===document.body){ovAction();e.preventDefault()}return}
   if(KM[k]){S.keys[KM[k]]=true;e.preventDefault()}else if(k===' '||k==='shift'||k==='k'){if(!e.repeat)doDash();e.preventDefault()}else if(k==='e'||k==='h'){if(!e.repeat)eat();e.preventDefault()}else if(k==='q'||k==='r'){if(!e.repeat)fire();e.preventDefault()}});
 document.addEventListener('keyup',function(e){var k=e.key.toLowerCase();if(KM[k])S.keys[KM[k]]=false});
@@ -2058,7 +2141,7 @@ function gunBuy(){var g=S.gear.gun||0,nt=g+1;if(nt>gunCap(ISLE)){$('#fgErr').tex
   for(k in c)for(var i=0;i<c[k];i++)take(k);S.gear.gun=nt;S.p.gunCd=0;var f=gform(nt),nf=g<1||gform(g)!==f,p=S.p;
   $('#fgErr').textContent='';banner('T'+nt+' '+gearName('gun',nt),nf?(g?'New sidearm: ':'Crafted: ')+f.d:'Sidearm upgraded',2.6,f.c);puff(p.x,p.y-8,f.c,16,160);if(nf)burst([f.c,'#fde68a','#f8fafc']);sfx('build');save();
   if(fgDlg.open)fgRender();return true}
-function openForge(force){if(!force&&!(S.state==='play'&&S.atShop))return false;S.gesture=true;S.keys={};resetStick();if(S.state==='play')S.state='forge';$('#fgErr').textContent='';
+function openForge(force){if(!force&&S.state==='play'&&!S.atShop&&S.atTrader)return openShop();if(!force&&!(S.state==='play'&&S.atShop))return false;S.gesture=true;S.keys={};resetStick();if(S.state==='play')S.state='forge';$('#fgErr').textContent='';
   var bench=force==='bench'||(force!=='forge'&&!S.atForge&&S.atShop==='bench');fgDlg.classList.toggle('bench',bench);$('#fgTi').textContent=bench?'The Workbench:':'The Forge:';$('#fgTs').textContent=bench?'sidearms':'weapon evolution';fgRender();
   if(typeof fgDlg.showModal==='function')fgDlg.showModal();else fgDlg.setAttribute('open','');var cl=$('#fgLine .cur');if(cl){var ln=$('#fgLine');ln.scrollLeft=Math.max(0,cl.offsetLeft-ln.offsetLeft-(ln.clientWidth-cl.offsetWidth)/2)}return true}
 function closeForge(){if(fgDlg.open){if(fgDlg.close)fgDlg.close();else{fgDlg.removeAttribute('open');fgClosed()}}}
@@ -2069,7 +2152,41 @@ function evoBuy(k){var E=EVO[k];if(!E)return false;if(S.gear.wep<EVOMIN){$('#fgE
   closeForge();banner(wepName(S.gear.wep,k),(first?'Evolved: ':'Re-forged: ')+E.full,3,E.c);puff(pp.x,pp.y,E.c,26,220);puff(p.x,p.y-8,E.c,20,180);burst([E.c,'#fde68a','#f8fafc']);sfx('build');S.p.swing=0;save();return true}
 fgDlg.querySelector('[data-close]').addEventListener('click',closeForge);fgDlg.addEventListener('close',fgClosed);fgDlg.addEventListener('click',function(e){if(e.target===this)closeForge()});
 fgPill.addEventListener('click',function(){openForge();this.blur()});$('#seaSkip').addEventListener('click',function(){seaSkip();this.blur()});fgBtn2.addEventListener('click',function(){openForge();this.blur()});
-function fgSync(){var nr=S.p&&S.state==='play'?S.atShop||'':'';if(nr===fgShown)return;fgShown=nr;var lb=nr==='bench'?'⚒ Workbench':'⚒ Forge';fgPill.textContent=lb;fgBtn2.textContent=lb;var mb=document.querySelector('.mbar'),bar=PADON&&mb&&getComputedStyle(mb).display!=='none';fgPill.hidden=!nr||!!bar;fgBtn2.hidden=!nr||!bar}
+/* ---------- the Quartermaster's stall ---------- */
+var shDlg=$('#shopDlg');
+function shTier(kind){return kind==='gun'?(S.gear.gun||0):S.gear[kind]}
+function shIcon(c,kind,t){var k=c.width/40;withCtx(c,function(){ctx.scale(k,k);gearIcon(kind,20,20,Math.max(1,t),34)})}
+function shDesc(kind,t){
+  if(kind==='pick')return 'T'+t+' · mines the ore on island '+(t-1);
+  if(kind==='axe')return t>=3?'T'+t+' · cuts the gates on island '+(t-2):'T'+t+' · chops big trees';
+  if(kind==='wep')return 'T'+t+' · about '+Math.round(wepD(t)+(S.p.lvl-1)*1.2)+' damage a hit';
+  if(kind==='arm')return 'T'+t+' · takes '+Math.round(armDef(t)*100)+'% less damage';
+  return 'T'+t+' · '+gform(t).d.toLowerCase()+', about '+gunDmg(t)+' damage'}
+/* stock for the current island: for each kind, the next tier up and the best the stall carries */
+function shopStock(){var out=[];SHOPK.forEach(function(kind){var o=shTier(kind),m=shopMax(kind,ISLE),ts=[];if(o<m){ts.push(o+1);if(m>o+1)ts.push(m)}
+  out.push({kind:kind,owned:o,max:m,items:ts.map(function(t){return {kind:kind,t:t,name:gearName(kind,t),price:shopPrice(kind,t),need:kind==='pick'&&t===needPick(ISLE)}})})});return out}
+function shopRender(){var gold=have('gold'),box=$('#shList');box.innerHTML='';
+  $('#shGold').textContent=gold+' doubloons';
+  var NM={pick:'Pickaxe',axe:'Axe',wep:'Blade',gun:'Sidearm',arm:'Armor'},SEC={pick:'Tools',axe:null,wep:'Weapons',gun:null,arm:'Armor'};
+  var np=ISLE>=1&&S.gear.pick<needPick(ISLE);
+  $('#shNote').textContent=np?'You need a '+gearName('pick',needPick(ISLE))+' to mine this island\u2019s ore. I sell one!':ISLE===0?'Welcome to my stall! Come back after you sail on: I stock the gear of every island you pass.':'Gear from the islands behind you, at honest prices. Anything made on this island you\u2019ll have to forge yourself.';
+  shopStock().forEach(function(g){if(SEC[g.kind]){var h=document.createElement('h3');h.textContent=SEC[g.kind];box.appendChild(h)}
+    if(!g.items.length){var d=document.createElement('div');d.className='shrow have';var c=document.createElement('canvas');c.width=c.height=88;c.setAttribute('aria-hidden','true');d.appendChild(c);var tx=document.createElement('div');tx.className='sht';var b=document.createElement('b');b.textContent=g.owned>0?gearName(g.kind,g.owned):'No '+NM[g.kind].toLowerCase();var sm=document.createElement('small');sm.textContent=g.max<1?'Nothing in stock yet: come back after you sail on.':'You already have the best '+NM[g.kind].toLowerCase()+' I carry here.';tx.appendChild(b);tx.appendChild(sm);d.appendChild(tx);box.appendChild(d);shIcon(c,g.kind,g.owned);return}
+    g.items.forEach(function(it,ix){var d=document.createElement('div');d.className='shrow'+(it.need?' need':'');var c=document.createElement('canvas');c.width=c.height=88;c.setAttribute('aria-hidden','true');d.appendChild(c);
+      var tx=document.createElement('div');tx.className='sht';var b=document.createElement('b');b.textContent=it.name;var sm=document.createElement('small');sm.textContent=shDesc(it.kind,it.t)+(it.need?' · needed on this island':ix===1?' · best I carry':'');tx.appendChild(b);tx.appendChild(sm);d.appendChild(tx);
+      var bt=document.createElement('button');bt.type='button';bt.className='btn'+(gold>=it.price?' primary':'');bt.dataset.kind=it.kind;bt.dataset.t=it.t;
+      if(gold>=it.price)bt.textContent='Buy · '+it.price;else{bt.disabled=true;bt.textContent='Need '+it.price}
+      bt.addEventListener('click',function(){shopBuy(it.kind,it.t)});d.appendChild(bt);box.appendChild(d);shIcon(c,it.kind,it.t)})})}
+function shopBuy(kind,t){var err=$('#shErr');err.textContent='';if(SHOPK.indexOf(kind)<0)return false;t=+t;var o=shTier(kind),m=shopMax(kind,ISLE);
+  if(!(t>o)){err.textContent='You already have something as good as that.';return false}if(t>m){err.textContent='I don\u2019t stock that yet.';return false}
+  var pr=shopPrice(kind,t);if(have('gold')<pr){err.textContent='You need '+pr+' doubloons for that.';return false}
+  for(var i=0;i<pr;i++)take('gold');if(kind==='gun'){S.gear.gun=t;S.p.gunCd=0}else S.gear[kind]=t;
+  var p=S.p;banner(gearName(kind,t),'Bought for '+pr+' doubloons',2.4,'#5eead4');puff(p.x,p.y-8,'#5eead4',16,160);sfx('build');S.obj=computeObj();save();if(shDlg.open)shopRender();return true}
+function openShop(){if(S.state!=='play'||!S.atTrader)return false;S.gesture=true;S.keys={};resetStick();S.state='forge';$('#shErr').textContent='';shopRender();
+  if(typeof shDlg.showModal==='function')shDlg.showModal();else shDlg.setAttribute('open','');return true}
+function closeShop(){if(shDlg.open){if(shDlg.close)shDlg.close();else{shDlg.removeAttribute('open');fgClosed()}}}
+shDlg.querySelector('[data-close]').addEventListener('click',closeShop);shDlg.addEventListener('close',fgClosed);shDlg.addEventListener('click',function(e){if(e.target===this)closeShop()});
+function fgSync(){var nr=S.p&&S.state==='play'?S.atShop||(S.atTrader?'shop':''):'';if(nr===fgShown)return;fgShown=nr;var lb=nr==='bench'?'⚒ Workbench':nr==='shop'?'🛒 Shop':'⚒ Forge';fgPill.textContent=lb;fgBtn2.textContent=lb;var mb=document.querySelector('.mbar'),bar=PADON&&mb&&getComputedStyle(mb).display!=='none';fgPill.hidden=!nr||!!bar;fgBtn2.hidden=!nr||!bar}
 
 /* ---------- loop ---------- */
 var acc=0,last=0,lastFood=-1,FT=[];window.__ft=FT;
@@ -2127,7 +2244,7 @@ function autopilot(dt){var p=S.p;S.keys={};S.stick={x:0,y:0};if(S.state!=='play'
     if(bestN){gx=(bestN[0]+.5)*T;gy=(bestN[1]+.5)*T}}
   var dx=gx-p.x,dy=gy-p.y,l=Math.hypot(dx,dy)||1;S.stick={x:dx/l,y:dy/l};
   AP.stuck+=dt;if(AP.stuck>1.2){if(Math.hypot(p.x-AP.lx,p.y-AP.ly)<10){AP.jig=.4;var ja=Math.random()*6.28;AP.jx=Math.cos(ja);AP.jy=Math.sin(ja)}AP.stuck=0;AP.lx=p.x;AP.ly=p.y}}
-window.castawayCove={state:function(){return S},fire:fire,gunBuy:gunBuy,gunCap:function(){return gunCap(ISLE)},gunCost:gunCost,gform:gform,gunDmg:gunDmg,setGun:function(t){S.gear.gun=t;S.p.gunCd=0},gunInfo:function(){var g=S.gear.gun||0,p=S.p;return {tier:g,form:g?gform(g).k:null,name:gearName('gun',g),cd:+p.gunCd.toFixed(3),max:p.gunMax,shots:S.shots.length,tgt:!!S.gunTgt,dmg:g?gunDmg(g):0,atShop:S.atShop||null,chips:S.chipHit||null}},newGame:newGame,continueGame:continueGame,save:save,load:load,hasSave:hasSave,pause:pause,resume:resume,
+window.castawayCove={state:function(){return S},shop:{stock:shopStock,buy:shopBuy,open:openShop,price:shopPrice,max:shopMax,pos:traderPos,need:function(){return needPick(ISLE)},near:function(){return !!S.atTrader}},fire:fire,gunBuy:gunBuy,gunCap:function(){return gunCap(ISLE)},gunCost:gunCost,gform:gform,gunDmg:gunDmg,setGun:function(t){S.gear.gun=t;S.p.gunCd=0},gunInfo:function(){var g=S.gear.gun||0,p=S.p;return {tier:g,form:g?gform(g).k:null,name:gearName('gun',g),cd:+p.gunCd.toFixed(3),max:p.gunMax,shots:S.shots.length,tgt:!!S.gunTgt,dmg:g?gunDmg(g):0,atShop:S.atShop||null,chips:S.chipHit||null}},newGame:newGame,continueGame:continueGame,save:save,load:load,hasSave:hasSave,pause:pause,resume:resume,
   god:function(on){god=!!on},
   info:function(){var p=S.p;return {state:S.state,time:+S.time.toFixed(1),lvl:p.lvl,hp:Math.round(p.hp),maxHp:maxHp(),x:Math.round(p.x),y:Math.round(p.y),isl:ISLE,island:I.n,biome:I.bn,boss:I.boss,bossStyle:BOSSES[I.boss].style,mat:I.mat,W:MW,H:MH,mapAtt:MAPATT,vseed:S.vseed,diff:S.diff,best:bestAll(),vt:+S.vt.toFixed(1),times:S.times.slice(),zone:I.zn[S.zone],gear:Object.assign({},S.gear),carry:Object.assign({},S.carry),bank:Object.assign({},S.bank),
     pads:PADKEYS.reduce(function(o,k){o[k]=S.pads[k].i;return o},{}),gates:S.gates.slice(),bossDead:S.bossDead,bossOn:S.bossOn,bossHp:S.boss?Math.round(S.boss.hp):0,key:S.key,kills:S.kills,deaths:S.deaths,obj:S.obj?S.obj.t+' | '+S.obj.s:'',won:S.won,look:S.look,seen:S.seen.reduce(function(a,b){return a+b},0)}},
