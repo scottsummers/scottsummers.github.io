@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail Quiz Board · Scott Summers</title>
+<meta name="description" content="Trail Quiz Board: a Scouts BSA quiz board with 12 categories and 360 questions, from knots and first aid to map and compass and rank requirements. Play solo or pass-and-play with 2 to 4 teams, with a Daily Double and a Final round. Works offline, no sign-in.">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101324'/%3E%3Crect x='5' y='6' width='9' height='9' rx='2' fill='%234ade80'/%3E%3Crect x='18' y='6' width='9' height='9' rx='2' fill='%23fde047'/%3E%3Crect x='5' y='18' width='9' height='9' rx='2' fill='%23fde047'/%3E%3Crect x='18' y='18' width='9' height='9' rx='2' fill='%234ade80'/%3E%3C/svg%3E">
+<style>
+:root{--acc:#4ade80;--acc2:#fde047}
+:root{--bg:#07080f;--text:#eef0f7;--muted:#a9b0c6;--faint:#7d859e;--line:rgba(255,255,255,.10);--line-hi:rgba(255,255,255,.22);--glass:rgba(255,255,255,.05);--font:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;--acc-glow:color-mix(in srgb,var(--acc) 22%,transparent);--acc2-glow:color-mix(in srgb,#4ade80 14%,transparent);--bad:#ef4444}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 12% -12%,var(--acc-glow),transparent 62%),radial-gradient(800px 600px at 105% 110%,var(--acc2-glow),transparent 60%),radial-gradient(1200px 700px at 50% -20%,#141a3a,var(--bg) 62%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 58% 14%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 78% 6%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 46% 26%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 32%,#fff4 50%,transparent 51%);opacity:.8}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top{max-width:1000px;margin:0 auto;padding:.9rem 1.2rem .6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line-hi);background:var(--glass);color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;transition:color .2s,background .2s}
+.home:hover{color:var(--text);background:rgba(255,255,255,.09)}
+.title{display:flex;align-items:center;gap:.6rem;margin:0;flex:1;min-width:0;font:800 clamp(1.25rem,3vw,1.7rem)/1.1 var(--font);letter-spacing:-.03em}
+.title i{flex:none;width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 18px var(--acc)}
+.title .sub{font-weight:600;font-size:.62em;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.actions{display:flex;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line-hi);background:var(--glass);font-weight:600;font-size:.93rem;line-height:1.2;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#1a0d02;border-color:transparent;background:linear-gradient(110deg,var(--acc),var(--acc2));box-shadow:0 10px 26px -12px var(--acc)}
+.btn.primary:hover{box-shadow:0 14px 32px -12px var(--acc);filter:brightness(1.06)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn svg{flex:none}
+.wrap{max-width:1000px;margin:0 auto;padding:.4rem 1.2rem 2.5rem}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -30px rgba(0,0,0,.8)}
+.seg{display:inline-flex;padding:.25rem;gap:.2rem;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:.45rem .75rem;border-radius:9px;color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap;touch-action:manipulation}
+#sizeSeg button{padding:.4rem .55rem}
+.seg button small{display:block;font:600 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.seg button[aria-pressed="true"]{color:#1a0d02;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+.seg button:not([aria-pressed="true"]):hover{color:var(--text);background:rgba(255,255,255,.07)}
+.muted{color:var(--muted)}
+.kbd{font:600 .74rem var(--mono);padding:.08rem .4rem;border-radius:6px;border:1px solid var(--line-hi);background:rgba(255,255,255,.06);color:var(--text)}
+.hint{margin:.9rem 0 0;color:var(--faint);font-size:.84rem;text-align:center}
+dialog{max-width:min(560px,calc(100vw - 2rem));padding:1.5rem 1.5rem 1.3rem;color:var(--text);border:1px solid var(--line-hi);border-radius:20px;background:linear-gradient(160deg,#1b1a26,#0d0f1c);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03)}
+dialog::backdrop{background:rgba(4,5,12,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 .6rem;font:800 1.35rem var(--font);letter-spacing:-.02em}
+dialog h2 span{background:linear-gradient(110deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog ul{margin:.4rem 0 1.1rem;padding-left:1.15rem;color:var(--muted);font-size:.94rem}
+dialog li{margin:.32rem 0}
+dialog li b{color:var(--text)}
+dialog .btn{width:100%}
+.demo{display:flex;gap:.9rem;align-items:center;margin:.2rem 0 .6rem}
+.demo svg{flex:none;width:110px;height:110px;border-radius:10px}
+.demo p{margin:0;color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:1.4rem;z-index:30;transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s;padding:.7rem 1.1rem;border-radius:14px;border:1px solid var(--line-hi);background:rgba(16,18,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;box-shadow:0 16px 40px -16px rgba(0,0,0,.9);pointer-events:none;max-width:calc(100vw - 2rem);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+html.big{font-size:125%}
+.top{max-width:1180px}
+.wrap{max-width:1180px}
+.actions{flex-wrap:wrap;justify-content:flex-end}
+.actions .btn{padding:.5rem .8rem;font-size:.88rem}
+h2.sec{margin:0 0 .7rem;font:800 1.05rem var(--font);letter-spacing:-.01em}
+.panel{padding:1.1rem 1.2rem}
+.setup{display:grid;gap:1rem;max-width:880px;margin:0 auto}
+.setup .lede{margin:.1rem 0 .4rem;color:var(--muted);font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.4rem 0}
+.row>label.lab{font-weight:700;font-size:.9rem;color:var(--muted);min-width:7.5rem}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.6rem 0 .2rem;width:100%}
+.names label{display:flex;flex-direction:column;gap:.2rem;font-size:.78rem;color:var(--muted);font-weight:700}
+.names input{font:600 1rem var(--font);color:var(--text);background:rgba(0,0,0,.3);border:1px solid var(--line-hi);border-radius:10px;padding:.55rem .7rem;width:100%;min-width:0}
+.names input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{border:1px solid var(--line-hi);background:var(--glass);color:var(--muted);border-radius:999px;padding:.42rem .8rem;font-weight:600;font-size:.86rem;touch-action:manipulation;min-height:38px}
+.chip[aria-pressed="true"]{color:#06210f;border-color:transparent;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+.chip:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.1);color:var(--text)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.55rem .9rem}
+.opt{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18);cursor:pointer;font-size:.93rem;min-height:44px}
+.opt input{width:20px;height:20px;margin-top:.1rem;accent-color:var(--acc);flex:none}
+.opt small{display:block;color:var(--faint);font-size:.78rem}
+.bigstart{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.bigstart .btn.primary{font-size:1.1rem;padding:.85rem 1.7rem;border-radius:14px}
+.sumline{color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
+.sumline b{color:var(--text)}
+/* play */
+.scorebar{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .7rem}
+.team{flex:1 1 130px;min-width:0;padding:.55rem .85rem;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.04);position:relative;transition:border-color .2s,background .2s,transform .2s}
+.team .nm{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .nm i{width:10px;height:10px;border-radius:3px;background:var(--tc);flex:none}
+.team .sc{font:800 1.7rem/1.15 var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.team .sc.neg{color:#fca5a5}
+.team.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,rgba(255,255,255,.03));transform:translateY(-1px)}
+.team.on .nm{color:var(--text)}
+.team .turn{position:absolute;right:.6rem;top:.5rem;font:700 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tc);opacity:0}
+.team.on .turn{opacity:1}
+.status{margin:.1rem 0 .6rem;font-weight:700;color:var(--text);font-size:1.02rem;min-height:1.5em}
+.status small{font-weight:500;color:var(--muted)}
+.boardwrap{width:100%}
+.board{display:grid;gap:5px;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto repeat(5,minmax(58px,1fr))}
+.bh{display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .3rem;border-radius:10px;background:linear-gradient(160deg,#6b5230,#43321b);border:1px solid rgba(253,224,71,.28);color:#fff6dc;font:800 .8rem/1.15 var(--font);letter-spacing:.01em;text-transform:uppercase;min-height:56px;overflow-wrap:break-word}
+.bh .full{display:none}
+.bc{display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(74,222,128,.28);background:linear-gradient(160deg,#14532d,#0b2e1a);color:var(--acc2);font:800 clamp(1.1rem,3.4vw,2rem) var(--font);letter-spacing:-.02em;text-shadow:0 2px 0 rgba(0,0,0,.35);touch-action:manipulation;transition:transform .12s,filter .15s,box-shadow .15s;padding:0}
+.bc:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px);box-shadow:0 10px 24px -14px var(--acc)}
+.bc:active:not(:disabled){transform:scale(.97)}
+.bc:disabled{cursor:default;color:transparent;text-shadow:none;background:rgba(255,255,255,.035);border-color:var(--line)}
+.bc .mk{font:800 1.3rem var(--font);color:var(--faint)}
+.bc.ok .mk{color:#86efac}.bc.no .mk{color:#fca5a5}
+.toolrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center;justify-content:space-between}
+.toolrow .left{display:flex;gap:.6rem;flex-wrap:wrap}
+.prog{color:var(--faint);font-size:.84rem}
+/* clue */
+.clue{position:fixed;inset:0;z-index:20;overflow-y:auto;background:radial-gradient(1000px 600px at 50% -10%,#16365a,transparent 70%),linear-gradient(180deg,#0a1226,#07080f);animation:fade .25s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.clue-in{max-width:980px;margin:0 auto;padding:1rem 1.1rem 2rem;min-height:100%;display:flex;flex-direction:column;gap:.9rem}
+.cl-top{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;justify-content:space-between}
+.cl-cat{font:800 .85rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--acc2)}
+.cl-val{font:800 1.5rem var(--font);color:var(--acc2);font-variant-numeric:tabular-nums}
+.cl-who{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:999px;border:1px solid var(--tc,var(--line-hi));background:color-mix(in srgb,var(--tc,#fff) 14%,transparent);font-weight:700;font-size:.9rem}
+.cl-who i{width:10px;height:10px;border-radius:3px;background:var(--tc,#fff)}
+.dd-banner{align-self:center;padding:.4rem 1.2rem;border-radius:999px;background:linear-gradient(110deg,#fde047,#fb923c);color:#2b1500;font:800 1rem var(--font);letter-spacing:.06em;text-transform:uppercase;animation:pop .5s both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.timer{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transition:background .2s}
+.timer.low i{background:linear-gradient(90deg,#f87171,#fb923c)}
+.cl-q{margin:.4rem 0 .2rem;font:700 clamp(1.3rem,3.3vw,2.2rem)/1.3 var(--font);letter-spacing:-.01em;text-wrap:balance}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.ans{display:flex;align-items:center;gap:.8rem;text-align:left;padding:.8rem 1rem;min-height:64px;border-radius:14px;border:2px solid var(--line-hi);background:rgba(255,255,255,.055);font:600 clamp(1rem,2.1vw,1.35rem)/1.3 var(--font);color:var(--text);touch-action:manipulation;transition:background .15s,border-color .15s,transform .1s}
+.ans .lt{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.1);font:800 1rem var(--mono)}
+.ans:hover:not(:disabled){background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.4)}
+.ans:active:not(:disabled){transform:scale(.985)}
+.ans:disabled{cursor:default}
+.ans.right{border-color:#4ade80;background:rgba(74,222,128,.2)}
+.ans.right .lt{background:#4ade80;color:#052e16}
+.ans.wrong{border-color:#f87171;background:rgba(248,113,113,.16);text-decoration:line-through;text-decoration-color:rgba(248,113,113,.7)}
+.ans.wrong .lt{background:#f87171;color:#3b0707}
+.ans.dim{opacity:.45}
+.fb{border-radius:14px;padding:.85rem 1rem;border:1px solid var(--line-hi);background:rgba(255,255,255,.05);font-size:clamp(1rem,1.9vw,1.2rem);line-height:1.45}
+.fb b.t{display:block;font:800 1.15rem var(--font);margin-bottom:.15rem}
+.fb.good{border-color:rgba(74,222,128,.55);background:rgba(74,222,128,.1)}
+.fb.good b.t{color:#86efac}
+.fb.bad{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.09)}
+.fb.bad b.t{color:#fca5a5}
+.fb.steal{border-color:rgba(253,224,71,.6);background:rgba(253,224,71,.09)}
+.fb.steal b.t{color:var(--acc2)}
+.cl-foot{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:auto;padding-top:.4rem}
+.cl-foot .btn{min-width:150px;font-size:1.05rem;padding:.8rem 1.4rem}
+.wager{display:grid;gap:.9rem;justify-items:center;text-align:center;margin:.4rem 0}
+.wager .amt{font:800 clamp(2.4rem,9vw,4rem)/1 var(--font);color:var(--acc2);font-variant-numeric:tabular-nums}
+.wager input[type=range]{width:min(560px,100%);accent-color:var(--acc)}
+.wager .quick{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.wager p{margin:0;color:var(--muted)}
+.numin{font:800 1.4rem var(--font);width:7ch;text-align:center;color:var(--text);background:rgba(0,0,0,.3);border:1px solid var(--line-hi);border-radius:10px;padding:.3rem .4rem}
+.fin-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.6rem .8rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.fin-row .who{flex:1 1 170px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .5rem;min-width:0}
+.fin-row .who i{width:10px;height:10px;border-radius:3px;background:var(--tc);flex:none}
+.fin-row .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin-row .who small{color:var(--muted);font-weight:600;flex:1 0 100%;padding-left:1.1rem}
+.pick{display:flex;gap:.45rem}
+.pick button{width:52px;height:46px;border-radius:10px;border:2px solid var(--line-hi);background:rgba(255,255,255,.06);font:800 1.1rem var(--mono);touch-action:manipulation}
+.pick button:hover:not(:disabled){background:rgba(255,255,255,.14)}
+.pick button:disabled{cursor:default;opacity:.55}
+.pick button.sel{border-color:var(--acc2);background:rgba(253,224,71,.18);opacity:1}
+.locked{color:#86efac;font-weight:700}
+.fin-res{display:grid;gap:.5rem}
+.fin-res .fin-row.ok{border-color:rgba(74,222,128,.5)}
+.fin-res .fin-row.no{border-color:rgba(248,113,113,.5)}
+.fin-res .delta{font:800 1.1rem var(--font);font-variant-numeric:tabular-nums}
+.fin-res .delta.p{color:#86efac}.fin-res .delta.m{color:#fca5a5}
+/* results */
+.res{max-width:760px;margin:0 auto;text-align:center;padding:1.6rem 1.2rem}
+.res h2{margin:.2rem 0;font:800 clamp(1.6rem,5vw,2.4rem) var(--font);letter-spacing:-.03em}
+.res .bigscore{font:800 clamp(2.6rem,10vw,4.4rem)/1.05 var(--font);background:linear-gradient(110deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.rank{display:grid;gap:.45rem;margin:1rem auto;max-width:520px;text-align:left}
+.rank .fin-row{font-size:1.05rem}
+.rank .fin-row .sc{margin-left:auto;font:800 1.3rem var(--font);font-variant-numeric:tabular-nums}
+.rank .fin-row.win{border-color:var(--acc2);background:rgba(253,224,71,.1)}
+.bars{display:grid;gap:.35rem;margin:.8rem auto 1rem;max-width:520px;text-align:left}
+.bar{display:grid;grid-template-columns:minmax(110px,150px) 1fr 3.4rem;gap:.6rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.bar .trk{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar .trk i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px}
+.bar b{color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.res .btn-row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1rem}
+.newbest{display:inline-block;margin:.4rem 0;padding:.25rem .8rem;border-radius:999px;background:linear-gradient(110deg,#fde047,#fb923c);color:#2b1500;font:800 .8rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
+dialog{max-width:min(640px,calc(100vw - 1.4rem));max-height:calc(100dvh - 1.4rem);overflow:auto}
+dialog h3{margin:1rem 0 .3rem;font:800 .95rem var(--font);color:var(--acc2)}
+dialog p{color:var(--muted);font-size:.93rem;margin:.3rem 0}
+dialog ul.src{padding-left:1.1rem;margin:.3rem 0 .8rem}
+dialog ul.src a{color:#bde6ff;word-break:break-word}
+dialog .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:.5rem 0}
+dialog .stat-grid div{padding:.6rem .7rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center}
+dialog .stat-grid b{display:block;font:800 1.4rem var(--font);color:var(--text)}
+dialog .stat-grid span{font-size:.75rem;color:var(--muted)}
+dialog .dbtns{display:flex;gap:.6rem;margin-top:1rem}
+dialog .dbtns .btn{width:auto;flex:1}
+dialog .bars{max-width:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:640px){
+  .bh .full{display:inline}.bh .short{display:none}
+  .bh{font-size:.82rem}
+}
+@media (min-width:900px){
+  .boardwrap{height:max(430px,calc(100dvh - 300px))}
+  .board{height:100%}
+  .bh{font-size:1rem;padding:.6rem .5rem}
+  html.big .boardwrap{height:max(430px,calc(100dvh - 330px))}
+}
+@media (max-width:640px){
+  .bh{font-size:.64rem;padding:.35rem .15rem;min-height:46px;letter-spacing:0}
+  .board[data-n="6"] .bh{font-size:.56rem}
+  .board{gap:4px;grid-template-rows:auto repeat(5,minmax(54px,1fr))}
+  .bc{font-size:clamp(1rem,5vw,1.3rem);border-radius:8px}
+  .team .sc{font-size:1.35rem}
+  .team .turn{top:auto;bottom:.6rem}
+  html.big .bh{font-size:.54rem}
+  html.big .board[data-n="6"] .bh{font-size:.48rem}
+  .answers{grid-template-columns:1fr}
+  .cl-q{font-size:1.28rem}
+  .title .sub{display:none}
+  .top{padding:.6rem .8rem .3rem;gap:.5rem}
+  .wrap{padding:.3rem .8rem 2rem}
+  .bar{grid-template-columns:100px 1fr 3rem}
+  .cl-foot .btn{flex:1}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .cl-q{font-size:1.15rem;margin:.1rem 0}
+  .ans{min-height:48px;padding:.5rem .8rem}
+  .clue-in{gap:.5rem;padding:.6rem 1rem 1rem}
+  .answers{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/" aria-label="Back to scottsummers.github.io">← Home</a>
+  <h1 class="title"><i aria-hidden="true"></i>Trail Quiz Board <span class="sub">Scouting trivia</span></h1>
+  <div class="actions">
+    <button class="btn" id="helpBtn" type="button">How to play</button>
+    <button class="btn" id="statsBtn" type="button">Stats</button>
+    <button class="btn" id="aboutBtn" type="button">About</button>
+    <button class="btn" id="fsBtn" type="button" hidden>Full screen</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="setup" class="setup" aria-label="Game setup">
+    <div>
+      <p class="lede">Pick a clue, choose the right answer, and learn why. Twelve scouting categories from knots to rank requirements, a different board every game.</p>
+    </div>
+    <div class="panel glass">
+      <h2 class="sec">Who is playing?</h2>
+      <div class="row">
+        <div class="seg" id="modeSeg" role="group" aria-label="Game mode">
+          <button type="button" data-v="solo" aria-pressed="true">Solo practice</button>
+          <button type="button" data-v="team" aria-pressed="false">Pass &amp; play</button>
+        </div>
+        <div class="seg" id="teamSeg" role="group" aria-label="Number of teams" hidden>
+          <button type="button" data-v="2" aria-pressed="true">2 teams</button>
+          <button type="button" data-v="3" aria-pressed="false">3 teams</button>
+          <button type="button" data-v="4" aria-pressed="false">4 teams</button>
+        </div>
+      </div>
+      <div class="names" id="names" hidden></div>
+      <p class="sumline" id="modeNote">Play on your own and beat your best score.</p>
+    </div>
+    <div class="panel glass">
+      <h2 class="sec">Board</h2>
+      <div class="row">
+        <label class="lab">Categories on board</label>
+        <div class="seg" id="sizeSeg" role="group" aria-label="Categories on the board">
+          <button type="button" data-v="5" aria-pressed="true">5</button>
+          <button type="button" data-v="6" aria-pressed="false">6</button>
+        </div>
+      </div>
+      <div class="row" style="align-items:flex-start">
+        <label class="lab" id="catLab">Use these categories</label>
+        <div style="flex:1 1 300px">
+          <div class="chips" id="catChips" role="group" aria-labelledby="catLab"></div>
+          <p class="sumline" id="catNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="panel glass">
+      <h2 class="sec">Rules</h2>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="oPenalty"><span>Lose points on a wrong answer<small>Daily Double and Final always risk your wager.</small></span></label>
+        <label class="opt" id="oStealWrap"><input type="checkbox" id="oSteal" checked><span>Steal chance<small>After a wrong answer, the next team may try for the points.</small></span></label>
+        <label class="opt"><input type="checkbox" id="oFinal" checked><span>Final round<small>One last question and a secret wager.</small></span></label>
+        <label class="opt"><input type="checkbox" id="oBig"><span>Big text for projector<small>Makes everything larger.</small></span></label>
+      </div>
+      <div class="row">
+        <label class="lab">Answer timer</label>
+        <div class="seg" id="timerSeg" role="group" aria-label="Answer timer">
+          <button type="button" data-v="0" aria-pressed="true">Off</button>
+          <button type="button" data-v="20" aria-pressed="false">20 s</button>
+          <button type="button" data-v="30" aria-pressed="false">30 s</button>
+        </div>
+      </div>
+    </div>
+    <div class="bigstart">
+      <button class="btn primary" id="startBtn" type="button">Start game</button>
+      <button class="btn" id="resumeBtn" type="button" hidden>Resume last game</button>
+    </div>
+    <p class="sumline" id="sumline"></p>
+  </section>
+
+  <section id="play" hidden aria-label="Game board">
+    <div class="scorebar" id="scorebar" aria-live="polite"></div>
+    <div class="status" id="status"></div>
+    <div class="boardwrap"><div class="board" id="board" role="grid" aria-label="Clue board"></div></div>
+    <div class="toolrow">
+      <div class="left">
+        <button class="btn" id="finBtn" type="button">Go to final round ›</button>
+        <button class="btn" id="quitBtn" type="button">Quit to menu</button>
+      </div>
+      <span class="prog" id="prog"></span>
+    </div>
+  </section>
+
+  <section id="final" hidden aria-label="Final round">
+    <div class="panel glass" style="max-width:820px;margin:0 auto">
+      <div id="finalIn"></div>
+    </div>
+  </section>
+
+  <section id="results" hidden aria-label="Results">
+    <div class="res glass" id="resIn"></div>
+  </section>
+</main>
+
+<div class="clue" id="clue" hidden role="dialog" aria-modal="true" aria-labelledby="clQ">
+  <div class="clue-in" id="clueIn"></div>
+</div>
+
+<dialog id="helpDlg" aria-labelledby="helpH">
+  <h2 id="helpH"><span>How to play</span></h2>
+  <ul>
+    <li><b>Pick a clue.</b> Higher values (100 to 500) are harder.</li>
+    <li><b>Choose an answer.</b> Tap or click one of four choices, or press 1 to 4 (or A to D). You'll always see a short explanation.</li>
+    <li><b>Score.</b> A right answer adds its value. If "lose points" is on, a wrong answer takes it away.</li>
+    <li><b>Pass &amp; play.</b> Teams take turns. The team that answers correctly picks the next clue. With steals on, other teams get a turn after a wrong answer.</li>
+    <li><b>Daily Double.</b> One clue hides a wager. Bet some or all of your points, then answer. A wrong answer loses your wager.</li>
+    <li><b>Final round.</b> Every team makes a secret wager, then answers one last question.</li>
+  </ul>
+  <p>Your best score and stats are saved on this device only.</p>
+  <button class="btn primary" type="button" data-close>Got it</button>
+</dialog>
+
+<dialog id="statsDlg" aria-labelledby="statsH">
+  <h2 id="statsH"><span>Your stats</span></h2>
+  <div id="statsBody"></div>
+  <div class="dbtns"><button class="btn" type="button" id="resetStats">Reset stats</button><button class="btn primary" type="button" data-close>Close</button></div>
+</dialog>
+
+<dialog id="aboutDlg" aria-labelledby="aboutH">
+  <h2 id="aboutH"><span>About Trail Quiz Board</span></h2>
+  <p>A practice game for Scouts BSA youth and their troops. Every question was written for this game and paraphrased from public Scouting America material. It is a study aid, not an official test, so always check your handbook and leaders for the current rules.</p>
+  <p>Unofficial. Not affiliated with or endorsed by Scouting America or any other scouting organization. Names and marks belong to their owners. No accounts, no tracking, nothing is sent anywhere.</p>
+  <h3>Sources used</h3>
+  <ul class="src">
+    <li><a href="https://www.scouting.org/wp-content/uploads/2025/12/Scouts-BSA-Rank-Requirements.pdf" target="_blank" rel="noopener">Scouts BSA Rank Requirements</a> (Scouting America). Scout through Eagle. Rank requirements were last changed in 2025, with no rank changes in the 2026 advancement updates.</li>
+    <li><a href="https://www.scouting.org/wp-content/uploads/2025/12/Advancement-updates-2026_2.pdf" target="_blank" rel="noopener">Advancement Updates 2026</a> (Scouting America).</li>
+    <li><a href="https://www.scouting.org/health-and-safety/gss/gss02/" target="_blank" rel="noopener">Guide to Safe Scouting: Aquatics Safety</a>. Safe Swim Defense, Safety Afloat, swimmer and beginner tests.</li>
+    <li><a href="https://www.scouting.org/health-and-safety/gss/gss06/" target="_blank" rel="noopener">Guide to Safe Scouting: Chemical Fuels and Equipment</a>. Stoves, fuels and no flames in tents.</li>
+    <li><a href="https://www.scouting.org/outdoor-programs/outdoor-ethics/outdoor-code/" target="_blank" rel="noopener">The Outdoor Code</a> (Scouting America).</li>
+    <li><a href="https://lnt.org/why/7-principles/" target="_blank" rel="noopener">The 7 Principles of Leave No Trace</a> (Leave No Trace Center for Outdoor Ethics).</li>
+    <li><a href="https://www.scoutingnewsroom.org/boy-scouts-of-america-to-become-scouting-america/" target="_blank" rel="noopener">Scouting America name announcement</a> (Scouting Newsroom, May 7, 2024). Name effective February 8, 2025.</li>
+    <li>Scouts BSA Handbook topics: knots and lashings, first aid, map and compass, camping and cooking, tools and fire, citizenship and the U.S. flag.</li>
+    <li>Standard first aid guidance for CPR and common injuries, such as American Heart Association CPR guidelines, and the U.S. Flag Code.</li>
+  </ul>
+  <button class="btn primary" type="button" data-close>Close</button>
+</dialog>
+
+<dialog id="confirmDlg" aria-labelledby="confH">
+  <h2 id="confH"><span id="confT">Are you sure?</span></h2>
+  <p id="confP"></p>
+  <div class="dbtns"><button class="btn" type="button" id="confNo">Keep playing</button><button class="btn primary" type="button" id="confYes">Yes</button></div>
+</dialog>
+
+<script>
+"use strict";
+(function(){
+var BANK={"cats":[{"id":"cc","name":"Camping & Cooking","short":"Camping","c":[["Which of these belongs on the Scout basic essentials list?","Water bottle","Video game console","Hair dryer","Skateboard","The basics include pocketknife, first-aid kit, extra clothing, rain gear, water bottle, flashlight, trail food, matches and fire starters, sun protection, and map and compass."],["Where should you never store food overnight?","In your tent","In a closed cooler","In a bear canister","In a car's trunk where allowed","Food smells attract animals. Keep it away from where you sleep."],["What should you do before touching food or cooking?","Wash your hands with soap","Put on gloves only","Wipe hands on your pants","Drink some water","Clean hands help stop the spread of germs."],["Why should every patrol member help with meals and cleanup?","The work is shared and the patrol works as a team","So the adults do not have to help at all","So one Scout can do all the cooking alone","Because only the cook may wash the dishes","Sharing meal duties is fair and builds teamwork."],["Which clothing material is a poor choice in cold, wet weather because it stays wet and chills you?","Cotton","Wool","Fleece","Synthetic fabric","Cotton holds water and pulls heat away from your body."],["What does a sleeping pad do?","Insulates you from the cold ground","Keeps your tent from blowing away","Helps your tent stay waterproof","Makes your sleeping bag lighter","The ground steals heat, so a pad under your bag keeps you warmer and more comfortable."],["What does a ground cloth under a tent help do?","Protect the tent floor and keep moisture out","Hold the tent poles in place at night","Keep animals out of your tent at night","Make the tent look nicer around camp","A ground cloth or footprint shields the floor from sharp objects and ground moisture."],["How many food groups are on MyPlate?","Five","Three","Seven","Ten","MyPlate groups: fruits, vegetables, grains, protein and dairy."],["Which is the best place to pitch a tent?","Flat, well-drained ground","The bottom of a dry gully","Under dead branches","At the very edge of a lake","A flat, high, well-drained site keeps your tent dry and safe."],["In a patrol, the Scout who plans the menu and shops for food is often called the:","Grubmaster","Quartermaster","Scribe","Historian","The grubmaster plans meals and buys food. The quartermaster takes care of equipment."],["In what order do you clean dishes at camp?","Wash, rinse, sanitize","Rinse, dry, put away","Sanitize, wash, rinse","Dry, wash, rinse","A three-step cleanup of wash, rinse and sanitize helps kill germs."],["Which food needs to stay cold in a cooler on a weekend campout?","Raw chicken","Dried pasta","Peanut butter","Granola bars","Raw meat, dairy and eggs must stay at 40°F or colder to be safe."],["Bacteria grow fastest in food between which temperatures?","40°F and 140°F","0°F and 32°F","150°F and 200°F","60°F and 80°F","This is the 'danger zone'. Keep cold food cold and hot food hot."],["What is it called when germs from raw meat spread to other foods?","Cross-contamination","Pasteurization","Fermentation","Dehydration","Keep raw meat separate from foods that won't be cooked, and use clean tools and surfaces."],["How long should you wash your hands with soap?","About 20 seconds","About 2 seconds","About 5 seconds","About 5 minutes","Scrub for about 20 seconds, the length of singing 'Happy Birthday' twice."],["What is a 'widowmaker' at a campsite?","A dead branch that could fall on a tent","A broken tent stake left in the ground","A special knot used for heavy loads","A type of camp stove used by cooks","Look up before you pitch. Don't camp under dead limbs or leaning trees."],["Where should the heaviest gear go in a backpack?","Close to your back, between the shoulder blades","Dangling outside the pack","At the very bottom, far from your back","Strapped on the front","Keeping weight close to your back and high in the pack helps balance."],["Which food is a good example of 'trail food' for quick energy?","Trail mix","Raw eggs","Fresh milk","Frozen steak","Trail food is light, doesn't spoil and gives quick energy."],["In bear country, what else must be stored with your food?","Anything with a scent, like toothpaste and sunscreen","Nothing else, because only food attracts animals","Only leftover food scraps and wrappers","Items that are made of plastic or metal","Toothpaste, soap and deodorant smell like food to animals."],["What internal temperature makes cooked chicken or turkey safe to eat?","165°F","120°F","140°F","100°F","Use a food thermometer to be sure. Ground beef needs 160°F."],["How should you choose a sleeping bag for a trip?","One rated at or below the lowest temperature you expect","One rated for the warmest night of the year","The biggest and fluffiest one on the shelf","One that matches the color of your tent","A bag with a lower temperature rating than the nighttime low keeps you warm."],["Which nutrient gives the body the fastest energy?","Carbohydrates","Protein","Vitamins","Water","Carbs are quick fuel for hiking. Protein and fat give longer-lasting energy and help rebuild muscles."],["What should you do with leftover cooking grease?","Let it cool and pack it out with your trash","Pour it on the ground far from the tents","Bury it in a hole a foot deep","Mix it into the fire to burn it away","Grease attracts animals and pollutes water. Pack it out."],["How long do you boil water to make it safe where the elevation is low?","One minute at a rolling boil","Ten seconds at a rolling boil","Until the water is warm to touch","Thirty minutes at a rolling boil","A rolling boil for one minute kills the germs that make people sick."],["Above about 6,500 feet elevation, how long should water boil to be safe?","Three minutes","One minute","Ten minutes","Thirty seconds","At higher elevations water boils at a lower temperature, so boil it longer."],["Where should a patrol cook and store food in relation to sleeping tents?","Well away from the sleeping area","Right next to the tent door","Inside the tents","Directly under the sleeping bag","Cooking and eating away from tents keeps smells (and animals) away from where you sleep."],["Which is the correct way to handle raw meat on a campout?","Keep it separate, cold, and wash hands and tools after","Keep it on top of food that won't be cooked","Rinse it in the creek before using it","Leave it out until the stove is ready","Cross-contamination makes people sick. Separate, chill, cook, clean."],["Why should you plan menus using MyPlate or the current USDA model?","So meals give balanced nutrition and energy for the activity","So that all the food costs the same amount","So the cooler has room for extra desserts","So nobody ever has to cook at camp","Hiking and camping need a lot of energy, so good nutrition matters."],["Which is the most important factor when choosing a tent site?","Flat, well-drained, and clear of hazards overhead","Close to the trail under a large dead tree","Right at the water's edge so water is handy","In a low dip so the wind can't reach it","A safe site prevents falling limbs, flooding and a bad night."],["Which sleeping system is best for staying warm in cold weather?","An insulated pad plus a rated sleeping bag","A cotton blanket spread right on the ground","A thin tarp and a pillow made of clothes","A hoodie and a pair of dry socks only","Insulation underneath you matters as much as the bag on top."]]},{"id":"cz","name":"Citizenship & Flag","short":"Flag","c":[["How many stars are on the U.S. flag?","50","13","48","52","There is one star for each state."],["How many stripes are on the U.S. flag?","13","50","7","10","The 13 stripes stand for the original thirteen colonies."],["The Pledge of Allegiance ends with 'with liberty and justice for ___.'","All","Some","Many","Everyone here","The final words are 'with liberty and justice for all.'"],["What should never happen to the U.S. flag?","It should never touch the ground","It should never be folded","It should never be lowered","It should never be flown on a pole","Treat the flag with respect and never let it drag on the ground or floor."],["What colors are the U.S. flag?","Red, white and blue","Red, green and blue","Red, white and yellow","Blue, white and gold","The flag is red, white and blue."],["What is the national anthem called?","The Star-Spangled Banner","America the Beautiful","Yankee Doodle","This Land Is Your Land","It is the song played at flag ceremonies and sporting events."],["When the U.S. flag is folded, it ends up in the shape of a:","Triangle","Rectangle","Square","Circle","The flag is folded into a triangle with only the blue field with stars showing."],["What is the minimum voting age in U.S. national elections?","18","16","21","25","The 26th Amendment set the voting age at 18."],["The first ten amendments to the Constitution are known as the:","Bill of Rights","Declaration of Independence","Preamble","Articles of Confederation","The Bill of Rights protects freedoms like speech, religion and a fair trial."],["The flag should be flown at night only if it is:","Lit up","Folded","Lowered halfway","Wet","A flag flown at night should be lit. Otherwise it's lowered at sunset."],["Which U.S. holiday celebrates the flag on June 14?","Flag Day","Memorial Day","Independence Day","Labor Day","Flag Day marks the adoption of the flag in 1777."],["What do Scouts in uniform do during the Pledge of Allegiance?","Give the Scout salute","Put their hands in their pockets","Sit down","Wave the flag","In uniform, Scouts salute. Others put their right hand over their heart."],["In the Pledge, 'indivisible' means:","Cannot be divided","Very large","Very old","Chosen by everyone","The nation can't be split apart."],["Which is the proper way to dispose of a worn-out flag?","In a respectful ceremony, usually by burning","Throw it in the trash with other waste","Cut it into pieces and use it as rags","Give it away to anyone who wants it","A flag that is no longer fit to fly is retired with dignity."],["Which is NOT one of the three branches of the U.S. government?","Military","Legislative","Executive","Judicial","Congress (legislative) makes laws, the President (executive) carries them out, and the courts (judicial) interpret them."],["The blue field of stars on the U.S. flag is called the:","Union","Fly","Header","Staff","The union is the blue section with the stars in the upper corner."],["Which is a responsibility of U.S. citizens?","Obeying laws","Always agreeing with the government","Keeping the flag in a drawer","Staying out of the community","Citizens obey laws, pay taxes, serve on juries when called, and take part in their community."],["Which Scouting requirement asks you to explain what respect is due the flag?","Second Class","Scout","Tenderfoot","First Class","Second Class includes participating in a flag ceremony and explaining respect for the flag."],["When the flag is displayed flat against a wall, the union (blue field) should be:","At the upper left as the viewer looks at it","At the upper right as the viewer looks at it","At the lower left as the viewer looks at it","At the lower right as the viewer looks at it","The blue field goes to the flag's own right, which is the viewer's left."],["To fly the flag at half-staff, you first:","Raise it to the peak, then lower it to half-staff","Fold it in half and then raise it up","Raise it only halfway up the pole directly","Lower it to the ground and then raise it","Raise it briefly to the peak, then lower. At the end of the day, raise to the peak again before lowering it all the way."],["Which amendment protects freedom of speech, religion, press, assembly and petition?","First Amendment","Second Amendment","Fifth Amendment","Tenth Amendment","The First Amendment protects these basic freedoms."],["How many United States senators are there?","100","50","435","538","Each state has two senators. 50 states times 2 equals 100."],["Who passes laws for the United States?","Congress","The Supreme Court","The President alone","The Cabinet","Congress is made up of the Senate and the House of Representatives."],["Which Scouting requirement asks you to visit with an elected official, judge or teacher about citizens' rights and obligations?","First Class","Tenderfoot","Second Class","Scout","First Class requirement 9a asks Scouts to discuss constitutional rights and obligations with an approved person."],["Which year did Congress add 'under God' to the Pledge of Allegiance?","1954","1892","1776","1990","The Pledge was written in 1892. 'Under God' was added in 1954."],["The U.S. Flag Code says no part of the flag should be used as:","A costume or athletic uniform","A banner at a flag ceremony","A parade flag","A memorial display","The flag is a symbol and should not be used as clothing or costume."],["How many amendments does the U.S. Constitution have?","27","10","13","50","There have been 27 amendments, the first ten being the Bill of Rights."],["When the flag is carried with other flags in a parade, it should be:","In front or at the marching right","In the back","Lowered to touch the others","Carried sideways","The U.S. flag leads the procession or goes at the marching right."],["In the Pledge, 'republic' means:","A country whose leaders are elected by the people","A country ruled by a king or queen","A country with no laws or government","A group of states with separate leaders","The United States is a republic in which citizens elect their representatives."],["What is the Constitution's opening phrase?","We the People","In God We Trust","Life, Liberty and Happiness","Peace and Union","The Preamble begins with 'We the People of the United States...'"]]},{"id":"fa","name":"First Aid","short":"First Aid","c":[["What should you do first for a minor scrape?","Wash it with soap and water, then cover it","Rub it with salt and leave it uncovered","Pour hot water over it and wrap it tight","Leave it dirty so it dries out fast","Washing out dirt helps prevent infection. Then cover the scrape with a clean bandage."],["What number do you call in the U.S. for a serious emergency?","911","411","511","811","911 connects you to emergency dispatchers. Stay on the line until they tell you to hang up."],["For a nosebleed, you should:","Sit up, lean forward and pinch the soft part of your nose","Lie flat on your back and tilt your head back","Stuff cotton far up the nose and lie down","Blow your nose hard to clear the blood","Leaning forward keeps blood from running down your throat. Pinch the soft part of the nose and hold."],["What is the first thing to do for a minor (first-degree) burn?","Cool it with cool running water","Put ice right on it and wrap it tightly","Rub butter on it to keep air off it","Pop the blisters to let it heal faster","Cool water takes the heat out of the burn. Ice can damage skin, and butter traps heat."],["What is the best way to remove a tick?","Use fine-tipped tweezers and pull straight out","Burn it off with a hot match tip","Smother it in petroleum jelly to loosen it","Twist it off quickly with your fingers","Grab the tick close to the skin and pull steadily. Then clean the bite and watch for illness."],["Finish the saying: 'Leaves of ___, let it be.'","Three","Two","Five","Seven","Poison ivy and poison oak usually have clusters of three leaves. Learn to spot them and stay clear."],["Before you help an injured person, what should you check first?","That the scene is safe for you","Their pockets for ID","How old they are","Whether they are a Scout","If you get hurt too, nobody gets helped. Look for danger first, then help."],["What is the best way to protect a blister on your foot?","Cover it with padding or a bandage, and don't pop it","Pop it right away with a pin and peel the skin","Rub it hard with a rough towel to dry it","Pour hot water on it to clean it out","An intact blister is a natural bandage. Pad around it and keep it clean and covered."],["What should you do for a conscious adult who is choking and cannot cough or speak?","Give abdominal thrusts","Give them a drink of water","Lay them down and tilt their head back","Slap their face","Abdominal thrusts (the Heimlich maneuver) push air up to force out the blockage."],["Which is NOT okay to do for frostbite?","Rub the area with snow","Get the person out of the cold","Warm the area gently with warm water","Remove wet clothing","Rubbing frostbitten skin damages it. Warm it slowly with warm (not hot) water and get medical help."],["Which is NOT something to do for a venomous snakebite?","Cut the wound and try to suck out the venom","Keep the person calm and still","Remove tight rings or jewelry near the bite","Get emergency medical help","Cutting and sucking cause more harm. Keep the person calm and get help quickly."],["What is the best way to prevent dehydration on a hike?","Drink water regularly, before you get very thirsty","Drink only when you start to feel thirsty","Save your water for lunch and then drink","Skip water on the trail so you don't stop","Sip often during a hike. By the time you feel very thirsty you are already a bit dehydrated."],["What is the first step for severe bleeding?","Press directly on the wound with a clean cloth or dressing","Rinse it again and again","Take off the cloth to check it every few seconds","Wait to see if it stops","Firm direct pressure is the main way to control severe bleeding. Keep pressing and call for help."],["A hiker who got soaked in cold wind is shivering, clumsy and confused. What is most likely happening?","Hypothermia","Heatstroke","Sunburn","A sprain","Hypothermia is when the body loses heat faster than it makes it. Get the person dry, warm and out of the wind."],["Which heat illness is life-threatening and needs a 911 call right away?","Heatstroke","Heat exhaustion","Sunburn","Windburn","With heatstroke the body's cooling system fails. Call 911 and cool the person quickly while waiting."],["A person is pale, clammy and weak after an injury. For shock, you should:","Lay them down, keep them warm, and get help","Sit them up and give them food and drink","Let them walk around to feel better fast","Pour cold water over them to wake them","Treat for shock by calling for help, lying the person down (if no neck or spine injury), and keeping them warm."],["What is the first aid for heat exhaustion?","Move to shade, cool the person and give sips of water","Wrap them in blankets near a hot fire","Have them keep hiking to sweat it out","Give them a hot drink and some sunscreen","Heat exhaustion means the body is overheating. Rest, shade, cooling and fluids help."],["Why should you stay low in a smoke-filled room?","The cleaner, cooler air is near the floor","Smoke sinks and collects on the floor","Flames can't reach the area near the floor","It makes you harder for others to see","Smoke and hot gases rise, so crawling low gives you better air while you get out."],["Which of these is one of the four 'hurry cases' in Second Class first aid?","Severe bleeding","Sunburn","Blister","Splinter","The hurry cases are stopped breathing, stroke, severe bleeding and ingested poisoning. They need fast action."],["In the FAST test for a stroke, what does the 'T' stand for?","Time to call 911","Temperature","Tingling","Treatment","FAST means Face drooping, Arm weakness, Speech difficulty, Time to call 911."],["In R.I.C.E. for a sprained ankle, what does the 'C' stand for?","Compression","Cleaning","Circulation","Cast","R.I.C.E. stands for Rest, Ice, Compression and Elevation."],["About how many chest compressions per minute are given in CPR?","100 to 120","40 to 60","60 to 80","150 to 200","A steady 100 to 120 per minute is about the beat of many popular songs. Push hard and fast."],["What number calls the national Poison Help line in the U.S.?","1-800-222-1222","1-800-123-4567","1-800-555-0100","1-888-911-0000","Poison Control gives free, expert help any time. Keep the number in your first-aid kit."],["After a bite from a wild raccoon, what is essential?","Wash it well and get medical help","Wait a day to see if it swells up","Put a hot pack on it and rest it","Cover it up and don't tell anyone","Bites from warm-blooded animals can carry rabies. Wash with soap and water, then see a medical professional."],["In CPR on an adult, how many compressions are given before two rescue breaths?","30","5","15","50","The standard adult ratio is 30 compressions to 2 breaths."],["How deep should chest compressions be on an adult?","At least about 2 inches","About half an inch","About 1 inch","About 4 inches","Compressions need to be deep enough to move blood, about 2 inches (5 cm) in an adult."],["What is a swathe in first aid?","A bandage that ties a sling-held arm to the chest","A cold pack that numbs a sprain or strain","A splint made from sticks and tape","A bandage used to stop a nosebleed","A sling carries the arm, and the swathe wraps around the body to keep the arm from swinging."],["What does AED stand for?","Automated External Defibrillator","Automatic Emergency Dressing","Advanced Emergency Device","Artificial Energy Delivery","An AED checks the heart and can deliver a shock. It gives clear spoken instructions."],["If you suspect a neck or spine injury, you should:","Keep them still and call 911 unless in danger","Sit them up and walk them to the car quickly","Turn their head side to side to check it","Pull them to their feet to test their legs","Moving someone with a possible spinal injury can cause permanent harm. Keep them still until trained help arrives."],["For a burn that has blisters, which is right?","Cool it and cover loosely; don't pop blisters","Pop the blisters and scrub the burn clean","Put ice on it and wrap it tightly in tape","Rub on butter and cover it with a bandage","Blisters protect the skin underneath. Serious burns need medical care."]]},{"id":"kn","name":"Knots & Lashings","short":"Knots","c":[["Which knot joins two ropes of the same thickness?","Square knot","Bowline","Clove hitch","Timber hitch","A square knot ('right over left, left over right') joins two ropes of equal size. It's one of the first knots a Scout learns."],["Which knot makes a fixed loop at the end of a rope that won't slip or tighten?","Bowline","Square knot","Taut-line hitch","Sheet bend","The bowline makes a secure loop that holds its size and is easy to untie, even after it has been pulled tight."],["The taut-line hitch is used to:","Adjust the tension of a tent guy line","Join two ropes of different sizes","Make a loop that never slides","Drag a log across the ground","The taut-line hitch slides when you move it but grips when it is under load, so it is perfect for tent lines."],["Two half hitches are mainly used to:","Tie a rope to a post, tree or ring","Join two ropes end to end","Hold two poles at a right angle","Make a loop in the middle of a rope","Two half hitches give a quick, secure way to tie a rope's end to something solid."],["Wrapping thread or twine tightly around the end of a rope to stop it from unraveling is called:","Whipping","Frapping","Coiling","Splicing","Whipping protects the end of a rope. Scouts learn to whip natural-fiber rope and to fuse the ends of synthetic rope."],["If you tie a square knot wrong (right over right, then right over right again), you get a:","Granny knot","Bowline","Figure-eight","Sheepshank","A granny knot looks similar but slips and jams. A correct square knot lies flat and symmetrical."],["Which knot is best for joining two ropes of different thicknesses?","Sheet bend","Square knot","Two half hitches","Clove hitch","The sheet bend grips better than a square knot when one rope is thicker or stiffer than the other."],["At which rank do Scouts first show the bowline?","Second Class","Scout","Tenderfoot","First Class","Second Class asks for both the sheet bend and the bowline, along with fire building, navigation and first aid skills."],["Which two knots are required for the First Class rank?","Timber hitch and clove hitch","Square knot and bowline","Sheet bend and taut-line hitch","Two half hitches and bowline","First Class tools requirements add the timber hitch and clove hitch, plus square, shear and diagonal lashings."],["Which lashing joins two poles that cross at a right angle?","Square lashing","Shear lashing","Round lashing","Whipping","A square lashing holds poles at 90 degrees, like the corner of a camp table or a signal tower."],["In knot-tying, the free end of the rope that you tie with is called the:","Working end","Standing part","Bight","Frapping","The working end does the moving. The standing part is the rest of the rope that stays put."],["Which method protects the end of a nylon (synthetic) rope but should not be used on natural-fiber rope?","Fusing it with heat","Whipping it","Coiling it","Tying it to a post","Synthetic rope melts, so an adult-supervised flame can fuse the ends. Natural fibers burn, so they get whipped with twine."],["Which knot is the best choice for dragging a log or branch?","Timber hitch","Square knot","Bowline","Sheet bend","The timber hitch tightens around a log and holds while you pull, then comes off easily when the load is released."],["Which lashing works best for poles that cross at an angle and tend to spring apart?","Diagonal lashing","Square lashing","Shear lashing","Whipping","A diagonal lashing grips poles that cross but are not at a right angle, such as braces on a frame."],["A shear lashing is often used to make:","An A-frame or set of shear legs","The flat corner of a table","A loop in a rope","A tent stake","Two poles lashed side by side can be spread into an A-frame, like a flagpole hoist or gateway."],["What do frapping turns do in a lashing?","Pull the wrapping turns tight","Make the very first knot","Protect the ends of the rope","Add a decoration to the lashing","Frapping turns go between the poles, across the wraps, and cinch everything tight and snug."],["A U-shaped curve in a rope that does NOT cross itself is called a:","Bight","Loop","Hitch","Whipping","A bight is an open curve. A loop is where the rope crosses over itself."],["What happens to a rope's strength where you tie a knot?","It gets weaker at the knot","It gets stronger","It stays exactly the same","It depends on the rope's color","Every knot bends the fibers sharply, so a knotted rope is weaker than the same rope without a knot."],["Which knot goes with this story: 'The rabbit comes out of the hole, around the tree, and back down the hole'?","Bowline","Clove hitch","Square knot","Taut-line hitch","That memory trick helps Scouts remember how to tie the bowline."],["What is the big advantage of a bowline?","A fixed loop that doesn't slip and is easy to untie","It lets you slide the loop to a new size","It joins two ropes of equal thickness","It works only on poles and never on ropes","Unlike a slip knot, a bowline holds its loop size, and it can still be untied after being loaded."],["What is the correct order for a square lashing?","Clove hitch, wrapping turns, frapping turns, clove hitch","Frapping turns, wrapping turns, clove hitch, clove hitch","Square knot, wrapping turns, square knot, frapping turns","Bowline, frapping turns, wrapping turns, bowline","Start and finish with a clove hitch. Wrap around both poles, then frap between them to tighten."],["For which rank must a Scout demonstrate square, shear and diagonal lashings?","First Class","Second Class","Tenderfoot","Star","First Class asks Scouts to discuss when to use lashings, then use them to build a camp gadget or structure."],["In knot language, a 'bend' joins two ropes together. Which of these is a bend?","Sheet bend","Clove hitch","Taut-line hitch","Timber hitch","A bend joins rope to rope. A hitch ties rope to an object such as a pole, post or log."],["Which statement about the square knot is true?","Good for bundles and bandages, not for life-safety lines","It's the strongest knot and works for any rope","It's the best knot for tying a boat to a dock","It's a lashing used to join poles together","A square knot can slip with slick or unequal rope, so use it for bundles, bandages and packages, not as a life-safety knot."],["Which knot is used to begin a diagonal lashing?","Timber hitch","Clove hitch","Square knot","Sheet bend","A diagonal lashing starts with a timber hitch around both poles where they cross, and finishes with a clove hitch."],["Outside the U.S., the square knot is often called the:","Reef knot","Granny knot","Rolling hitch","Cow hitch","'Reef knot' is the sailors' name for the same knot, used for tying in a sail's reef."],["Which hitch can be tied by dropping two loops over the top of a post, without needing an end?","Clove hitch","Timber hitch","Two half hitches","Taut-line hitch","The clove hitch can be made by sliding two loops onto a post. It is quick, but it can slip if the load is not steady."],["Which of these is NOT among the knots Scouts learn for the ranks Scout through First Class?","Trucker's hitch","Bowline","Clove hitch","Sheet bend","The rank requirements cover the square knot, two half hitches, taut-line hitch, sheet bend, bowline, timber hitch and clove hitch."],["How should the poles be placed before you begin a shear lashing?","Side by side, then spread apart after lashing","Crossed at exactly 90 degrees in an X shape","Lined up end to end in one long line","Crossed at a slant like a diagonal brace","Shear lashing is done with parallel poles. After lashing, the tops are spread to form an A-frame."],["Which is the best way to care for your rope?","Keep it dry, coiled and out of long direct sun","Store it wet so it stays soft and bendy","Drag it over gravel to toughen it up","Leave tight knots in it for months","Dry storage, regular inspection and avoiding stepping on it make rope last longer and stay safe."]]},{"id":"nav","name":"Map & Compass","short":"Compass","c":[["Which direction is at the top of most maps?","North","South","East","West","Maps are drawn with north at the top unless they show an arrow pointing elsewhere."],["How many degrees are in a full circle on a compass?","360","100","180","90","A compass dial is marked 0 to 360 degrees. North is 0 (and 360)."],["East is at how many degrees on a compass?","90","180","270","45","North is 0, east 90, south 180 and west 270."],["On a topographic map, the brown squiggly lines show:","Elevation (contour lines)","Roads and trails","Rivers and lakes","Boundary lines","Contour lines connect points that are at the same height above sea level."],["What color shows water on a typical topographic map?","Blue","Green","Brown","Red","Blue is used for lakes, rivers and streams."],["Which star helps you find north at night in the Northern Hemisphere?","Polaris, the North Star","Sirius","Venus","The Moon","Polaris stays nearly over the North Pole, so it is always almost due north."],["On a topographic map, closely spaced contour lines mean:","A steep slope","A flat area","A lake","A road","When contour lines are packed together, the land rises or falls quickly."],["On a standard topographic map, green usually means:","Woods or other vegetation","Water and wetlands only","Roads and trails","Buildings and towns","Green marks forests and other thick vegetation. White means open areas."],["Which compass direction is at 180 degrees?","South","North","East","West","South is straight opposite of north, at 180 degrees."],["Where on a map do you find the meaning of its symbols?","The legend (key)","The title","The scale","The back of the folded map only","The legend shows what each symbol and color stands for."],["The pointer stars at the end of which star group's 'bowl' point toward Polaris?","The Big Dipper","Orion","The Southern Cross","Pegasus","Follow the line through the two outer stars of the Big Dipper's bowl, about five times their distance, to find Polaris."],["The part of a baseplate compass that you turn to set a bearing is the:","Compass housing (dial)","Baseplate","Magnetic needle","Lanyard","The rotating housing is marked with degrees. Turn it to set the direction you want to follow."],["The magnetic needle in a compass points to:","Magnetic north","The geographic North Pole","Polaris","The nearest mountain","A compass needle lines up with Earth's magnetic field, which points to magnetic north."],["What does it mean to 'orient' a map?","Turn it so the map's north matches real north","Fold it so the legend faces north","Mark north in red ink on the map","Rotate it until the scale is on top","An oriented map lines up with the land, so features on the map match what you see."],["On a 1:24,000 map, one inch is about:","2,000 feet","24,000 feet","200 feet","One mile","One inch on the map equals 24,000 inches on the ground, which is 2,000 feet."],["What is a map's contour interval?","The height difference between neighboring contour lines","The distance between two roads on it","The scale of the map in miles","How old the map is in years","Check the contour interval to read how steep the land is."],["In the shadow-stick method, the tip of the first shadow mark points toward:","West","East","North","South","The shadow tip moves west to east as the sun rises in the sky. A line from first mark to second marks east–west."],["The angle between true north and magnetic north is called:","Declination","Bearing","Azimuth","Elevation","Declination varies by location, so check the map for it when you navigate."],["A bearing of 315 degrees points toward which direction?","Northwest","Northeast","Southwest","Southeast","315 is halfway between west (270) and north (360), so northwest."],["On a topographic map, small closed circles of contour lines inside bigger ones usually show:","A hilltop","A lake","A road","A cliff edge only","Rings getting smaller toward the middle mark a hill or peak."],["How many GPS satellites does a receiver need for a good 3D position fix?","At least 4","1","2","12","With signals from at least four satellites a GPS device can work out latitude, longitude and elevation."],["On a topographic map, the thicker labeled brown lines are:","Index contours","Roads","Streams","Property lines","Index contours are labeled with elevations so you can quickly read the heights."],["Lines of longitude run:","North to south","East to west","In a spiral","Diagonally","Lines of longitude (meridians) run from pole to pole. Lines of latitude run east and west."],["What is a pace count used for?","Measuring distance by counting your steps","Finding north without a compass","Telling the time from the sun","Marking trails along the route","Count how many paces you take over a known distance. Then you can estimate how far you've walked."],["If your bearing is 60 degrees, what is the back bearing to return the way you came?","240 degrees","120 degrees","300 degrees","30 degrees","Add or subtract 180. 60 plus 180 equals 240."],["In the memory trick 'red in the shed,' what are you lining up?","The red end of the compass needle with the orienting arrow","The red flag with the direction-of-travel arrow","The map's red roads with the baseplate edge","The north line on the map with your pack","Put the red needle inside the 'shed' (the orienting arrow) and you're facing the bearing you set."],["Which of these can throw off a compass reading?","Nearby metal objects and magnets","Cloudy skies and light rain","Cold air and morning dew","The shade of a big tree","Steel, car engines, power lines and electronics can pull the needle away from north."],["Two points 3 inches apart on a 1:24,000 map are about how far apart on the ground?","6,000 feet","3,000 feet","24,000 feet","600 feet","3 inches times 2,000 feet per inch equals 6,000 feet, a little over a mile."],["Where contour lines cross a stream, the V-shaped bend points:","Upstream (uphill)","Downstream","Toward north","Toward the nearest road","Contours bend upstream when they cross a valley, so the V points uphill."],["At solar noon in the northern United States, the shadow of a stick points roughly:","North","East","South","West","At midday the sun is in the south, so shadows point north."]]},{"id":"nw","name":"Nature & Weather","short":"Nature","c":[["Which animal builds dams on streams?","Beaver","Otter","Muskrat","Heron","Beavers cut trees and pile sticks and mud to build dams and lodges."],["Finish the safety rhyme: 'When thunder roars, ___.'","Go indoors","Run outside","Climb a tree","Take a swim","Lightning can strike miles from a storm. Seek a safe building or vehicle."],["Which can tell you the age of a tree?","Counting its rings","Measuring its height","Counting its leaves","Looking at its roots","Each ring is one year of growth, but you need a cut stump or core to count them."],["Which is a way to get a weather forecast for an outing?","A weather app or National Weather Service","Asking a friend what they think","Guessing from what yesterday was like","Looking at how crowded the park is","Checking an official forecast helps you plan what to pack and whether to go."],["Which do conifers (cone-bearing trees) usually have?","Needles or scale-like leaves","Big flat leaves that fall in autumn","Only flowers and no leaves at all","Thick, waxy leaves like a cactus","Pines, spruces and firs are conifers, and many are evergreen."],["True or false: it's safe to eat wild mushrooms you pick if they look like store-bought ones.","False","True","True if you cook them","True if they're white","Never eat wild plants or mushrooms unless an expert identifies them. Some are deadly look-alikes."],["A heart-shaped track split down the middle was most likely made by a:","Deer","Raccoon","Rabbit","Fox","A deer's hooves are split into two toes, making a heart shape."],["Which track looks like a tiny human hand?","Raccoon","Deer","Dog","Squirrel","Raccoons have long fingers with five toes and often leave handlike prints near water."],["Which of these is a mammal?","Bat","Frog","Eagle","Trout","Bats are the only mammals that truly fly."],["What is a native plant?","One that grows naturally in an area","A plant from a store","A plant that blooms all year","A poisonous plant","Native plants grow naturally in an area, without being introduced by people."],["During a flash flood warning, what is the best advice?","Turn around, don't drown","Drive through shallow water","Cross on foot quickly","Set up camp in the creek bed","Even shallow, moving water can sweep away people and vehicles."],["Which of these is a place NOT to be during lightning?","Under a lone tall tree","Inside a building","In a hard-top car","In a low area away from trees","Lone trees attract strikes, and electricity can jump or travel along the ground."],["The 30-30 rule for lightning says to seek shelter if thunder follows the flash within 30 seconds and to wait how long after the last thunder?","30 minutes","3 minutes","3 hours","30 seconds","If you can count 30 seconds or less between flash and bang, the storm is close. Wait 30 minutes after the last thunder."],["Which of these is an amphibian?","Salamander","Lizard","Turtle","Snake","Amphibians such as frogs and salamanders start life in water and have moist skin."],["Which of these is a natural sign that bad weather may be coming?","Towering dark clouds and a sudden wind shift","A clear blue sky with no wind at all","Calm thin clouds high in the sky","A gentle breeze from the same direction","Quickly building dark clouds, wind shifts and a temperature drop can signal storms."],["In a food chain, which are producers?","Plants","Hawks","Foxes","Mushrooms","Plants make food from sunlight, so almost all food chains start with them."],["What gives leaves their green color?","Chlorophyll","Sap","Wax","Tannin","Chlorophyll absorbs sunlight to make food. It breaks down in fall and shows other colors."],["Which of these is a reptile?","Snake","Frog","Salamander","Newt","Reptiles have dry, scaly skin. Frogs and salamanders are amphibians."],["Which of these is a mollusk?","Snail","Frog","Minnow","Beetle","Snails, clams and slugs are mollusks."],["Falling air pressure (a falling barometer) usually means:","Stormy or unsettled weather is coming","Clear weather is coming for sure","A hurricane is definitely on its way","The water is getting cooler","Falling pressure often means a storm system is approaching."],["About how far away is lightning if you count 10 seconds between flash and thunder?","About 2 miles","About 10 miles","About 1,000 feet","About 20 miles","Thunder takes about 5 seconds to travel one mile."],["Which kind of evidence shows an animal has been somewhere without actually seeing it?","Tracks or scat","A shadow","A tent","A flashlight","Tracks, scat, nests, gnawed nuts and fur are all signs."],["A leaf with several small leaflets branching from one stem is called:","Compound","Simple","Needle","Lobed","A compound leaf has leaflets. A simple leaf has one blade."],["Which helps stop invasive species from spreading?","Using local firewood and cleaning boots and boats","Hauling firewood from far away to camp","Releasing unwanted pets into the woods","Planting non-native seeds along the trail","Insects, plants and animals can hitch rides on firewood, gear and boats. Local wood and clean gear protect habitats."],["Which cloud type is most associated with thunderstorms?","Cumulonimbus","Cirrus","Stratus","Altocumulus","Cumulonimbus clouds are tall, towering and can produce lightning, hail and heavy rain."],["Which is a sign of possible heat illness in hot weather?","Heavy sweating, weakness, headache","Shivering with cold and blue lips","Frozen fingers and chattering teeth","Dry skin and numb toes","Heat exhaustion causes heavy sweating and a weak, tired feeling."],["What is a food web?","Many connected food chains in an ecosystem","A spider's trap hanging in a tree","A map of the trails in a park","A kind of net used for fishing","Food webs show how many plants and animals depend on each other."],["Why should you identify poisonous plants like poison ivy before you camp?","So you can avoid touching them and treat exposure","So you can collect them for souvenirs","So you can burn them for campfire fuel","So you can use them in cooking","Never burn poison ivy. The smoke can cause serious reactions."],["Which weather tool measures wind speed?","Anemometer","Barometer","Thermometer","Hygrometer","An anemometer spins in the wind to measure speed."],["Why are weather forecasts important when planning an outing?","They help you choose gear, route and safety plans","They tell you how long the hike will take","They show where the animals will be","They make the trip more fun to plan","A forecast lets you be prepared, which is the Scout motto."]]},{"id":"oe","name":"Outdoor Ethics","short":"Ethics","c":[["How many principles are there in Leave No Trace?","Seven","Three","Five","Ten","The seven principles of Leave No Trace guide how we visit the outdoors. Scouts learn them all by Scout rank."],["'Pack it in, pack it out' belongs to which Leave No Trace principle?","Dispose of Waste Properly","Respect Wildlife","Minimize Campfire Impacts","Leave What You Find","Anything you bring into the outdoors, including food scraps and litter, goes home with you."],["Which is part of the Outdoor Code?","Be careful with fire","Be first to the summit","Be loud in the outdoors","Be bold in the backcountry","The Outdoor Code: be clean in my outdoor manners, be careful with fire, be considerate in the outdoors, be conservation-minded."],["Why should you never feed wild animals?","It harms their health and makes them rely on people","It makes them faster and stronger runners","It makes them sleepy in the afternoon","It's fine as long as it's small pieces","Human food is bad for wildlife, and animals that lose their fear of people often have to be removed."],["Which of these is a durable surface for hiking and camping?","An established trail or campsite","A patch of wildflowers in a meadow","A soft, mossy bank along a stream","A bed of tiny tree seedlings","Durable surfaces like trails, rock, gravel and dry grass can handle footsteps without lasting damage."],["You find an interesting rock or feather at a campsite. Leave No Trace says to:","Leave it where you found it","Take it home as a souvenir","Trade it","Move it to your tent","'Leave What You Find' means others can enjoy it too, and animals may need it."],["Which Leave No Trace principle is about checking the weather, rules and your gear before a trip?","Plan Ahead and Prepare","Respect Wildlife","Be Considerate of Others","Leave What You Find","Good planning prevents problems and helps protect the places you visit."],["How deep should a cathole be?","6 to 8 inches","1 to 2 inches","2 feet","12 inches","A cathole 6 to 8 inches deep helps waste break down in active soil."],["Which is a good way to Minimize Campfire Impacts?","Use a camp stove or an existing fire ring","Build a big new fire in a meadow","Burn your trash in the fire to get rid of it","Cut live trees for plenty of firewood","Stoves leave almost no trace. When you use a fire, keep it small and use a ring that's already there."],["Which is a way to Be Considerate of Others?","Keep your voice and noise down","Block the trail so you can all chat","Play music from a speaker as you hike","Let your dog roam around off-leash","Be courteous: yield to others and respect the quiet that people go outdoors to enjoy."],["How should you enjoy wildlife?","Watch from a distance and don't approach or follow","Get close to take a selfie with it","Follow it quietly to see where it goes","Toss it some food so it stays near","Giving animals space keeps you safe and keeps them wild."],["The trail is muddy. What does Leave No Trace suggest?","Walk through the mud in the middle of the trail","Step off and walk on the plants beside it","Make a new path around it","Dump rocks into the mud","Going around the mud widens the trail and tramples plants. Waterproof boots and walking through is better."],["How far from water, camps and trails should a cathole be?","About 200 feet (70 adult steps)","About 20 feet from the stream","About 50 feet from the tents","About 1,000 feet from the trail","Keeping waste far away from water keeps streams and lakes clean."],["Which of these is NOT one of the seven Leave No Trace principles?","Always Build a Campfire","Plan Ahead and Prepare","Respect Wildlife","Dispose of Waste Properly","The principles encourage minimizing campfire impacts, not building fires every time."],["Which principle says not to carve names in trees or pick wildflowers?","Leave What You Find","Respect Wildlife","Minimize Campfire Impacts","Dispose of Waste Properly","Leave rocks, plants, feathers and artifacts where they are so everyone can enjoy them."],["How does a Scout 'Respect Wildlife' at camp?","Store food and trash securely so animals can't get it","Leave snacks out for the deer at night","Keep your food in your tent to be safe","Toss scraps into the woods for animals","Food that animals can reach can make them sick or dangerous, and it can end badly for the animal."],["In a popular area, what does Leave No Trace advise about campsites?","Use an established campsite","Make a new site each night","Clear a flat spot and pile rocks","Camp on the lakeshore","Using existing sites keeps the damage in one place so the rest of the area can stay wild."],["What should you do with dishwater at camp?","Strain out food bits, then scatter water far from streams","Pour it straight into the nearest lake","Dump it all in one hole beside your tent","Bury the whole bucket, food bits and all","Strain out food scraps, then spread the water over a wide area at least 200 feet from water."],["How does the Outdoor Code differ from Leave No Trace?","The Outdoor Code is a pledge; LNT gives seven practices","They're the same thing with different names","LNT is only for hikers; the Code is for boaters","The Code is a law and LNT is a suggestion","The Outdoor Code states your commitment, and Leave No Trace shows how to carry it out."],["In the Outdoor Code, 'be conservation-minded' means I will:","Learn and practice caring for soil, water and wildlife","Keep my camping gear dry and organized","Collect natural objects to take home","Stay on paved roads and avoid trails","Conservation means caring for natural resources so they last, and urging others to do the same."],["Which is a good reason to use a stove instead of a campfire?","There's a fire ban, wood is scarce or the area is fragile","It looks nicer and always makes less noise","Stoves are never allowed in the backcountry","It leaves more ashes for the next camper","Stoves are the Leave No Trace choice for cooking in many places. Always follow local fire rules."],["What does 'good campsites are found, not made' mean?","Use existing sites; don't dig or change the ground","Keep looking until you find a perfect one","Build your own site out of piled-up rocks","Always camp far away from other people","Altering a site by digging or clearing causes damage that can last for years."],["Which Leave No Trace principle fits repackaging food at home to cut down on trash?","Plan Ahead and Prepare","Respect Wildlife","Leave What You Find","Be Considerate of Others","Planning ahead helps you carry less trash and have less to pack out."],["Under the Outdoor Code, 'be careful with fire' includes making sure your fire is:","Cold out","Still smoking a little","Left to burn down","Covered with leaves","A fire is only out when you can touch the ashes. Leave a clean fire ring or remove all signs of your fire."],["When gathering firewood where fires are allowed, what size should dead and downed sticks be?","No bigger than your wrist","As big as your leg","Any size you can drag","Only branches still on trees","Small wood burns completely to ash, and larger logs are important homes for wildlife."],["In a fragile area with no soil for catholes, what may you need to do?","Pack out human waste in a toilet system","Bury it in the sand and mark the spot","Leave it under a rock away from camp","Burn it in the fire to get rid of it","Some places have thin soil or heavy use, so waste must be carried out."],["Why shouldn't you cut across switchbacks on a trail?","It causes erosion and damages plants","It makes the trail too steep to walk","It takes longer than staying on the trail","It scares the animals living nearby","Shortcuts become gullies when rain flows down them. Stay on the trail."],["'Micro-trash' (crumbs, bits of wrapper, peels) should be:","Packed out","Buried","Left for animals","Scattered","Even tiny bits of trash add up and harm wildlife. Check your campsite when you leave."],["Which is the best group size to protect the outdoors?","Small groups, or split large ones into smaller ones","Always one very large group together","A group of 40 spread across one site","Exactly twelve Scouts at each site","Small groups cause less impact and are more considerate of other visitors."],["Which part of the Outdoor Code includes the idea 'I will treat the land and other land users with respect'?","Be considerate in the outdoors","Be clean in my outdoor manners","Be conservation-minded","Be careful with fire","Being considerate includes respecting land, other people, and following outdoor ethics."]]},{"id":"ol","name":"Oath, Law & Motto","short":"Oath & Law","c":[["What is the Scout motto?","Be Prepared","Always Ready","Never Give Up","Lead the Way","'Be Prepared' means being ready in mind and body to do what needs to be done."],["What is the Scout slogan?","Do a Good Turn Daily","Be Prepared","Leave It Better","Smile Always","The Scout slogan reminds Scouts to look for ways to help others every day."],["How many points are in the Scout Law?","Twelve","Ten","Eight","Fifteen","The Scout Law has twelve points, from Trustworthy to Reverent."],["What is the first point of the Scout Law?","Trustworthy","Loyal","Helpful","Brave","A Scout is Trustworthy, Loyal, Helpful, Friendly, Courteous, Kind, Obedient, Cheerful, Thrifty, Brave, Clean and Reverent."],["How many fingers are raised in the Scout sign?","Three","Two","Four","Five","The three fingers stand for the three parts of the Scout Oath."],["What is the last point of the Scout Law?","Reverent","Clean","Brave","Thrifty","The twelve points end with Reverent."],["Which of these is NOT a point of the Scout Law?","Fearless","Thrifty","Courteous","Obedient","Brave is the point of the Scout Law. 'Fearless' is not one."],["Finish the Scout Oath line: 'to keep myself physically strong, mentally ___, and morally straight.'","Awake","Alert","Ready","Sharp","The Oath ends with 'physically strong, mentally awake, and morally straight.'"],["Which hand is used in the Scout handshake?","Left hand","Right hand","Both hands","Either hand","The left hand is used for the Scout handshake, a sign of friendship among Scouts."],["Which Scout Law point comes right after 'Loyal'?","Helpful","Friendly","Courteous","Kind","In order: Trustworthy, Loyal, Helpful, Friendly, Courteous, Kind, Obedient, Cheerful, Thrifty, Brave, Clean, Reverent."],["The Scout Oath begins with the words:","On my honor I will do my best","I promise to always try","I pledge my loyalty","I swear to be prepared","'On my honor I will do my best to do my duty to God and my country and to obey the Scout Law...'"],["The Scout salute is made with which hand?","Right hand","Left hand","Both hands","Either hand","The salute uses the Scout sign, made with the right hand and held up to the brow."],["The three fingers of the Scout sign stand for:","The three parts of the Scout Oath","Three types of merit badge","Three levels of Scout rank","Three parts of a Scout meeting","The three parts are duty to God and country; helping others; and taking care of yourself."],["Which Scout Law point means a Scout is faithful in their religious duties and respects the beliefs of others?","Reverent","Loyal","Kind","Obedient","Being reverent includes honoring your own faith and respecting others."],["What does it mean to practice 'Scout spirit'?","Live by the Scout Oath and Scout Law every day","Wear the uniform to every meeting","Win every contest and race you enter","Be the loudest voice at meetings","Scout spirit is shown by how you act, not by how much you say."],["Which Scout Law point is about working to pay your own way, saving, and protecting resources?","Thrifty","Brave","Clean","Cheerful","A thrifty Scout uses time, money, property and natural resources wisely."],["A Scout who does something kind for someone each day is practicing the:","Scout slogan","Scout salute","Scout badge","Patrol yell","'Do a Good Turn Daily' is the slogan."],["Which Scout Law point means 'polite to everyone, regardless of age or position'?","Courteous","Friendly","Kind","Helpful","Being courteous means using good manners with everyone."],["What do the three points of the fleur-de-lis on the Scout badge stand for?","The three parts of the Scout Oath","The three ranks of Scouting","Three scouting founders","The three Scout Law groups","The badge's three points match the three parts of the Oath."],["What do the two stars on the Scout badge stand for?","Truth and knowledge","Honor and duty","Strength and courage","Day and night","The stars represent truth and knowledge."],["What does the upturned scroll on the Scout badge remind Scouts?","To do their duty cheerfully, with a smile","To read the Scout Handbook each night","To keep a journal of every campout","To raise the flag every morning","The ends of the scroll turn up like a smile."],["The eagle and shield on the Scout badge stand for:","Freedom and readiness to defend it","Winning every game and trophy","Staying safe and getting there fast","Camping and hiking skills only","The eagle and shield represent a Scout's readiness to defend freedom."],["When did the Boy Scouts of America officially become Scouting America?","February 8, 2025","January 1, 2020","February 8, 2010","May 7, 1999","The name changed on the 115th anniversary of the organization. The Scouts BSA program's name stayed the same."],["In what year was the Boy Scouts of America founded?","1910","1865","1948","1969","The organization was founded in 1910, so 2025 was its 115th anniversary."],["Which Scout Law point comes between 'Thrifty' and 'Clean'?","Brave","Cheerful","Obedient","Kind","In order: ...Cheerful, Thrifty, Brave, Clean, Reverent."],["Which Scout Law point is seventh in order?","Obedient","Kind","Cheerful","Courteous","1 Trustworthy, 2 Loyal, 3 Helpful, 4 Friendly, 5 Courteous, 6 Kind, 7 Obedient."],["Which Scout Law point is tenth in order?","Brave","Clean","Thrifty","Cheerful","Cheerful 8, Thrifty 9, Brave 10, Clean 11, Reverent 12."],["Who founded the worldwide Scouting movement?","Robert Baden-Powell","Theodore Roosevelt","Daniel Boone","John Muir","Baden-Powell's book Scouting for Boys (1908) started the movement, and 'Be Prepared' fits his initials."],["The Scout Oath says a Scout will do their duty to:","God and my country","My patrol and troop","My family and friends","My school and neighbors","The first part of the Oath: 'to do my duty to God and my country and to obey the Scout Law.'"],["The second part of the Scout Oath says a Scout will:","Help other people at all times","Win every race and contest","Always try to be first in line","Keep secrets from other Scouts","The second promise is 'to help other people at all times.'"]]},{"id":"rk","name":"Rank Requirements","short":"Ranks","c":[["What is the first rank in Scouts BSA?","Scout","Tenderfoot","Second Class","First Class","The first rank is Scout. The next ones are Tenderfoot, Second Class and First Class."],["After Tenderfoot, the next rank is:","Second Class","First Class","Star","Scout","Order: Scout, Tenderfoot, Second Class, First Class, Star, Life and Eagle."],["After First Class, the next rank is:","Star","Life","Eagle","Second Class","The ranks continue Star, Life and then Eagle."],["What do you do after completing the requirements for a rank (before the final step)?","Have a Scoutmaster conference","Take a written final exam","Earn a new merit badge","Join a different troop","Each rank has a Scoutmaster conference and then a board of review."],["Which step comes last in earning a rank?","Board of review","Scoutmaster conference","Learning the skills","Practicing","A board of review is the final step. After it, the Scout is recognized."],["Which Scout rank requirement is about knots?","Square knot, two half hitches, taut-line hitch","Showing a lashing for a camp gadget","Tying a bowline and a timber hitch","Tying every knot in the Handbook","The Scout rank asks for three basic knots. Others come later."],["How many nights of camping are required for Tenderfoot?","At least one","Three","Five","Ten","Tenderfoot requires spending at least one night on a patrol or troop campout, sleeping in a tent you helped pitch."],["Which fitness test is part of Tenderfoot?","Back-saver sit-and-reach","Rope climb","Standing long jump","Bike race","Tenderfoot tests include pushups, situps or curl-ups, the sit-and-reach and a 1-mile walk or run."],["How long is the timing for pushups and situps in the fitness test?","60 seconds","15 seconds","2 minutes","5 minutes","Record how many you do correctly in one minute."],["The Scout rank requires you to repeat from memory which of these?","The Scout Oath, Law, motto and slogan","The Pledge of Allegiance only","The names of all merit badges","The 12 points of the Outdoor Code","You also recite the Outdoor Code, list the seven Leave No Trace principles, and recite the Pledge."],["In the Scout requirements, why do you learn to whip and fuse rope ends?","To care for rope and stop it from fraying","To make the rope longer and thicker","To make the rope colorful and bright","To make the rope waterproof at night","Whipping works on natural rope, and fusing works on synthetic."],["How many separate troop/patrol activities for Second Class, and how many must be outdoors?","10 activities, 6 outdoors, 3 overnight","5 activities, 3 outdoors, 2 overnight","3 activities, all of them outdoors","8 activities, with 4 outdoors","Second Class: five activities (three outdoors, two with overnight camping)."],["How long is the hike for Second Class navigation (if on foot)?","5 miles","1 mile","10 miles on foot","2 miles","Second Class asks for a 5-mile hike (or 10 miles by bike) with map and compass."],["Second Class asks you to identify or show evidence of at least how many kinds of wild animals?","10","3","5","20","Identify at least 10 kinds of wild animals found in your area. Tracks, signs and photos count."],["Which Scout rank first requires the swimmer test?","First Class","Tenderfoot","Second Class","Scout","Second Class uses the beginner test, and First Class requires the swimmer test."],["For First Class cooking, a Scout serves as cook and prepares which meals?","The planned breakfast, lunch and dinner","Only the breakfast on the trip","Only a dinner of their choice","A snack for the whole patrol","The cook supervises assistants and the cleanup too."],["What are the three R's of personal safety (Second Class)?","Recognize, Resist, Report","Read, Reply, Return","Run, Rest, Repeat","Rescue, Rest, Rebuild","These steps help Scouts protect themselves from abuse."],["How many hours of service does a Scout do for First Class?","3","1","2","6","Tenderfoot is 1 hour, Second Class 2 hours and First Class 3 hours."],["Second Class asks you to burn a fire for at least how long before extinguishing it?","Two minutes","30 seconds","10 minutes","One hour","After allowing the flames to burn safely for at least two minutes, safely extinguish the flames."],["First Class asks for an orienteering course of at least how far?","One mile","One-tenth mile","5 miles","100 yards","The course includes measuring the height or width of items like a tree or ditch."],["Which First Class requirement is about home safety planning?","An emergency action plan for the home","A plan for building a safe campfire","Tying a bowline with one hand only","Swimming a hundred yards non-stop","You develop a plan that covers what to do in each situation."],["Which First Class requirement asks you to invite someone to join?","Invite someone to Scouting and tell them how to join","Join a new troop and stay for a week","Camp outdoors for seven nights in a row","Run for Senior Patrol Leader","Requirement 10 is to share your Scouting experiences and invite someone."],["Which rank introduces the clove hitch and timber hitch?","First Class","Tenderfoot","Second Class","Scout","First Class tools requirements include lashings, the timber hitch and clove hitch."],["For First Class, how many native plants must you identify or show evidence of?","10","3","5","25","Plants can be shown by identifying leaves, fruit, a collection or photographs."],["First Class asks you to identify two ways to obtain a weather forecast and describe at least how many natural indicators of hazardous weather?","Three","One","Five","Ten","Describe at least three natural indicators, the dangers that may result, and what to do."],["Second Class asks you to compare the cost of an item at a minimum of how many locations?","Three","One","Two","Five","You also make a written plan to earn the money you want to spend on the item."],["Which First Class requirement is about the five most common signals of a heart attack?","First aid and emergency preparedness","Cooking and kitchen safety","Navigation and orienteering","Fitness and physical activity","First Class includes bandages, transport, heart attack signals and CPR steps."],["Tenderfoot requires you to use the Teaching EDGE method to teach another person how to tie:","The square knot","The bowline","A clove hitch","A lashing","Tenderfoot leadership: teach the square knot with Teaching EDGE."],["Which First Class requirement involves investigating an environmental issue affecting your community?","Citizenship","Cooking","Navigation","Aquatics","Citizenship requirements also include service and discussing citizens' rights and obligations."],["Before choosing a patrol site (Second Class), you explain what factors to consider when choosing:","A patrol site and where to pitch a tent","A menu for a weekend campout","A knot to use as a tent hitch","A merit badge to work on","Second Class camping includes recommending a site to your leader and explaining your reasoning."]]},{"id":"tf","name":"Tools & Fire","short":"Tools","c":[["Which way should you cut with a pocketknife?","Away from your body","Toward your body","Toward a friend","Straight up","Always cut away from yourself and others."],["What should you do if your clothes catch fire?","Stop, drop and roll","Run to the lake","Wave your arms","Keep walking","Stop, drop and roll smothers the flames."],["What should you keep next to a campfire?","A bucket of water and a shovel","A can of gasoline in case it's needed","A big stack of dry leaves nearby","Your sleeping bag in case you get cold","Be ready to put out any problem right away."],["What should you NEVER use to start a campfire?","Gasoline or other flammable liquids","Dry tinder and small sticks","Crumpled dry newspaper","A match or a lighter","Liquid fuels can flash and burn people. They are prohibited for starting fires."],["When you're done with a knife, you should:","Close it and put it away","Leave it open on the table","Stick it in a tree","Throw it to a friend","Keep tools closed or sheathed when not in use."],["Fire needs three things to burn. Which is NOT one of them?","Water","Heat","Fuel","Oxygen","Remove any of heat, fuel or oxygen and the fire goes out."],["What is tinder?","Very small, dry material that lights easily","Large logs that burn slowly all night","Rocks that make a ring around the fire","Water poured on the fire to cool it","Dry grass, bark shavings or fine wood fibers are good tinder."],["How do you put out a campfire for good?","Drown it, stir the ashes and feel that it's cold","Pour dirt on it and walk away","Wait until the flames die and leave","Cover it with leaves and pine needles","The fire is out only when the ashes are cold to the touch."],["What is a Totin' Chip?","A card showing you know safe knife, saw and axe use","A snack that gives energy on a hike","A kind of fire starter made of wax","A badge for completing a fishing trip","The Totin' Chip lets Scouts show they know the safe rules for tools."],["A dull knife is more dangerous than a sharp one because:","You have to push harder, so it can slip","It is invisible in the dark","It breaks easily on the first cut","It is much more costly to replace","Sharp knives cut with less force and are easier to control."],["Which type of wood is the largest in a campfire?","Fuel wood","Tinder","Kindling","Matchsticks","Build up from tinder to kindling to fuel wood."],["Which of these is a proper place to build a campfire?","A fire ring or an approved fire site","Right under a low-hanging tree branch","Inside the tent to stay warm","On a dry grassy meadow","Use existing rings or approved sites, away from anything that could catch fire."],["Which fire lay is quick and hot, good for boiling water?","Teepee","Log cabin","Pit","Pile","The teepee draws air up the middle and burns hot and fast."],["Where should you NEVER use a camp stove or any flame?","Inside a tent","On a flat spot outside","Away from tents","In an open area","No flames are allowed in tents, including stoves, candles and heaters."],["When is it NOT appropriate to build a campfire?","When fire restrictions are in place","When you need to cook a big meal","When the weather is chilly at night","When you already have a fire ring","Always follow the local fire rules. A stove is often the better choice."],["Which part of a folding knife keeps the blade from closing on your fingers?","The lock","The handle","The tang","The hinge pin","A locking blade helps keep fingers safe while cutting."],["When do you use a lightweight backpacking stove versus a propane stove?","Lightweight for backpacking, propane for car camping","Propane for backpacking, lightweight for cars","Never use either type in the outdoors","Both stoves work the same on every trip","Choose the stove that fits the trip and your group."],["A 'blood circle' around you when using a knife or axe means:","An arm's length of space with nobody inside","A circle drawn in red on the ground","A first-aid bandage worn on the arm","A safe place to store your tools","Before you cut, check that no one is within reach of your swing."],["The 'PASS' method for using a fire extinguisher stands for:","Pull, Aim, Squeeze, Sweep","Push, Act, Stop, Spray","Pause, Act, Spray, Stop","Point, Aim, Shoot, Stand","Pull the pin, aim low at the base, squeeze the handle, sweep side to side."],["What is an axe yard?","A cleared, marked area for chopping","A shed used to store axes and saws","A tool used to sharpen your blades","A campsite set aside for the patrol","Chop only in the axe yard, with everyone else outside the area."],["Which is better for cooking: flames or coals?","Hot coals","Big flames","Smoky green wood","Burning paper","Coals provide steady heat and don't burn the food as easily."],["Which fire lay lasts longer and makes good cooking coals?","Log cabin","Teepee","Pile of twigs","Torch","The log cabin burns steadily and leaves coals."],["Which of these is a Second Class rank requirement?","Build a fire and let it burn safely for two minutes","Cook a full meal for the whole patrol","Carve a small statue out of a log","Build a small raft to use on a lake","Second Class: use minimum-impact methods, light the fire, burn it safely for two minutes, then extinguish it."],["Which fuel is recommended for camp stoves?","White gas, propane, butane or isobutane","Gasoline from a car","Rubbing alcohol in homemade stoves","Charcoal lighter fluid","Use commercial stoves with the fuels they're designed for."],["Where should spare stove fuel be stored?","In its original container, away from flames and tents","Right beside the stove so it is handy","In your tent so it stays dry at night","In your pack next to your trail food","Store fuels upright and secured, away from ignition sources."],["Which of these is NOT allowed in Scouting?","Homemade or modified chemical-fuel stoves","Commercial propane stoves used outside","Camp lanterns used as designed","Stoves set up outside on flat ground","Homemade stoves like alcohol 'can' stoves are prohibited."],["How should you hand a knife to another person?","Closed, or handle first with the blade pointing away","Toss it over so they can catch it","Blade first so they can see it is sharp","Leave it open on the ground nearby","Never toss tools. A careful handoff keeps everybody safe."],["When refueling a camp stove, you should:","Make sure it's cool and off first","Leave it burning to keep it warm","Pour fuel while the stove is hot","Do it inside your tent out of rain","Spills on a hot stove can ignite."],["Which is a good way to treat the ashes of your campfire?","Make sure they're cold, then scatter or pack out as directed","Bury them while they are still hot","Leave them smoldering in the fire ring","Throw them in the nearest lake","Leave a clean fire ring or remove all evidence."],["Before you build a campfire, what should you do first?","Check fire restrictions and pick an approved site","Collect live green branches to burn","Light a match to see if it will burn","Pour water on the ground first","Fire rules change with weather and place, so check them before every fire."]]},{"id":"tl","name":"Troop Life & Leadership","short":"Troop","c":[["Who is the top youth leader of a troop?","Senior Patrol Leader","Patrol Leader","Scribe","Quartermaster","The Senior Patrol Leader (SPL) is elected by the Scouts and leads the troop's youth leaders."],["A small group of Scouts who camp, cook and work together is called a:","Patrol","Pack","Crew","Den","Troops are made up of patrols. Each patrol has a name, emblem, flag and yell."],["Who leads a patrol?","The Patrol Leader","The Scoutmaster","The Chaplain Aide","The Historian","The patrol leader is elected by the patrol members."],["What is the highest rank in Scouts BSA?","Eagle Scout","Star Scout","Life Scout","First Class","Eagle Scout is the highest rank."],["What is the name of the adult leader who guides a troop?","Scoutmaster","Cubmaster","Skipper","Advisor","Scoutmasters coach and support the youth leaders."],["What do you earn to learn about topics like Camping, Cooking and First Aid?","Merit badges","Patches for attending","Pins","Awards for sports","Merit badges let Scouts explore skills and careers."],["What do the letters E-D-G-E stand for in Teaching EDGE?","Explain, Demonstrate, Guide, Enable","Eat, Drink, Go, Enjoy","Examine, Decide, Go, Evaluate","Earn, Do, Give, Exit","Teaching EDGE is a four-step way to teach any skill."],["What are the four steps of Scout advancement?","Learn, be tested, be reviewed, be recognized","Hike, camp, swim and then cook","Join, read the book, take a test, wait","Plan, build, run and finish a project","Scouts learn, are tested, are reviewed (board of review), and are recognized with a rank patch and badge."],["What does the patrol method mean?","Scouts in small patrols lead themselves and learn by doing","Adults make every decision for patrols","Scouts work alone on their own skills","Patrols compete and never help each other","Patrols let Scouts take on leadership and responsibility."],["How many merit badges are required to earn Eagle Scout?","21","10","5","30","Scouts earn 21 merit badges, including required ones."],["How many merit badges are needed for Star rank?","Six","Two","Eleven","Fifteen","Star requires six merit badges. Life requires 11 total and Eagle 21."],["Under Scouting's youth protection rules, which is a good practice on every outing?","Having at least two adults present (two-deep leadership)","One adult alone with one Scout in a tent","No adults on the trip at all","Letting any visitor lead the outing","Two-deep leadership and no one-on-one contact help keep every Scout safe."],["Which troop job takes care of the troop's equipment?","Quartermaster","Scribe","Historian","Librarian","Quartermasters keep gear in good shape."],["Which troop job records meeting attendance and notes?","Scribe","Quartermaster","Chaplain Aide","Bugler","The scribe keeps the troop's records."],["What is a Scoutmaster conference?","A conversation about growth and goals, not a re-test","A written exam on every skill you learned","A hike with the Scoutmaster at dawn","A meeting that only adults can attend","The Scoutmaster conference isn't a pass/fail test of skills."],["Which merit badge is required for Eagle?","Camping","Archery","Basketry","Photography","Required badges include Camping, Cooking, First Aid, Personal Fitness, and more."],["Which is a good response to bullying?","Stay calm, walk away and tell a trusted adult","Bully them back so they stop","Keep it a secret and hope it ends","Ignore it forever and tell no one","Report it. Adults can help stop bullying and keep everyone safe."],["The troop guide's job is to:","Help new Scouts get started","Run all of the troop's campouts","Teach swimming lessons only","Keep track of the troop's money","Troop guides help new Scouts learn the ropes and make friends."],["How long must a First Class Scout be active before earning Star?","Four months","Six months","One month","One year","Star requires four months as a First Class Scout; Life requires six more as Star; Eagle requires six as Life."],["Which of these is NOT a required category for the Eagle rank (merit badge list)?","Archery","First Aid","Personal Management","Family Life","Required categories include First Aid, Cooking, Camping, Citizenship merit badges and more."],["How many citizenship merit badges are required for Eagle?","Four","One","Two","Six","The required list includes Citizenship in the Community, Nation, Society and World."],["Who should NOT sit on your board of review?","Your parent or guardian or your Scoutmaster","A unit committee member from the troop","A different adult from the troop","An approved volunteer adult leader","Boards of review are made of adults other than your own family and your Scoutmaster."],["Which Eagle requirement involves planning, developing and leading a project helpful to a school, community or religious institution?","The Eagle service project","The Eagle Palm","The Scoutmaster conference","The patrol camp","The Eagle service project must benefit an organization other than Scouting America."],["What do Bronze, Gold and Silver Palms represent?","Merit badges earned beyond Eagle","Years you have been a member","Hours of service you have given","Nights of camping you have done","A Bronze Palm is five additional merit badges, Gold 10, Silver 15."],["How long must a Life Scout be active in the troop before Eagle?","Six months","Four months","One year","Three months","Eagle requires at least six months active as a Life Scout."],["How many total merit badges must a Scout have for the Life rank?","11","6","21","15","Star requires six merit badges. Life requires five more, for 11 in all."],["Which Eagle requirement asks you to serve in a troop position of responsibility?","Serve six months in an approved position as a Life Scout","Lead a big district event for a week","Win a patrol contest at summer camp","Own a pocketknife for six whole months","Approved positions include patrol leader, senior patrol leader, troop guide and others."],["Which of these is a position of responsibility for Star?","Quartermaster","Troop mascot","Camp cook only","Merit badge counselor","Approved positions include quartermaster, scribe, librarian, historian, instructor and more."],["For Eagle, you choose Emergency Preparedness OR which other merit badge?","Lifesaving","Hiking","Archery","Cycling","The required list lets you choose Emergency Preparedness or Lifesaving. Hiking and Cycling are options in a different group."],["Which merit badge option must be chosen from among Swimming, Hiking or Cycling for Eagle?","One of the three","All three","None","Any two","You must choose one from the Swimming OR Hiking OR Cycling category."]]},{"id":"ws","name":"Water Safety","short":"Water","c":[["Who should you always swim with?","A buddy","Nobody, if you're a good swimmer","A pet","Just your phone","The buddy system is a rule of Safe Swim Defense. Buddies watch out for each other."],["What should everyone wear when boating?","A properly fitted life jacket","A hat and sandals","A raincoat or poncho","A whistle and a flashlight","Life jackets save lives. Wear yours the entire time you're afloat."],["A swimmer is in trouble near the shore. What should you do first?","Reach or throw something to them","Jump in and swim out to them","Run off to get your phone","Wait and see what happens","Reach or throw; don't go. A frightened swimmer can pull a rescuer under."],["What should you NEVER do in a canoe?","Stand up","Sit low","Wear a life jacket","Paddle together","Standing makes a canoe tippy. Keep your weight low and centered."],["The front of a boat is called the:","Bow","Stern","Port","Keel","The bow is the front and the stern is the back."],["Before you swim in a lake or river, you should:","Check the area for hazards and have a lookout","Dive in to test how deep it is","Swim alone first to scout the area","Wait until it gets dark outside","Safe Swim Defense includes a safe area and a lookout who watches for problems."],["What is the first thing you should do if your boat capsizes?","Stay with the boat","Swim for shore right away","Take off your life jacket","Dive underneath","A boat floats and is easier to see than a swimmer. Hold on and signal for help."],["The left side of a boat (facing forward) is called:","Port","Starboard","Bow","Stern","Port is left, starboard is right."],["What does 'Reach, Throw, Row, Go' describe?","Rescue methods from safest to most dangerous","Strokes used in the swim test","Parts of a canoe, bow to stern","Steps for launching a canoe","Always try reaching or throwing first. Going into the water is the last option."],["Which statement about life jackets is true?","Coast Guard approved, fitted, and worn properly","Any floaty toy works just as well","They are only needed by nonswimmers","You only wear them in a storm","A life jacket should fit snugly and be fastened correctly."],["A throwing rescue works best when you throw:","A line or ring buoy they can grab","A heavy rock tied to the rope","Your shoes so they can grab them","A water bottle with the cap on","Throw a rope or buoy so the victim can hold on and be pulled in."],["How often should buddies be checked during a swim?","About every 10 minutes","Never","Once a day","Only at the end","Safe Swim Defense says roughly every 10 minutes the lookout calls a buddy check."],["What are the three ability groups in Safe Swim Defense?","Nonswimmers, beginners and swimmers","Fast, medium and slow swimmers","Red, yellow and green groups","Youth, teens and adult groups","Everyone is classified by a swim test and stays in the area made for their ability."],["How many points are there in Safe Swim Defense?","Eight","Three","Five","Twelve","The eight points include qualified supervision, safe area, response personnel, lookout, ability groups, buddy system and discipline."],["Why should a rescue swimmer avoid contact with a panicked victim?","The victim may grab and push the rescuer under","It is considered rude to touch them","It wastes time in an emergency","The victim might splash the rescuer","Panicked people can climb on a rescuer. Use equipment like a rope, ring or paddle."],["When lightning or thunder is near, the lookout should:","Move everyone out of the water","Wait to see if it passes","Let strong swimmers stay in","Take a head count and keep swimming","Get out and wait at least 30 minutes after the last lightning or thunder."],["Which person watches the swim area and alerts rescue personnel to problems?","The lookout","The grubmaster","The scribe","The quartermaster","The lookout keeps an eye on the whole swim area."],["What is the flat part of a paddle that pushes against the water called?","Blade","Shaft","Grip","Throat","A paddle has a grip at the top, a shaft, a throat and a blade."],["How far must a beginner swim to pass the beginner test?","25 feet, turn sharply and return","75 yards without stopping at all","100 yards with two sharp turns","50 feet and then float for a minute","Beginners jump in over the head, swim 25 feet on the surface, turn and return."],["How many points are there in Safety Afloat?","Nine","Five","Seven","Twelve","Safety Afloat has nine points, including life jackets, swimming ability, planning and equipment."],["Which is the part of a canoe that goes across the boat from one side to the other for support?","Thwart","Keel","Hull","Bow","Thwarts are crosspieces that hold the sides apart and add strength."],["What does the 'personal health review' point of Safe Swim Defense require?","A health history from every participant","A doctor's note before each swim","A swimsuit that fits properly","A signed photo of each swimmer","A health history shows any limits so supervision can be adjusted."],["Maximum recommended water depth for clear-water swimming without life jackets is:","12 feet","3 feet","25 feet","50 feet","In clear water the swimmer area may be up to 12 feet deep (8 feet in murky water)."],["How should you sit in a canoe to keep it stable?","Low and near the center of the boat","Perched on the edge of the boat","Standing up at the bow to look","Leaning out over the side","Keep your weight low and centered. Don't lean over the sides."],["The Scouting America swimmer test is:","75 yards, then 25 yards backstroke, all in one swim","Swim 25 feet, turn sharply and return","Swim 200 yards using any stroke you like","Float on your back for five minutes","The test must be completed without stopping and includes at least one sharp turn, then a rest by floating."],["In Safe Swim Defense, 'turbid water' means:","You can't see your feet when treading water","The water is very cold or icy","The water tastes salty or bitter","The water is flowing fast","Underwater swimming and diving are prohibited in turbid water."],["Which Safe Swim Defense point says rules are only effective when they are followed?","Discipline","Lookout","Safe area","Buddy system","Everyone should know and respect the rules, and they are reviewed at the water's edge before the swim."],["What does a lookout NOT need to do?","Perform rescues","Watch the swim area","Monitor weather","Alert rescue personnel","The lookout watches, the response personnel rescue."],["For Second Class, a Scout must demonstrate water rescue methods including:","Reaching and throwing rescues","Swimming across a lake and back","Rescue with a boat and a motor","Diving for objects on the bottom","Second Class includes reaching and throwing rescues."],["At what temperature is swimming water comfortable, according to Safe Swim Defense?","Near 80 degrees","Near 50 degrees","Near 100 degrees","Near 32 degrees","Water at 70 degrees or lower should be limited and closely monitored for chilling."]]}],"final":[["Knots","Which knot would you use to join a thick rope to a thin rope?","Sheet bend","Square knot","Bowline","Clove hitch","A sheet bend grips two ropes of different thickness. A square knot can slip."],["Knots","Which lashing is used to join two poles that cross at an angle and tend to spring apart?","Diagonal lashing","Shear lashing","Square lashing","Whipping","Diagonal lashings start with a timber hitch and are used to brace crossing poles."],["First Aid","In CPR on an adult, how many compressions come before two breaths?","30","15","5","10","The adult ratio is 30 compressions to 2 breaths."],["First Aid","Which is the correct first aid for frostbite?","Warm the area gently with warm (not hot) water","Rub it with snow","Hold it near a campfire","Pop any blisters","Never rub frostbitten skin. Warm it slowly and get help."],["Map & Compass","Your bearing is 45 degrees. What is your back bearing?","225 degrees","135 degrees","315 degrees","90 degrees","Add 180 to a bearing under 180: 45 + 180 = 225."],["Map & Compass","Which line of latitude or longitude runs east to west?","Latitude","Longitude","Meridian","Prime","Lines of latitude run east and west; longitude runs north and south."],["Outdoor Ethics","How far from water, camps and trails should you dig a cathole?","About 200 feet","About 20 feet","About 50 feet","About 500 yards","Keep waste away from water, camps and trails: about 200 feet, or 70 adult steps."],["Outdoor Ethics","Which Leave No Trace principle is about walking in the middle of a muddy trail?","Travel and Camp on Durable Surfaces","Respect Wildlife","Dispose of Waste Properly","Leave What You Find","Walking through the mud keeps the trail from widening."],["Camping & Cooking","What is the 'danger zone' for food temperature?","40°F to 140°F","0°F to 32°F","150°F to 200°F","60°F to 100°F","Bacteria multiply quickly between 40°F and 140°F."],["Camping & Cooking","How long do you boil water at a rolling boil, at low elevation, to make it safe?","One minute","10 seconds","30 minutes","Until it's warm","A one-minute rolling boil is enough at low elevations; boil three minutes above about 6,500 feet."],["Oath & Law","Which Scout Law point is between Thrifty and Clean?","Brave","Cheerful","Kind","Obedient","The order is Cheerful, Thrifty, Brave, Clean, Reverent."],["Oath & Law","What do the three fingers of the Scout sign stand for?","The three parts of the Scout Oath","Three ranks","Three Scout Law groups","Three patrol roles","The three fingers match the three parts of the Oath."],["Flag","How many stripes does the U.S. flag have and why?","13, for the original colonies","50, one for each state","7, one for each continent","10, one for each amendment","The 13 stripes stand for the original thirteen colonies."],["Flag","To lower the flag to half-staff, you first:","Raise it to the peak, then lower it","Fold it","Raise it halfway directly","Unclip it","Raise it to the top briefly, then lower it."],["Nature","Lightning flashes. You count 15 seconds before thunder. About how far away is the strike?","About 3 miles","About 15 miles","About 1 mile","About 150 feet","Thunder travels about a mile in 5 seconds, so 15 seconds is about 3 miles."],["Nature","Which animal track is split into two heart-shaped halves?","Deer","Raccoon","Bear","Rabbit","A deer's split hoof makes a two-part print."],["Water Safety","How many points are there in Safe Swim Defense?","Eight","Nine","Five","Twelve","Safe Swim Defense has eight points. Safety Afloat has nine."],["Water Safety","In the Scouting America swimmer test, how far must you swim in one go?","100 yards","25 feet","50 yards","200 yards","75 yards strongly plus 25 yards of resting backstroke, with at least one sharp turn."],["Ranks","For which rank is a 5-mile hike with map and compass required?","Second Class","Tenderfoot","First Class","Scout","Second Class navigation includes a 5-mile hike (or 10 miles by bike)."],["Ranks","How many hours of service does First Class require?","Three","One","Two","Six","Tenderfoot 1 hour, Second Class 2, First Class 3."],["Troop Life","What do the letters of Teaching EDGE stand for?","Explain, Demonstrate, Guide, Enable","Eat, Drink, Go, Enjoy","Earn, Do, Give, Exit","Examine, Decide, Go, Evaluate","The four steps help you teach others any skill."],["Troop Life","How many merit badges total are needed for Eagle?","21","11","14","30","Eagle needs 21 merit badges, including the required ones."],["Tools & Fire","What does PASS stand for with a fire extinguisher?","Pull, Aim, Squeeze, Sweep","Push, Act, Spray, Stand","Point, Aim, Shoot, Stop","Pause, Alert, Spray, Seal","Pull the pin, aim at the base, squeeze, sweep."],["Tools & Fire","Where is it never okay to use a stove or any flame?","Inside a tent","In an open area","Next to a fire ring","On a flat table outdoors","No flames in tents."]]};
+var VALUES=[100,200,300,400,500];
+var TCOL=["#4ade80","#fbbf24","#60a5fa","#f472b6"];
+var $=function(id){return document.getElementById(id)};
+var CATS=BANK.cats, FINAL=BANK.final;
+var CAT={};CATS.forEach(function(c){CAT[c.id]=c});
+var TOTAL_Q=CATS.reduce(function(a,c){return a+c.c.length},0);
+
+/* ---------- storage ---------- */
+var KEY="trailQuizBoard.v1", GKEY="trailQuizBoard.game.v1";
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+var S=lsGet(KEY,null)||{};
+S.games=S.games||0;S.solo=S.solo||{games:0,best:0,streak:0,sumPct:0};S.cats=S.cats||{};S.seen=S.seen||[];S.opts=S.opts||{};S.team=S.team||{games:0};
+function saveS(){lsSet(KEY,S)}
+
+/* ---------- options ---------- */
+var narrow=window.matchMedia&&window.matchMedia("(max-width:640px)").matches;
+var O={mode:"solo",teams:2,size:narrow?5:6,penalty:false,steal:true,final:true,big:false,timer:0,cats:{}};
+(function(){var o=S.opts;for(var k in o){if(k!=="cats"&&o[k]!=null&&k in O)O[k]=o[k]}
+  CATS.forEach(function(c){O.cats[c.id]=!(o.cats&&o.cats[c.id]===false)});
+  if(O.size!==5&&O.size!==6)O.size=5;})();
+function saveO(){S.opts=JSON.parse(JSON.stringify(O));saveS()}
+
+/* ---------- helpers ---------- */
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return (n<0?"-":"")+Math.abs(n).toLocaleString("en-US")}
+function money(n){return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US")}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function el(t,cls,html){var e=document.createElement(t);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+var LET=["A","B","C","D"];
+
+/* ---------- screens ---------- */
+var screens=["setup","play","final","results"];
+function show(name){screens.forEach(function(s){$(s).hidden=s!==name});window.scrollTo(0,0)}
+function applyBig(){document.documentElement.classList.toggle("big",!!O.big)}
+
+/* ---------- dialogs ---------- */
+function openDlg(d){if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute("open","")}
+function closeDlg(d){if(d.close)d.close();else d.removeAttribute("open")}
+document.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",function(){closeDlg(b.closest("dialog"))})});
+document.querySelectorAll("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)closeDlg(d)})});
+function confirmBox(title,msg,yes,no,cb){$("confT").textContent=title;$("confP").textContent=msg;$("confYes").textContent=yes;$("confNo").textContent=no;
+  var d=$("confirmDlg");
+  function done(v){$("confYes").onclick=null;$("confNo").onclick=null;closeDlg(d);if(v)cb()}
+  $("confYes").onclick=function(){done(true)};$("confNo").onclick=function(){done(false)};openDlg(d)}
+
+/* ---------- setup UI ---------- */
+function segSet(id,val){var b=$(id).querySelectorAll("button");b.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-v")===String(val)))})}
+function segWire(id,fn){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;fn(b.getAttribute("data-v"))})}
+var teamNames=["Team 1","Team 2","Team 3","Team 4"];
+function renderNames(){
+  var box=$("names");box.innerHTML="";
+  if(O.mode!=="team"){box.hidden=true;return}
+  box.hidden=false;
+  for(var i=0;i<O.teams;i++){
+    (function(i){
+      var lab=el("label",null,"<span>Team "+(i+1)+" name</span>");
+      var inp=document.createElement("input");inp.type="text";inp.maxLength=18;inp.value=teamNames[i];inp.autocomplete="off";inp.setAttribute("autocapitalize","words");inp.setAttribute("aria-label","Team "+(i+1)+" name");
+      inp.style.borderLeft="5px solid "+TCOL[i];
+      inp.addEventListener("input",function(){teamNames[i]=inp.value});
+      lab.appendChild(inp);box.appendChild(lab);
+    })(i);
+  }
+}
+function selectedCats(){return CATS.filter(function(c){return O.cats[c.id]})}
+function renderChips(){
+  var box=$("catChips");box.innerHTML="";
+  CATS.forEach(function(c){
+    var b=el("button","chip",esc(c.name));b.type="button";b.setAttribute("aria-pressed",String(!!O.cats[c.id]));
+    b.addEventListener("click",function(){
+      var sel=selectedCats().length;
+      if(O.cats[c.id]&&sel<=3){note("Pick at least 3 categories.");return}
+      O.cats[c.id]=!O.cats[c.id];saveO();renderChips();updateNote()});
+    box.appendChild(b);
+  });
+  var all=el("button","chip","All categories");all.type="button";all.setAttribute("aria-pressed","false");
+  all.addEventListener("click",function(){CATS.forEach(function(c){O.cats[c.id]=true});saveO();renderChips();updateNote()});
+  box.appendChild(all);
+}
+function note(t){$("catNote").textContent=t;setTimeout(updateNote,2200)}
+function updateNote(){
+  var n=selectedCats().length;var bn=Math.min(O.size,n);
+  $("catNote").textContent=n+" of "+CATS.length+" selected. Each game picks "+bn+" at random"+(n<=O.size?" (all of them)":"")+".";
+}
+function renderSetup(){
+  segSet("modeSeg",O.mode);segSet("teamSeg",O.teams);segSet("sizeSeg",O.size);segSet("timerSeg",O.timer);
+  $("teamSeg").hidden=O.mode!=="team";
+  $("oStealWrap").hidden=O.mode!=="team";
+  $("oPenalty").checked=O.penalty;$("oSteal").checked=O.steal;$("oFinal").checked=O.final;$("oBig").checked=O.big;
+  $("modeNote").textContent=O.mode==="solo"?"Play on your own and beat your best score.":"Great for a troop meeting. One screen, "+O.teams+" teams taking turns. Use the Big text option when projecting.";
+  renderNames();renderChips();updateNote();applyBig();
+  var g=lsGet(GKEY,null);$("resumeBtn").hidden=!g;
+  var parts=[];
+  if(S.solo.games)parts.push("Best solo score <b>"+fmt(S.solo.best)+"</b>");
+  if(S.games)parts.push("<b>"+S.games+"</b> game"+(S.games===1?"":"s")+" played");
+  parts.push(TOTAL_Q+" questions in "+CATS.length+" categories");
+  $("sumline").innerHTML=parts.join(" · ");
+}
+segWire("modeSeg",function(v){O.mode=v;saveO();renderSetup()});
+segWire("teamSeg",function(v){O.teams=+v;saveO();renderSetup()});
+segWire("sizeSeg",function(v){O.size=+v;saveO();segSet("sizeSeg",O.size);updateNote()});
+segWire("timerSeg",function(v){O.timer=+v;saveO();segSet("timerSeg",O.timer)});
+$("oPenalty").addEventListener("change",function(){O.penalty=this.checked;saveO()});
+$("oSteal").addEventListener("change",function(){O.steal=this.checked;saveO()});
+$("oFinal").addEventListener("change",function(){O.final=this.checked;saveO()});
+$("oBig").addEventListener("change",function(){O.big=this.checked;saveO();applyBig()});
+
+/* ---------- game state ---------- */
+var G=null;
+function pickQ(cat,tier){
+  var base=tier*6,idx=[];for(var k=0;k<6;k++)idx.push(base+k);
+  var seen=S.seen;var fresh=idx.filter(function(i){return seen.indexOf(cat.id+":"+i)<0});
+  if(!fresh.length){seen=S.seen=seen.filter(function(s){var p=s.split(":");return !(p[0]===cat.id&&Math.floor(+p[1]/6)===tier)});fresh=idx}
+  return fresh[rnd(fresh.length)];
+}
+function newGame(){
+  var pool=shuffle(selectedCats());var n=Math.min(O.size,pool.length);
+  var chosen=pool.slice(0,n);
+  var board=chosen.map(function(c){return{id:c.id,clues:VALUES.map(function(v,t){return{i:pickQ(c,t),st:0,dd:false}})}});
+  var cands=[];board.forEach(function(b,ci){for(var r=1;r<5;r++)cands.push([ci,r])});
+  var dd=cands[rnd(cands.length)];board[dd[0]].clues[dd[1]].dd=true;
+  var teams=[];var nt=O.mode==="team"?O.teams:1;
+  for(var i=0;i<nt;i++)teams.push({name:O.mode==="team"?(String(teamNames[i]).trim()||"Team "+(i+1)):"You",score:0,right:0,wrong:0});
+  G={mode:O.mode,teams:teams,board:board,turn:rnd(nt),penalty:O.penalty,steal:O.steal&&nt>1,final:O.final,timer:O.timer,
+     answered:{},streak:0,bestStreak:0,tot:0,corr:0,phase:"board",fq:null};
+  saveGame();renderPlay();show("play");
+}
+function saveGame(){if(G)lsSet(GKEY,G)}
+function resumeGame(){var g=lsGet(GKEY,null);if(!g)return;G=g;
+  if(G.phase==="final"||G.phase==="results"){G.phase="board"}
+  renderPlay();show("play");if(allUsed())toFinal()}
+function allUsed(){return G.board.every(function(b){return b.clues.every(function(c){return c.st})})}
+function usedCount(){var n=0;G.board.forEach(function(b){b.clues.forEach(function(c){if(c.st)n++})});return n}
+function qOf(ci,ri){var c=G.board[ci];var q=CAT[c.id].c[c.clues[ri].i];return{q:q[0],a:q[1],w:[q[2],q[3],q[4]],why:q[5]}}
+
+/* ---------- board ---------- */
+function teamStyle(i){return"--tc:"+TCOL[i%4]}
+function renderScore(){
+  var box=$("scorebar");box.innerHTML="";
+  G.teams.forEach(function(t,i){
+    var d=el("div","team"+(G.mode==="team"&&i===G.turn?" on":""));d.setAttribute("style",teamStyle(i));
+    d.innerHTML='<div class="nm"><i></i>'+esc(t.name)+'</div><div class="sc'+(t.score<0?" neg":"")+'">'+money(t.score)+'</div><span class="turn">Your pick</span>';
+    box.appendChild(d);
+  });
+}
+function renderPlay(){
+  renderScore();
+  var b=$("board");b.innerHTML="";b.style.setProperty("--n",G.board.length);b.setAttribute("data-n",G.board.length);
+  G.board.forEach(function(col){var c=CAT[col.id];var h=el("div","bh",'<span class="full">'+esc(c.name)+'</span><span class="short">'+esc(c.short)+"</span>");h.setAttribute("role","columnheader");h.title=c.name;b.appendChild(h)});
+  for(let r=0;r<5;r++){G.board.forEach(function(col,ci){
+    var cl=col.clues[r];var btn=el("button","bc"+(cl.st===1?" ok":cl.st===2?" no":""));btn.type="button";
+    var cn=CAT[col.id].name;
+    if(cl.st){btn.disabled=true;btn.innerHTML='<span class="mk" aria-hidden="true">'+(cl.st===1?"✓":"✗")+"</span>";btn.setAttribute("aria-label",cn+" for "+VALUES[r]+", "+(cl.st===1?"answered right":"missed"))}
+    else{btn.textContent=VALUES[r];btn.setAttribute("aria-label",cn+" for "+VALUES[r])}
+    btn.addEventListener("click",function(){openClue(ci,r)});
+    b.appendChild(btn)})}
+  var who=G.mode==="team"?'<span style="color:'+TCOL[G.turn%4]+'">'+esc(G.teams[G.turn].name)+"</span>, pick a clue":"Pick a clue";
+  $("status").innerHTML=who+' <small>· higher values are harder</small>';
+  var u=usedCount(),tot=G.board.length*5;$("prog").textContent=u+" of "+tot+" clues played";
+  $("finBtn").textContent=G.final?"Go to final round ›":"Finish game ›";
+  $("finBtn").disabled=u===0;
+}
+$("finBtn").addEventListener("click",function(){
+  confirmBox(G.final?"Go to the final round?":"Finish the game?",(G.final?"Unplayed clues will be skipped.":"Unplayed clues will be skipped and your score will be saved."),G.final?"Go to final":"Finish","Keep playing",function(){toFinal()})});
+$("quitBtn").addEventListener("click",function(){
+  confirmBox("Quit to the menu?","Your game is saved so you can resume it from the menu.","Quit","Keep playing",function(){renderSetup();show("setup")})});
+
+/* ---------- clue ---------- */
+var cur=null,tmr=null;
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+function openClue(ci,ri){
+  var cl=G.board[ci].clues[ri];if(cl.st)return;
+  var dat=qOf(ci,ri);var picker=G.turn;
+  var order=[picker];
+  if(!cl.dd&&G.steal){for(var k=1;k<G.teams.length;k++)order.push((picker+k)%G.teams.length)}
+  var opts=shuffle([{t:dat.a,ok:true}].concat(dat.w.map(function(t){return{t:t,ok:false}})));
+  cur={ci:ci,ri:ri,cl:cl,dat:dat,picker:picker,order:order,pos:0,dd:cl.dd,wager:0,opts:opts,gone:{},done:false,val:VALUES[ri],cat:CAT[G.board[ci].id]};
+  var key=cur.cat.id+":"+cl.i;if(S.seen.indexOf(key)<0)S.seen.push(key);saveS();
+  $("clue").hidden=false;document.body.style.overflow="hidden";
+  if(cl.dd)renderWager();else renderQuestion();
+}
+function closeClue(){stopTimer();$("clue").hidden=true;document.body.style.overflow="";cur=null}
+function whoPill(i){return'<span class="cl-who" style="'+teamStyle(i)+'"><i></i>'+esc(G.teams[i].name)+"</span>"}
+function clueTop(extra){
+  var pts=cur.dd?(cur.wager?money(cur.wager):"Daily Double"):money(cur.val);
+  return'<div class="cl-top"><span class="cl-cat">'+esc(cur.cat.name)+'</span><span class="cl-val" id="clVal">'+pts+"</span>"+(extra||"")+"</div>"
+}
+function renderWager(){
+  var t=G.teams[cur.picker];var max=Math.max(t.score,500);var min=5;
+  var amt=Math.min(max,Math.max(min,Math.round(Math.min(t.score>0?t.score/2:300,max)/5)*5));
+  var h=clueTop(G.mode==="team"?whoPill(cur.picker):"")+'<div class="dd-banner">Daily Double!</div>'+
+  '<div class="wager"><p>'+(G.mode==="team"?esc(t.name)+", how much will you wager?":"How much will you wager?")+" You have <b>"+money(t.score)+"</b>. The category is <b>"+esc(cur.cat.name)+"</b>.</p>"+
+  '<div class="amt" id="wAmt">'+money(amt)+'</div><input type="range" id="wRange" min="'+min+'" max="'+max+'" step="5" value="'+amt+'" aria-label="Wager amount">'+
+  '<div class="quick"><button class="btn" type="button" data-w="min">Min $5</button><button class="btn" type="button" data-w="half">Half</button><button class="btn" type="button" data-w="all">All in '+money(max)+"</button></div>"+
+  "<p>Wrong answers lose your wager. You can bet up to your score, or $500 if that is more.</p></div>"+
+  '<div class="cl-foot"><button class="btn primary" type="button" id="wGo">Lock it in</button></div>';
+  $("clueIn").innerHTML=h;$("clue").scrollTop=0;
+  var rg=$("wRange"),am=$("wAmt");
+  function set(v){v=clamp(Math.round(v/5)*5,min,max);rg.value=v;am.textContent=money(v);cur.wager=v}
+  cur.wager=amt;
+  rg.addEventListener("input",function(){set(+rg.value)});
+  $("clueIn").querySelectorAll("[data-w]").forEach(function(b){b.addEventListener("click",function(){var w=b.getAttribute("data-w");set(w==="min"?min:w==="half"?max/2:max)})});
+  $("wGo").addEventListener("click",function(){renderQuestion()});
+  $("wGo").focus();
+}
+function renderQuestion(){
+  stopTimer();
+  var teamIdx=cur.order[cur.pos];
+  var steal=cur.pos>0;
+  var h=clueTop(G.mode==="team"?whoPill(teamIdx):"");
+  if(G.timer)h+='<div class="timer" id="timer" aria-hidden="true"><i id="timerI"></i></div>';
+  h+='<div class="cl-q" id="clQ">'+esc(cur.dat.q)+"</div>";
+  h+='<div class="answers" id="answers" role="group" aria-label="Answer choices">';
+  cur.opts.forEach(function(o,i){h+='<button type="button" class="ans'+(cur.gone[i]?" wrong":"")+'" data-i="'+i+'"'+(cur.gone[i]?" disabled":"")+'><span class="lt">'+LET[i]+"</span><span>"+esc(o.t)+"</span></button>"});
+  h+="</div>";
+  h+='<div id="fb" aria-live="polite" role="status">'+(steal?'<div class="fb steal"><b class="t">Steal chance!</b>'+esc(G.teams[teamIdx].name)+", you can try for "+money(cur.val)+". The wrong choice is crossed out.</div>":"")+"</div>";
+  h+='<div class="cl-foot" id="foot"></div>';
+  $("clueIn").innerHTML=h;$("clue").scrollTop=0;
+  $("answers").querySelectorAll(".ans").forEach(function(b){b.addEventListener("click",function(){choose(+b.getAttribute("data-i"))})});
+  var first=$("answers").querySelector(".ans:not(:disabled)");if(first)first.focus({preventScroll:true});
+  if(G.timer)startTimer(G.timer);
+}
+function startTimer(secs){
+  var end=Date.now()+secs*1000,bar=$("timerI"),box=$("timer");
+  tmr=setInterval(function(){
+    var left=end-Date.now();var f=clamp(left/(secs*1000),0,1);bar.style.transform="scaleX("+f+")";box.classList.toggle("low",left<5000);
+    if(left<=0){stopTimer();choose(-1)}
+  },100);
+}
+function rec(catId,ok){
+  var c=S.cats[catId]=S.cats[catId]||{a:0,c:0};c.a++;if(ok)c.c++;
+  G.answered[catId]=G.answered[catId]||[0,0];G.answered[catId][0]++;if(ok)G.answered[catId][1]++;
+  G.tot++;if(ok){G.corr++;G.streak++;if(G.streak>G.bestStreak)G.bestStreak=G.streak}else G.streak=0;
+}
+function choose(i){
+  if(!cur||cur.done)return;
+  stopTimer();
+  var teamIdx=cur.order[cur.pos];var t=G.teams[teamIdx];
+  var pts=cur.dd?cur.wager:cur.val;
+  var ok=i>=0&&cur.opts[i].ok;
+  var timeout=i<0;
+  rec(cur.cat.id,ok);
+  var fb=$("fb");
+  if(ok){
+    t.score+=pts;t.right++;cur.cl.st=1;cur.done=true;G.turn=teamIdx;
+    revealAll(i);
+    fb.innerHTML='<div class="fb good"><b class="t">Correct! +'+money(pts)+(cur.dd?" (Daily Double)":"")+(G.mode==="team"?" for "+esc(t.name):"")+"</b>"+esc(cur.dat.why)+"</div>";
+    $("clVal").textContent="+"+money(pts);
+    finishClue();return;
+  }
+  t.wrong++;
+  var lose=G.penalty||cur.dd;
+  if(lose)t.score-=pts;
+  if(i>=0)cur.gone[i]=true;
+  var msg=(timeout?"Time's up!":"Not quite.")+(lose?" "+money(-pts)+(G.mode==="team"?" for "+esc(t.name):""):"");
+  renderScore();
+  if(cur.pos+1<cur.order.length){
+    cur.pos++;saveGame();
+    renderQuestion();
+    $("fb").innerHTML='<div class="fb steal"><b class="t">'+msg+" Steal chance for "+esc(G.teams[cur.order[cur.pos]].name)+"!</b>Everyone else can try for "+money(cur.val)+". The wrong choice is crossed out.</div>";
+    return;
+  }
+  cur.cl.st=2;cur.done=true;
+  if(G.mode==="team")G.turn=(cur.picker+1)%G.teams.length;
+  revealAll(i);
+  fb.innerHTML='<div class="fb bad"><b class="t">'+msg+" The answer is "+LET[correctIdx()]+".</b>"+esc(cur.dat.why)+"</div>";
+  $("clVal").textContent=lose?money(-pts):"$0";
+  finishClue();
+}
+function correctIdx(){for(var k=0;k<4;k++)if(cur.opts[k].ok)return k;return 0}
+function revealAll(picked){
+  var cIdx=correctIdx();
+  $("answers").querySelectorAll(".ans").forEach(function(b,k){
+    b.disabled=true;b.classList.remove("wrong","dim");
+    if(k===cIdx)b.classList.add("right");
+    else if(cur.gone[k]||k===picked)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function finishClue(){
+  renderScore();saveGame();
+  var f=$("foot");var more=!allAfter();
+  f.innerHTML='<button class="btn primary" type="button" id="goOn">'+(more?"Back to the board":(G.final?"On to the Final round":"See results"))+"</button>";
+  var b=$("goOn");b.addEventListener("click",afterClue);b.focus({preventScroll:true});
+  f.scrollIntoView({block:"nearest"});
+}
+function allAfter(){return allUsed()}
+function afterClue(){
+  closeClue();
+  if(allUsed()){toFinal();return}
+  renderPlay();
+}
+document.addEventListener("keydown",function(e){
+  if(!cur||$("clue").hidden)return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key;
+  if(!cur.done&&cur.opts&&$("answers")){
+    var idx="1234".indexOf(k);if(idx<0&&k.length===1)idx="abcd".indexOf(k.toLowerCase());
+    if(idx>=0&&!cur.gone[idx]){var b=$("answers").querySelectorAll(".ans")[idx];if(b&&!b.disabled){e.preventDefault();choose(idx)}return}
+  }
+  if(cur.done&&(k==="Enter"||k===" ")){var g=$("goOn");if(g&&document.activeElement!==g){e.preventDefault();afterClue()}}
+});
+
+/* ---------- final round ---------- */
+function pickFinal(){
+  var idx=FINAL.map(function(_,i){return i});
+  var fresh=idx.filter(function(i){return S.seen.indexOf("final:"+i)<0});
+  if(!fresh.length){S.seen=S.seen.filter(function(s){return s.indexOf("final:")!==0});fresh=idx}
+  var i=fresh[rnd(fresh.length)];S.seen.push("final:"+i);saveS();return i;
+}
+function toFinal(){
+  closeClue();
+  if(!G.final){showResults();return}
+  G.phase="final";
+  var f=FINAL[pickFinal()];
+  var opts=shuffle([{t:f[2],ok:true},{t:f[3],ok:false},{t:f[4],ok:false},{t:f[5],ok:false}]);
+  G.fq={cat:f[0],q:f[1],why:f[6],opts:opts,wagers:G.teams.map(function(){return 0}),picks:G.teams.map(function(){return -1}),stage:"wager"};
+  saveGame();renderFinal();show("final");
+}
+function renderFinal(){
+  var F=G.fq;var box=$("finalIn");
+  if(F.stage==="wager"){
+    var h='<p class="cl-cat" style="margin:0 0 .3rem">Final round</p><h2 class="sec" style="font-size:1.5rem">Category: '+esc(F.cat)+"</h2>"+
+    "<p class=\"sumline\">"+(G.mode==="team"?"Each team enters a secret wager. Take turns, or huddle and write it down first. ":"How much will you wager? ")+"You can bet from $0 up to your score. A wrong answer loses your wager.</p><div class=\"fin-res\" style=\"margin:.8rem 0\">";
+    G.teams.forEach(function(t,i){
+      var max=Math.max(0,t.score);
+      h+='<div class="fin-row" style="'+teamStyle(i)+'"><div class="who"><i></i><span>'+esc(t.name)+"</span> <small>"+money(t.score)+'</small></div>'+
+      (max>0?'<label class="sr" for="fw'+i+'">Wager for '+esc(t.name)+'</label><input class="numin" id="fw'+i+'" type="number" inputmode="numeric" min="0" max="'+max+'" step="5" value="'+Math.round(max/2/5)*5+'"><div class="chips"><button class="chip" type="button" data-f="'+i+'" data-m="0">$0</button><button class="chip" type="button" data-f="'+i+'" data-m="half">Half</button><button class="chip" type="button" data-f="'+i+'" data-m="all">All in</button></div>':'<span class="sumline" style="margin:0">Score is $0 or less, so you play for fun with no wager.</span>')+"</div>";
+    });
+    h+='</div><button class="btn primary" type="button" id="fGo">Show the question</button>';
+    box.innerHTML=h;
+    box.querySelectorAll("[data-f]").forEach(function(b){b.addEventListener("click",function(){
+      var i=+b.getAttribute("data-f"),m=b.getAttribute("data-m"),max=Math.max(0,G.teams[i].score),inp=$("fw"+i);
+      inp.value=m==="0"?0:m==="half"?Math.round(max/2/5)*5:max})});
+    $("fGo").addEventListener("click",function(){
+      G.teams.forEach(function(t,i){var inp=$("fw"+i);var max=Math.max(0,t.score);var v=inp?Math.round((+inp.value||0)/5)*5:0;F.wagers[i]=clamp(v,0,max)});
+      F.stage="answer";saveGame();renderFinal()});
+    return;
+  }
+  if(F.stage==="answer"){
+    var h2='<p class="cl-cat" style="margin:0 0 .3rem">Final round · '+esc(F.cat)+'</p><div class="cl-q" id="fQ">'+esc(F.q)+'</div><div class="answers" style="margin:.8rem 0">';
+    F.opts.forEach(function(o,i){h2+='<div class="ans" style="cursor:default"><span class="lt">'+LET[i]+"</span><span>"+esc(o.t)+"</span></div>"});
+    h2+="</div><p class=\"sumline\">"+(G.mode==="team"?"Each team picks its letter. Choices stay hidden until everyone has locked in.":"Pick your answer.")+'</p><div class="fin-res" style="margin:.6rem 0 1rem" id="fRows"></div><button class="btn primary" type="button" id="fReveal" disabled>Reveal answers</button>';
+    box.innerHTML=h2;
+    var rows=$("fRows");
+    G.teams.forEach(function(t,i){
+      var r=el("div","fin-row");r.setAttribute("style",teamStyle(i));
+      r.innerHTML='<div class="who"><i></i><span>'+esc(t.name)+"</span> <small>wager "+money(F.wagers[i])+'</small></div><div class="pick" id="pk'+i+'"></div><span class="locked" id="lk'+i+'" hidden>Locked in ✓</span>';
+      rows.appendChild(r);
+      var pk=r.querySelector(".pick");
+      for(var k=0;k<4;k++){(function(k){var b=el("button",null,LET[k]);b.type="button";b.setAttribute("aria-label",esc(t.name)+" picks "+LET[k]);
+        b.addEventListener("click",function(){if(F.picks[i]>=0)return;F.picks[i]=k;saveGame();pk.hidden=true;r.querySelector(".locked").hidden=false;checkAll()});pk.appendChild(b)})(k)}
+      if(F.picks[i]>=0){pk.hidden=true;r.querySelector(".locked").hidden=false}
+    });
+    function checkAll(){$("fReveal").disabled=F.picks.some(function(p){return p<0})}
+    checkAll();
+    $("fReveal").addEventListener("click",function(){
+      G.teams.forEach(function(t,i){var ok=F.opts[F.picks[i]].ok;rec("final",ok);if(ok){t.score+=F.wagers[i];t.right++}else{t.score-=F.wagers[i];t.wrong++}});
+      F.stage="reveal";saveGame();renderFinal()});
+    return;
+  }
+  var ci=0;F.opts.forEach(function(o,i){if(o.ok)ci=i});
+  var h3='<p class="cl-cat" style="margin:0 0 .3rem">Final round · '+esc(F.cat)+'</p><div class="cl-q">'+esc(F.q)+'</div><div class="answers" style="margin:.8rem 0">';
+  F.opts.forEach(function(o,i){h3+='<div class="ans '+(o.ok?"right":"dim")+'"><span class="lt">'+LET[i]+"</span><span>"+esc(o.t)+"</span></div>"});
+  h3+='</div><div class="fb good" style="margin:.4rem 0 1rem"><b class="t">The answer is '+LET[ci]+".</b>"+esc(F.why)+'</div><div class="fin-res">';
+  G.teams.forEach(function(t,i){
+    var ok=F.opts[F.picks[i]].ok;
+    h3+='<div class="fin-row '+(ok?"ok":"no")+'" style="'+teamStyle(i)+'"><div class="who"><i></i><span>'+esc(t.name)+"</span> <small>picked "+LET[F.picks[i]]+" · wager "+money(F.wagers[i])+'</small></div><span class="delta '+(ok?"p":"m")+'">'+(ok?"+":"-")+money(F.wagers[i]).replace("-","")+'</span><b>'+money(t.score)+"</b></div>"});
+  h3+='</div><div style="margin-top:1rem"><button class="btn primary" type="button" id="fDone">See results</button></div>';
+  box.innerHTML=h3;
+  $("fDone").addEventListener("click",showResults);
+  $("fDone").focus();
+}
+
+/* ---------- results ---------- */
+function showResults(){
+  closeClue();
+  G.phase="results";
+  var teams=G.teams.map(function(t,i){return{t:t,i:i}}).sort(function(a,b){return b.t.score-a.t.score});
+  var top=teams[0].t.score;
+  var solo=G.mode==="solo";
+  var h="";
+  var newBest=false;
+  if(solo){
+    var sc=G.teams[0].score;
+    S.solo.games++;S.solo.sumPct+=G.tot?G.corr/G.tot:0;
+    if(sc>S.solo.best){S.solo.best=sc;newBest=sc>0}
+    if(G.bestStreak>S.solo.streak)S.solo.streak=G.bestStreak;
+    S.games++;
+  }else{S.team.games++;S.games++}
+  saveS();lsDel(GKEY);
+  var pct=G.tot?Math.round(G.corr/G.tot*100):0;
+  if(solo){
+    h+="<h2>Game over</h2><div class=\"bigscore\">"+money(G.teams[0].score)+"</div>"+(newBest?'<div class="newbest">New personal best</div>':"")+
+    '<p class="sumline">'+G.corr+" of "+G.tot+" right ("+pct+"%) · longest streak "+G.bestStreak+" · best score "+money(S.solo.best)+"</p>";
+  }else{
+    var winners=teams.filter(function(x){return x.t.score===top});
+    h+="<h2>"+(winners.length>1?"It's a tie!":esc(winners[0].t.name)+" wins!")+"</h2>";
+    h+='<div class="rank">';
+    teams.forEach(function(x){h+='<div class="fin-row'+(x.t.score===top?" win":"")+'" style="'+teamStyle(x.i)+'"><div class="who"><i></i><span>'+esc(x.t.name)+'</span></div><small class="sumline" style="margin:0">'+x.t.right+" right</small><span class=\"sc\">"+money(x.t.score)+"</span></div>"});
+    h+="</div>";
+  }
+  var rows="";
+  var ids=Object.keys(G.answered).filter(function(k){return k!=="final"}).sort();
+  ids.forEach(function(id){var a=G.answered[id];var p=a[0]?Math.round(a[1]/a[0]*100):0;rows+='<div class="bar"><span>'+esc(CAT[id].name)+'</span><span class="trk"><i style="width:'+p+'%"></i></span><b>'+a[1]+"/"+a[0]+"</b></div>"});
+  if(rows)h+='<h2 class="sec" style="margin-top:1.1rem">By category</h2><div class="bars">'+rows+"</div>";
+  h+='<div class="btn-row"><button class="btn primary" type="button" id="againBtn">Play again</button><button class="btn" type="button" id="menuBtn">Main menu</button></div>';
+  $("resIn").innerHTML=h;
+  $("againBtn").addEventListener("click",newGame);
+  $("menuBtn").addEventListener("click",function(){renderSetup();show("setup")});
+  show("results");
+  $("againBtn").focus({preventScroll:true});
+}
+
+/* ---------- stats dialog ---------- */
+function renderStats(){
+  var tot=0,cor=0;for(var k in S.cats){tot+=S.cats[k].a;cor+=S.cats[k].c}
+  var h='<div class="stat-grid"><div><b>'+S.games+'</b><span>games played</span></div><div><b>'+fmt(S.solo.best)+'</b><span>best solo score</span></div><div><b>'+(tot?Math.round(cor/tot*100)+"%":"–")+'</b><span>answers right</span></div><div><b>'+S.solo.streak+'</b><span>longest streak</span></div></div>';
+  var rows="";
+  CATS.forEach(function(c){var a=S.cats[c.id]||{a:0,c:0};var p=a.a?Math.round(a.c/a.a*100):0;rows+='<div class="bar"><span>'+esc(c.name)+'</span><span class="trk"><i style="width:'+p+'%"></i></span><b>'+(a.a?p+"%":"–")+"</b></div>"});
+  h+='<h3>By category</h3><div class="bars">'+rows+"</div><p>"+(tot?tot+" answers saved on this device.":"Play a game to see your stats here.")+" Questions seen: "+S.seen.filter(function(s){return s.indexOf("final:")!==0}).length+" of "+TOTAL_Q+".</p>";
+  $("statsBody").innerHTML=h;
+}
+$("statsBtn").addEventListener("click",function(){renderStats();openDlg($("statsDlg"))});
+$("resetStats").addEventListener("click",function(){
+  closeDlg($("statsDlg"));
+  confirmBox("Reset all stats?","This clears your best score, accuracy and which questions you've seen on this device.","Reset","Cancel",function(){S.games=0;S.solo={games:0,best:0,streak:0,sumPct:0};S.cats={};S.seen=[];S.team={games:0};saveS();renderSetup()})});
+$("helpBtn").addEventListener("click",function(){openDlg($("helpDlg"))});
+$("aboutBtn").addEventListener("click",function(){openDlg($("aboutDlg"))});
+
+/* ---------- full screen ---------- */
+(function(){var d=document.documentElement;if(d.requestFullscreen||d.webkitRequestFullscreen){$("fsBtn").hidden=false;
+  $("fsBtn").addEventListener("click",function(){try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}}catch(e){}})}})();
+
+$("startBtn").addEventListener("click",newGame);
+$("resumeBtn").addEventListener("click",resumeGame);
+renderSetup();show("setup");
+window.__tqb={get G(){return G},get S(){return S},BANK:BANK};
+})();
+</script>
+</body>
+</html>
