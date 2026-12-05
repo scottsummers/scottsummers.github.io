@@ -8,7 +8,7 @@ This repo is a static GitHub Pages site. There is no build step.
 
 ## Games
 
-Eighteen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games.
+Nineteen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games.
 
 ### Featured
 
@@ -36,6 +36,7 @@ The drop log and rotation rules live in [`games/weekly-drops.md`](games/weekly-d
 
 - **[Castaway Cove](https://scottsummers.github.io/games/castaway-cove/)** (2026-11-25) — Also featured above. Shipwrecked pirate gather-and-build adventure; now an endless voyage of random islands and bosses.
 - **[Campfire Rows](https://scottsummers.github.io/games/campfire-rows/)** (2026-11-25) — Campout logic puzzle: one campfire per row, column and campsite, and no two fires touching. Daily puzzle, hints, 5×5 to 9×9.
+- **[Trail Ready](https://scottsummers.github.io/games/trail-ready/)** (2026-12-05) — Campout planning trainer for scouts: choose a campsite, pack gear, plan the menu, duty roster, schedule and safety rules, then play out the trip (rain, heat, storms, critters, scrapes) and get a scored debrief that explains why. Five scenarios from a first overnight to a river canoe trek.
 
 **Also on the site**
 
@@ -54,6 +55,8 @@ Each game in this repo is a single self-contained HTML file (`games/<slug>/index
 ## Scouting resources
 
 [scottsummers.github.io/scouting](https://scottsummers.github.io/scouting/) is an unofficial library of briefs, presentations, handouts, and how-tos that scouts can open or download. Free to use, nothing to sign in to. It isn't affiliated with or endorsed by any scouting organization.
+
+To practice planning a campout, try [Trail Ready](https://scottsummers.github.io/games/trail-ready/) in the Games section.
 
 Files live in `scouting/files/` and are listed in `scouting/resources.json`. See [`scouting/HOW_TO_ADD.md`](scouting/HOW_TO_ADD.md) for the format. Because the page is public and used by minors, resources stay generic: no troop numbers, names, photos, or places.
 
