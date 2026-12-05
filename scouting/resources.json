@@ -6,5 +6,22 @@
     { "id": "skills", "name": "Skills / How-tos", "blurb": "Step-by-step help for scout skills." },
     { "id": "links", "name": "Links", "blurb": "Useful pages elsewhere on the web." }
   ],
-  "resources": []
+  "resources": [
+    {
+      "title": "Trail Ready: campout planning trainer",
+      "description": "Practice planning a campout: pick a campsite, pack the Scout Basic Essentials, plan meals, a duty roster, a schedule and safety rules, then see how your plan holds up. Plays in the browser, nothing to install.",
+      "category": "skills",
+      "type": "link",
+      "url": "https://scottsummers.github.io/games/trail-ready/",
+      "updated": "2026-12",
+      "tags": [
+        "camping",
+        "campout",
+        "planning",
+        "leave no trace",
+        "game",
+        "practice"
+      ]
+    }
+  ]
 }

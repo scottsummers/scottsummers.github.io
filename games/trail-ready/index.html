@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trail Ready · Scott Summers</title>
+<meta name="description" content="Trail Ready: a campout planning trainer for scouts. Pick a campsite, pack gear, plan the menu, duty roster, schedule and safety rules, then see how your plan holds up on the trip.">
+<meta name="theme-color" content="#07080f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101324'/%3E%3Cpath d='M5 25L16 7l11 18Z' fill='%234ade80' stroke='%23052e16' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16 7l-3 18h6Z' fill='%23052e16'/%3E%3C/svg%3E">
+<style>
+:root{--acc:#fb923c;--acc2:#fde047}
+:root{--bg:#07080f;--text:#eef0f7;--muted:#a9b0c6;--faint:#7d859e;--line:rgba(255,255,255,.10);--line-hi:rgba(255,255,255,.22);--glass:rgba(255,255,255,.05);--font:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;--acc-glow:color-mix(in srgb,var(--acc) 22%,transparent);--acc2-glow:color-mix(in srgb,#4ade80 14%,transparent);--bad:#ef4444}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 12% -12%,var(--acc-glow),transparent 62%),radial-gradient(800px 600px at 105% 110%,var(--acc2-glow),transparent 60%),radial-gradient(1200px 700px at 50% -20%,#141a3a,var(--bg) 62%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 32% 8%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 58% 14%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 78% 6%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 90% 22%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 46% 26%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 32%,#fff4 50%,transparent 51%);opacity:.8}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.top{max-width:1000px;margin:0 auto;padding:.9rem 1.2rem .6rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.home{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:999px;border:1px solid var(--line-hi);background:var(--glass);color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;transition:color .2s,background .2s}
+.home:hover{color:var(--text);background:rgba(255,255,255,.09)}
+.title{display:flex;align-items:center;gap:.6rem;margin:0;flex:1;min-width:0;font:800 clamp(1.25rem,3vw,1.7rem)/1.1 var(--font);letter-spacing:-.03em}
+.title i{flex:none;width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 18px var(--acc)}
+.title .sub{font-weight:600;font-size:.62em;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.actions{display:flex;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem 1rem;border-radius:12px;border:1px solid var(--line-hi);background:var(--glass);font-weight:600;font-size:.93rem;line-height:1.2;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35)}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#1a0d02;border-color:transparent;background:linear-gradient(110deg,var(--acc),var(--acc2));box-shadow:0 10px 26px -12px var(--acc)}
+.btn.primary:hover{box-shadow:0 14px 32px -12px var(--acc);filter:brightness(1.06)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn svg{flex:none}
+.wrap{max-width:1000px;margin:0 auto;padding:.4rem 1.2rem 2.5rem}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -30px rgba(0,0,0,.8)}
+.seg{display:inline-flex;padding:.25rem;gap:.2rem;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:.45rem .75rem;border-radius:9px;color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap;touch-action:manipulation}
+.seg button small{display:block;font:600 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.seg button[aria-pressed="true"]{color:#1a0d02;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+.seg button:not([aria-pressed="true"]):hover{color:var(--text);background:rgba(255,255,255,.07)}
+.muted{color:var(--muted)}
+.kbd{font:600 .74rem var(--mono);padding:.08rem .4rem;border-radius:6px;border:1px solid var(--line-hi);background:rgba(255,255,255,.06);color:var(--text)}
+.hint{margin:.9rem 0 0;color:var(--faint);font-size:.84rem;text-align:center}
+dialog{max-width:min(560px,calc(100vw - 2rem));padding:1.5rem 1.5rem 1.3rem;color:var(--text);border:1px solid var(--line-hi);border-radius:20px;background:linear-gradient(160deg,#1b1a26,#0d0f1c);box-shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03)}
+dialog::backdrop{background:rgba(4,5,12,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 .6rem;font:800 1.35rem var(--font);letter-spacing:-.02em}
+dialog h2 span{background:linear-gradient(110deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+dialog ul{margin:.4rem 0 1.1rem;padding-left:1.15rem;color:var(--muted);font-size:.94rem}
+dialog li{margin:.32rem 0}
+dialog li b{color:var(--text)}
+dialog .btn{width:100%}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:1.4rem;z-index:30;transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s;padding:.7rem 1.1rem;border-radius:14px;border:1px solid var(--line-hi);background:rgba(16,18,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600;box-shadow:0 16px 40px -16px rgba(0,0,0,.9);pointer-events:none;max-width:calc(100vw - 2rem);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+:root{--acc:#4ade80;--acc2:#fbbf24}
+.btn.sm{padding:.4rem .7rem;font-size:.84rem}
+.btn.big{padding:.85rem 1.4rem;font-size:1.05rem}
+.btn.primary{color:#0b1a0e}
+.small{font-size:.84rem}
+.h2{font:800 1.25rem var(--font);margin:1.6rem 0 .8rem;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;align-items:center;padding:1rem;overflow:hidden}
+.hero-art{width:100%;height:auto;border-radius:14px;display:block}
+.hero-text h2{margin:.2rem 0 .5rem;font:800 1.6rem/1.15 var(--font);letter-spacing:-.03em}
+.hero-text p{margin:0 0 1rem}
+.scen-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.scen{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.scen p{margin:0;font-size:.92rem;flex:1}
+.scen h3{margin:0 0 .2rem;font-size:1.05rem}
+.scen-top{display:flex;gap:.75rem;align-items:center}
+.scen-top .ico{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center}
+.scen-top .ico svg{width:30px;height:30px}
+.scen.locked{opacity:.6}
+.scen-foot{display:flex;align-items:center;gap:.6rem;margin-top:.5rem}
+.scen-foot .btn{margin-left:auto}
+.stars{color:var(--acc2);letter-spacing:.1em;font-size:1.05rem}
+.stars.big{font-size:1.8rem}
+.tag{display:inline-block;padding:.1rem .5rem;border-radius:999px;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line-hi);vertical-align:middle}
+.d-easy{color:#86efac;border-color:#86efac55}.d-medium{color:#fde047;border-color:#fde04755}.d-hard{color:#fb923c;border-color:#fb923c55}.d-expert{color:#f87171;border-color:#f8717155}
+.plan-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
+.plan-head h2{margin:0;font:800 1.2rem var(--font);letter-spacing:-.02em}
+.steps{display:flex;gap:.35rem;overflow-x:auto;padding:.1rem .1rem .6rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.stepb{flex:none;display:flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--muted);font-weight:600;font-size:.85rem;touch-action:manipulation}
+.stepb b{display:grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:rgba(255,255,255,.1);font-size:.72rem}
+.stepb.done b{background:#166534;color:#bbf7d0}
+.stepb.on{color:#0b1a0e;background:linear-gradient(110deg,var(--acc),var(--acc2));border-color:transparent}
+.stepb.on b{background:rgba(0,0,0,.2);color:#0b1a0e}
+.panel{padding:1.1rem 1.2rem 1.3rem}
+.panel h3{margin:0 0 .5rem;font-size:1.15rem}
+.panel h4{margin:1.1rem 0 .5rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint)}
+.facts{list-style:none;padding:0;margin:.7rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
+.facts li{padding:.55rem .7rem;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.facts b{display:block;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.site{display:flex;flex-direction:column;text-align:left;padding:.55rem;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.04);touch-action:manipulation}
+.site.on{border-color:var(--acc);box-shadow:0 0 0 3px #4ade8033}
+.site-art{width:100%;height:120px;border-radius:10px;display:block}
+.site-body{display:flex;flex-direction:column;gap:.15rem;padding:.5rem .2rem 0;font-size:.86rem}
+.site-body em{color:var(--acc2);font-size:.84rem;margin-bottom:.2rem}
+.site-body i{font-style:normal;display:inline-block;min-width:4.6rem;color:var(--faint);font:600 .7rem var(--mono);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line-hi);background:rgba(255,255,255,.04);font-size:.88rem;font-weight:600;color:var(--muted);touch-action:manipulation;text-align:left}
+.chip small{margin-left:.35rem;font:600 .68rem var(--mono);opacity:.7}
+.chip.on{color:#0b1a0e;background:linear-gradient(110deg,var(--acc),#a3e635);border-color:transparent}
+.chip.on::before{content:"✓ "}
+.meter{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding:.6rem .8rem;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.meter b{font-size:1.2rem}
+.row{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}.row.end{justify-content:flex-end}
+.wrap-row{margin-top:1.2rem}
+.menu{display:grid;gap:.55rem}
+.sel{display:grid;grid-template-columns:9.5rem minmax(0,1fr);align-items:center;gap:.6rem}
+.sel span{font-weight:600;font-size:.9rem}
+select{width:100%;min-height:42px;padding:.45rem .6rem;border-radius:10px;border:1px solid var(--line-hi);background:#141831;color:var(--text);font:inherit;font-size:.9rem}
+.seg button small{display:block}
+.water{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.water b{min-width:5.5rem;text-align:center}
+.roster{display:grid;gap:.4rem}
+.rh,.rr{display:grid;grid-template-columns:8.5rem repeat(3,minmax(0,1fr));gap:.4rem;align-items:center}
+.rh span{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.rr .ml{font-weight:600;font-size:.88rem}
+.checks{display:grid;gap:.45rem}
+.check{display:flex;gap:.65rem;align-items:flex-start;text-align:left;padding:.6rem .75rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.9rem;touch-action:manipulation}
+.check .box{flex:none;width:1.2rem;height:1.2rem;border-radius:5px;border:2px solid var(--line-hi);margin-top:.1rem}
+.check.on{border-color:#4ade8088;background:#4ade8012}
+.check.on .box{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px #0b1a0e}
+.link{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0;font-weight:600}
+.navbar{position:sticky;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:1rem;padding:.7rem .2rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.prog{height:6px;border-radius:99px;background:rgba(255,255,255,.08);margin-bottom:.8rem;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+.scene{width:100%;height:clamp(160px,30vw,250px);border-radius:14px;display:block;margin-bottom:.8rem}
+.trip .story{font-size:1.02rem;margin:.2rem 0 .8rem}
+.verdict{display:flex;flex-direction:column;gap:.2rem;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--line)}
+.verdict b{font-size:1.05rem}
+.verdict.g2{background:#16653433;border-color:#4ade8066}.verdict.g2 b{color:#86efac}
+.verdict.g1{background:#854d0e33;border-color:#facc1566}.verdict.g1 b{color:#fde047}
+.verdict.g0{background:#7f1d1d33;border-color:#f8717166}.verdict.g0 b{color:#fca5a5}
+.verdict span{color:var(--muted);font-size:.92rem}
+.flick{animation:fl .9s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes fl{to{transform:scaleY(.86) scaleX(1.06)}}
+.rain{animation:rn .6s linear infinite}@keyframes rn{to{transform:translate(-4px,10px)}}
+.snow{animation:sn 3s linear infinite}@keyframes sn{to{transform:translate(-6px,14px)}}
+.bolt{animation:bl 2.4s infinite}@keyframes bl{0%,86%,100%{opacity:0}88%,92%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flick,.rain,.snow,.bolt{animation:none}}
+.deb{display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap}
+.deb h3{margin:.2rem 0}
+.deb p{margin:.2rem 0 0}
+.deb>div:last-child{flex:1;min-width:200px}
+.ring{--p:0;flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#10132a 79%,transparent 80% 100%),conic-gradient(var(--acc) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.ring b{font-size:2.1rem;line-height:1}.ring span{font-size:.75rem;color:var(--muted)}
+.part{margin-top:.6rem;padding:0;border-radius:16px}
+.part summary{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 3.4rem;gap:.7rem;align-items:center;padding:.8rem 1rem;cursor:pointer;list-style:none}
+.part summary::-webkit-details-marker{display:none}
+.part summary::after{content:none}
+.pn{font-weight:700;font-size:.92rem}
+.pp{font:700 .85rem var(--mono);text-align:right}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%}.bar .hi{background:#4ade80}.bar .mid{background:#facc15}.bar .lo{background:#f87171}
+.cl{list-style:none;margin:0;padding:0 1rem 1rem;display:grid;gap:.5rem}
+.cl li{padding:.55rem .7rem;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid var(--line-hi);font-size:.9rem}
+.cl li b{display:block}.cl li span{display:block;color:var(--muted);font-size:.86rem;margin-top:.15rem}
+.cl li.ok{border-left-color:#4ade80}.cl li.ok b{color:#bbf7d0}
+.cl li.mid{border-left-color:#facc15}.cl li.mid b{color:#fef08a}
+.cl li.no{border-left-color:#f87171}.cl li.no b{color:#fecaca}
+dialog ol{margin:.4rem 0 1rem;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
+dialog ol li{margin:.3rem 0}
+dialog p{color:var(--muted);font-size:.92rem}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .sites{grid-template-columns:1fr}
+  .sel{grid-template-columns:1fr;gap:.25rem}
+  .rh{display:none}
+  .rr{grid-template-columns:repeat(3,minmax(0,1fr));padding:.5rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .rr .ml{grid-column:1/-1}
+  .rr select{font-size:.85rem;padding:.4rem .3rem}
+  .part summary{grid-template-columns:minmax(0,1fr) 3.2rem;row-gap:.4rem}
+  .part .bar{grid-column:1/-1;grid-row:2}
+  .title .sub{display:none}
+  .actions .btn{padding:.5rem .7rem;font-size:.84rem}
+  .panel{padding:1rem .9rem 1.1rem}
+}
+.smo{display:none}
+.toast{bottom:5.5rem}
+@media (max-width:520px){
+  .lg{display:none}.smo{display:inline}
+  .top{gap:.5rem;padding:.7rem .9rem .5rem}
+  .title{font-size:1.15rem;white-space:nowrap}
+  .home{padding:.4rem .7rem}
+  .wrap{padding:.3rem .8rem 2rem}
+}
+@media (max-width:380px){.title{font-size:1.02rem;gap:.4rem}.title i{width:10px;height:10px}.actions{gap:.35rem}.actions .btn{padding:.45rem .6rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/" aria-label="Back to scottsummers.github.io">← Home</a>
+  <h1 class="title"><i aria-hidden="true"></i>Trail Ready <span class="sub">Campout planning trainer</span></h1>
+  <div class="actions">
+    <button class="btn" id="helpBtn" type="button"><span class="lg">How to play</span><span class="smo">Help</span></button>
+    <button class="btn" id="aboutBtn" type="button">About</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<dialog id="helpDlg" aria-labelledby="helpT">
+  <h2 id="helpT">How to play <span>Trail Ready</span></h2>
+  <p>You’re the patrol’s campout planner. Each scenario gives you a brief: season, forecast, terrain, group size and activities.</p>
+  <ol>
+    <li><b>Campsite</b> — compare four sites. Think water distance, drainage, what’s overhead and Leave No Trace.</li>
+    <li><b>Gear</b> — pack the Scout Basic Essentials, the right layers and patrol gear. Some items are traps.</li>
+    <li><b>Menu</b> — a meal for every slot, how much food and water, and how you’ll cook and keep it safe.</li>
+    <li><b>Duty roster</b> — a cook, helper and cleanup for every meal. Share the work.</li>
+    <li><b>Schedule</b> — put activities in time blocks that make sense for the weather.</li>
+    <li><b>Safety</b> — buddy system, weather plans, swim and boating rules, food safety and Leave No Trace.</li>
+  </ol>
+  <p>Then start the campout. Rain, heat, storms, critters and scrapes happen, and how they go depends on your plan. The debrief scores each part out of 100 and explains why. Earn 1 star (55+) to unlock the next scenario. Every replay rolls new weather, campsites and events.</p>
+  <button class="btn primary" data-close type="button">Let’s plan</button>
+</dialog>
+<dialog id="aboutDlg" aria-labelledby="aboutT">
+  <h2 id="aboutT">About <span>Trail Ready</span></h2>
+  <p>A practice simulator for scouts learning to plan campouts. The tips are paraphrased from public outdoor-skills guidance:</p>
+  <ul id="srcList"></ul>
+  <p>Unofficial and not affiliated with or endorsed by any scouting organization. It’s a practice tool. On real trips, follow your leaders, current official rules and local regulations. Nothing leaves your device; progress is saved in this browser only.</p>
+  <button class="btn primary" data-close type="button">Close</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Trail Ready — content data.
+   All teaching content is paraphrased from public, general outdoor-skills guidance:
+   Scouts BSA Handbook topics (camping, cooking, first aid, Scout Basic Essentials, Outdoor Code),
+   BSA Guide to Safe Scouting (buddy system, Safe Swim Defense, Safety Afloat, weather and lightning),
+   Leave No Trace Seven Principles (Leave No Trace Center for Outdoor Ethics),
+   USDA/FoodSafety.gov safe food temperatures, and NOAA/National Weather Service lightning safety.
+   Unofficial practice tool; not affiliated with or endorsed by any scouting organization. */
+
+const SCEN = [
+  {id:'s1', name:'First Overnight', diff:'Easy', season:'Early fall', icon:'leaf',
+   terrain:'A wooded drive-in campground with tent pads, fire rings, a small creek, restrooms and a water spigot.',
+   nights:1, size:[5,6], hi:[62,70], lo:[40,48], rain:[10,30], storm:false, cold:false, water:null,
+   backpack:false, bears:false, fireBan:false, toilets:true, tap:true, wind:'light',
+   acts:['hike','firstaid','campfire'], req:['meal','chill','lnt'], pool:['critter','cut','dark','lost','rain','branch'], nev:6,
+   blurb:'Your patrol’s first campout of the year. Short drive, one night, and a chance to practice the basics.',
+   flaws:2},
+  {id:'s2', name:'Lakeside Spring Weekend', diff:'Medium', season:'Spring', icon:'drop',
+   terrain:'A lakeshore campground with a roped-off swim beach, tall pines, fire rings, latrines and a water spigot.',
+   nights:2, size:[6,8], hi:[58,70], lo:[42,50], rain:[55,85], storm:false, cold:false, water:'swim',
+   backpack:false, bears:false, fireBan:false, toilets:true, tap:true, wind:'gusty',
+   acts:['swim','hike','knots'], req:['rain','swim','meal','lnt'], pool:['branch','critter','blister','cut','lost','chill','cotton'], nev:7,
+   blurb:'Two nights by a lake with a swim session. The forecast says rain — plan for wet gear and soggy ground.',
+   flaws:2},
+  {id:'s3', name:'Ridge Trail Backpack', diff:'Hard', season:'Summer', icon:'peak',
+   terrain:'Backcountry forest trail climbing to an open ridge. No facilities, a stream for water, and bears live here. Campfires are banned (dry season) — stoves only.',
+   nights:2, size:[5,7], hi:[86,94], lo:[58,66], rain:[40,70], storm:true, cold:false, water:null,
+   backpack:true, bears:true, fireBan:true, toilets:false, tap:false, wind:'light',
+   acts:['ridge','orient','nature'], req:['heat','storm','critter','thirst','lnt'], pool:['blister','packweight','spoil','lost','cut','dark'], nev:8,
+   blurb:'Everything you bring, you carry. Hot days, afternoon thunderstorms and bear country — weight and safety both count.',
+   flaws:1},
+  {id:'s4', name:'Frosty Winter Campout', diff:'Hard', season:'Winter', icon:'snow',
+   terrain:'A snow-covered forest campground with walk-in sites a quarter mile from the parking lot, a latrine and no running water.',
+   nights:1, size:[5,7], hi:[22,32], lo:[5,18], rain:[30,60], storm:false, cold:true, water:null,
+   backpack:false, bears:false, fireBan:false, toilets:true, tap:false, wind:'breezy',
+   acts:['snowshoe','shelter','firstaid'], req:['chill','frost','meal','thirst','lnt'], pool:['dark','cotton','cut','lost','critter'], nev:7,
+   blurb:'Short days, long cold nights. Staying warm and dry is the whole game.',
+   flaws:1},
+  {id:'s5', name:'River Canoe Trek', diff:'Expert', season:'Summer', icon:'canoe',
+   terrain:'Three nights paddling a slow, wide river. Primitive riverside sites, sandbars, no facilities, and raccoons that know where campers keep snacks.',
+   nights:3, size:[6,8], hi:[80,90], lo:[60,68], rain:[30,60], storm:true, cold:false, water:'canoe',
+   backpack:false, bears:false, fireBan:false, toilets:false, tap:false, wind:'gusty',
+   acts:['canoe','swim','nature'], req:['canoe','storm','swim','spoil','critter','lnt'], pool:['heat','rain','lost','cut','blister','thirst','branch'], nev:9,
+   blurb:'The big trip: canoes, river swimming, storms and three nights out. Every part of your plan gets tested.',
+   flaws:1}
+];
+
+const ACT = {
+  setup:{n:'Set up camp'}, pack:{n:'Pack up + Leave No Trace sweep'},
+  hike:{n:'Day hike', str:1}, ridge:{n:'Ridge-top hike', str:1, exposed:1},
+  swim:{n:'Swim session', wet:1, exposed:1}, canoe:{n:'Paddle the next river leg', wet:1, exposed:1, str:1},
+  firstaid:{n:'First aid practice'}, campfire:{n:'Campfire program', fire:1}, knots:{n:'Knots & lashing'},
+  orient:{n:'Map & compass course', str:1}, nature:{n:'Nature & wildlife walk'}, snowshoe:{n:'Snowshoe hike', str:1},
+  shelter:{n:'Snow shelter demo'}, free:{n:'Free time / rest'}, stars:{n:'Stargazing'}, games:{n:'Patrol games'}
+};
+
+const NICK = ['Fox','Otter','Hawk','Badger','Wren','Lynx','Elk','Heron'];
+
+/* Gear. cat: e=Scout Basic Essentials, c=clothing, s=sleeping, g=group gear, x=extras. w=weight (lb). */
+const ITEMS = [
+  {id:'knife', n:'Pocketknife', cat:'e', w:.2}, {id:'fak', n:'Personal first aid kit', cat:'e', w:.5},
+  {id:'extraclothes', n:'Extra clothing', cat:'e', w:1}, {id:'raingear', n:'Rain gear', cat:'e', w:1},
+  {id:'bottle', n:'Water bottle', cat:'e', w:.4}, {id:'flashlight', n:'Flashlight / headlamp', cat:'e', w:.3},
+  {id:'trailfood', n:'Trail food', cat:'e', w:.8}, {id:'matches', n:'Matches & fire starters', cat:'e', w:.1},
+  {id:'sun', n:'Sun protection', cat:'e', w:.3}, {id:'mapcompass', n:'Map & compass', cat:'e', w:.3},
+  {id:'whistle', n:'Whistle', cat:'c', w:.05},
+  {id:'base', n:'Synthetic or wool base layer', cat:'c', w:.8}, {id:'fleece', n:'Fleece / insulating layer', cat:'c', w:1},
+  {id:'warmhat', n:'Warm hat', cat:'c', w:.2}, {id:'gloves', n:'Insulated gloves', cat:'c', w:.3},
+  {id:'socks', n:'Extra wool socks', cat:'c', w:.3}, {id:'boots', n:'Broken-in hiking boots', cat:'c', w:0},
+  {id:'sunhat', n:'Brimmed sun hat', cat:'c', w:.3}, {id:'swimsuit', n:'Swimsuit & towel', cat:'c', w:.6},
+  {id:'cotton', n:'Cotton jeans & hoodie (as warm layer)', cat:'c', w:3},
+  {id:'tent', n:'Tent with rain fly', cat:'s', w:5, share:2}, {id:'bag', n:'Sleeping bag rated for the low', cat:'s', w:3},
+  {id:'pad', n:'Insulated sleeping pad', cat:'s', w:1},
+  {id:'stove', n:'Camp stove', cat:'g', w:1, group:1}, {id:'fuel', n:'Stove fuel', cat:'g', w:1, group:1},
+  {id:'cookkit', n:'Cook kit & utensils', cat:'g', w:2, group:1}, {id:'cooler', n:'Cooler with ice', cat:'g', w:14, group:1},
+  {id:'watertreat', n:'Water filter / treatment', cat:'g', w:.5, group:1}, {id:'bearbag', n:'Rope & smell-proof food bag', cat:'g', w:1, group:1},
+  {id:'trowel', n:'Trowel & toilet-paper bags', cat:'g', w:.3, group:1}, {id:'groupfak', n:'Group first aid kit', cat:'g', w:1, group:1},
+  {id:'tarp', n:'Dining fly / tarp', cat:'g', w:2, group:1}, {id:'trash', n:'Trash bags', cat:'g', w:.2, group:1},
+  {id:'firebucket', n:'Fire bucket & shovel', cat:'g', w:2, group:1}, {id:'thermometer', n:'Food thermometer', cat:'g', w:.1, group:1},
+  {id:'handwash', n:'Soap & hand-wash station', cat:'g', w:.5, group:1}, {id:'pfd', n:'Life jackets (one each)', cat:'g', w:1.5},
+  {id:'buddyboard', n:'Buddy tags & board', cat:'g', w:1, group:1},
+  {id:'dutch', n:'Cast-iron Dutch oven', cat:'x', w:15, group:1}, {id:'glass', n:'Food in glass jars', cat:'x', w:3, group:1},
+  {id:'gamer', n:'Handheld video game', cat:'x', w:1}, {id:'speaker', n:'Bluetooth speaker', cat:'x', w:1},
+  {id:'perfume', n:'Body spray / scented lotion', cat:'x', w:.4}, {id:'fireworks', n:'Sparklers & firecrackers', cat:'x', w:1}
+];
+const CATN = {e:'Scout Basic Essentials (the ten)', c:'Clothing & layers', s:'Shelter & sleeping', g:'Patrol (group) gear', x:'Extras'};
+
+const MEALS = [
+  {id:'oat', n:'Oatmeal with dried fruit & nuts', t:'B', cook:'stove', light:1, hot:1},
+  {id:'pancake', n:'Pancakes & sausage', t:'B', cook:'stove', perish:1, meat:1, hot:1, heavy:1},
+  {id:'eggs', n:'Scrambled eggs & bacon', t:'B', cook:'stove', perish:1, meat:1, hot:1},
+  {id:'cereal', n:'Cold cereal with milk', t:'B', cook:'none', perish:1},
+  {id:'bagel', n:'Bagels, peanut butter & apples', t:'B', cook:'none', light:1},
+  {id:'donut', n:'Donuts & soda', t:'B', cook:'none', junk:1},
+  {id:'wrap', n:'Tortilla wraps: hard cheese, summer sausage, trail mix', t:'L', cook:'none', light:1},
+  {id:'pbj', n:'PB&J, fruit & trail mix', t:'L', cook:'none', light:1},
+  {id:'deli', n:'Deli-meat sandwiches', t:'L', cook:'none', perish:1},
+  {id:'soup', n:'Hot soup & grilled cheese', t:'L', cook:'stove', perish:1, hot:1},
+  {id:'noodle', n:'Instant noodle cups', t:'L', cook:'stove', light:1, hot:1, lowcal:1},
+  {id:'chips', n:'Chips & candy bars', t:'L', cook:'none', junk:1},
+  {id:'foil', n:'Foil-pack burgers & veggies on coals', t:'D', cook:'fire', perish:1, meat:1, hot:1},
+  {id:'pasta', n:'Pasta with meat sauce', t:'D', cook:'stove', perish:1, meat:1, hot:1},
+  {id:'chicken', n:'Chicken stir-fry & rice', t:'D', cook:'stove', perish:1, meat:1, hot:1},
+  {id:'chili', n:'Dutch-oven chili & cornbread', t:'D', cook:'fire', perish:1, meat:1, hot:1, heavy:1, dutch:1},
+  {id:'rice', n:'Dehydrated rice, beans & tortillas', t:'D', cook:'stove', light:1, hot:1},
+  {id:'freeze', n:'Freeze-dried trail dinner (just add boiling water)', t:'D', cook:'stove', light:1, hot:1},
+  {id:'hotdog', n:'Hot dogs roasted on sticks', t:'D', cook:'fire', perish:1, meat:1, hot:1}
+];
+const AMOUNTS = {light:{n:'Light', lb:1.5}, std:{n:'Standard', lb:2}, hearty:{n:'Hearty', lb:2.5}};
+
+/* Safety & Leave No Trace choices. bad:1 = a trap. when: which scenarios it applies to. */
+const SAFETY = [
+  {g:'People', id:'buddy', n:'Buddy system for everything — nobody goes anywhere alone'},
+  {g:'People', id:'twodeep', n:'At least two registered adult leaders on the trip (two-deep leadership)'},
+  {g:'People', id:'tripplan', n:'Leave a trip plan (where you’re going, when you’ll be back) with someone at home'},
+  {g:'People', id:'forms', n:'Health forms and emergency contacts packed'},
+  {g:'People', id:'firstaid', n:'At least one scout and one adult trained in first aid'},
+  {g:'People', id:'alone', n:'Fast hikers can go ahead alone to save time', bad:1},
+  {g:'Weather', id:'checkfc', n:'Re-check the forecast the day before and on arrival'},
+  {g:'Weather', id:'lightning', n:'Lightning plan: when thunder roars, leave high ground and water, stay away from lone tall trees, spread out, wait 30 minutes after the last thunder', when:s=>s.storm||s.water},
+  {g:'Weather', id:'tree', n:'If lightning comes, shelter under the tallest tree', bad:1},
+  {g:'Weather', id:'heat', n:'Heat plan: drink often, rest in shade, watch buddies for heat exhaustion', when:(s,w)=>w.hi>=80},
+  {g:'Weather', id:'coldplan', n:'Cold plan: stay dry, add/remove layers to avoid sweating, change out of wet clothes, warm drinks', when:(s,w)=>w.lo<45},
+  {g:'Water', id:'ssd_super', n:'A trained adult supervises all swimming (Safe Swim Defense)', when:s=>s.water},
+  {g:'Water', id:'ssd_ability', n:'Swim check first; swimmers, beginners and non-swimmers stay in their own areas', when:s=>s.water},
+  {g:'Water', id:'ssd_lookout', n:'A lookout watches the whole swim area, with rescue helpers ready', when:s=>s.water},
+  {g:'Water', id:'ssd_buddy', n:'Buddy checks every few minutes while swimming', when:s=>s.water},
+  {g:'Water', id:'nightswim', n:'Night swim after the campfire', bad:1, when:s=>s.water},
+  {g:'Water', id:'sa_pfd', n:'Life jackets worn and buckled the whole time on the water (Safety Afloat)', when:s=>s.water==='canoe'},
+  {g:'Water', id:'sa_float', n:'Float plan shared: route, put-in and take-out times', when:s=>s.water==='canoe'},
+  {g:'Water', id:'sa_skill', n:'Practice paddling and capsize drills before the trip', when:s=>s.water==='canoe'},
+  {g:'Water', id:'pfdseat', n:'Stow life jackets under the seat so they’re out of the way', bad:1, when:s=>s.water==='canoe'},
+  {g:'Food', id:'cold40', n:'Keep cold food at 40°F or below, and don’t leave it out more than 2 hours'},
+  {g:'Food', id:'cookmeat', n:'Use a thermometer: ground meat to 160°F, chicken to 165°F'},
+  {g:'Food', id:'handwash', n:'Wash hands with soap before cooking and eating'},
+  {g:'Food', id:'smell', n:'Overnight, store all food, trash and smelly items (toothpaste too) away from tents — hung, in a canister or locked up'},
+  {g:'Food', id:'snacktent', n:'Keep snacks in your tent in case you get hungry at night', bad:1},
+  {g:'Food', id:'dishes', n:'Wash dishes with the three-pot method; strain gray water and scatter it 200 ft from water'},
+  {g:'Leave No Trace', id:'lnt_fire', n:'Use existing fire rings only, keep fires small, drown and stir until cold', when:s=>!s.fireBan},
+  {g:'Leave No Trace', id:'lnt_ban', n:'Respect the fire ban: stoves only, no campfire at all', when:s=>s.fireBan},
+  {g:'Leave No Trace', id:'lnt_waste', n:'Pack it in, pack it out — carry out all trash and leftover food'},
+  {g:'Leave No Trace', id:'lnt_cathole', n:'Where there are no toilets, dig catholes 6–8 inches deep, 200 ft from water, camp and trail', when:s=>!s.toilets},
+  {g:'Leave No Trace', id:'lnt_wild', n:'Watch wildlife from a distance; never feed animals'},
+  {g:'Leave No Trace', id:'souvenir', n:'Take home a cool rock or wildflowers as a souvenir', bad:1},
+  {g:'Leave No Trace', id:'feed', n:'Share leftovers with the friendly animals', bad:1}
+];
+
+/* Campsite flaws. Each has a tempting "pro" and the hidden problem. */
+const FLAWS = {
+  near:{pro:'Right next to the water — great view and a short walk to fill bottles', bad:'Only {d} ft from the water', why:'Camp at least 200 ft (about 70 big steps) from lakes and streams. It protects the shoreline and wildlife, keeps your camp out of rising water, and leaves the water’s edge for animals and other visitors.'},
+  hollow:{pro:'Flat, soft and sheltered from the wind in a low dip', bad:'Low hollow where rain collects', why:'Pick ground that drains: a slight rise or gentle slope. Low spots and dips fill with water when it rains — and cold air settles there at night.'},
+  deadtree:{pro:'Lots of shade under a big old tree', bad:'Dead tree with hanging branches overhead (a “widowmaker”)', why:'Always look up before you pitch a tent. Dead trees and broken, hanging limbs can fall without warning, especially in wind.'},
+  ridge:{pro:'Open hilltop with an amazing view', bad:'Exposed high point — the tallest thing around', why:'Hilltops and open ridges are where lightning and wind hit hardest. Camp lower, among trees of similar height, not on the high point.'},
+  meadow:{pro:'Soft grassy meadow full of wildflowers', bad:'Fragile meadow with no existing campsite', why:'Leave No Trace: travel and camp on durable surfaces — established sites, bare ground, gravel or dry grass. Tents crush fragile plants that take years to recover.'},
+  trail:{pro:'Super easy to find — right beside the main trail', bad:'Right next to the busy trail', why:'Camp out of sight and sound of trails and other campers (about 200 ft away when you can). Be considerate of other visitors, and you get more privacy too.'},
+  wash:{pro:'Smooth, sandy and flat — like a natural tent pad', bad:'Dry creek bed / low sandbar at water level', why:'Dry washes and low sandbars are where water goes in a storm. Rain upstream can flood them fast, even if it isn’t raining where you are.'}
+};
+const GOODSITE = ['Slight rise on bare, packed ground at an established site', 'Gentle slope that drains, among trees of similar height', 'Existing tent pad on durable gravel, sheltered from wind'];
+
+const SOURCES = [
+  ['Scouts BSA Handbook (camping, cooking, first aid, outdoor ethics chapters; Scout Basic Essentials; Outdoor Code)', 'Boy Scouts of America / Scouting America'],
+  ['Guide to Safe Scouting — buddy system, two-deep leadership, Safe Swim Defense, Safety Afloat, weather & lightning', 'Boy Scouts of America / Scouting America'],
+  ['Leave No Trace Seven Principles', 'Leave No Trace Center for Outdoor Ethics'],
+  ['Safe minimum cooking temperatures; keep cold food at 40°F or below; the 2-hour rule', 'USDA / FoodSafety.gov'],
+  ['Lightning safety — “When thunder roars, go indoors,” wait 30 minutes after the last thunder', 'NOAA / National Weather Service'],
+  ['Bear-country food storage (hang or canister, away from tents)', 'U.S. National Park Service / Forest Service public guidance']
+];
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (x,a,b) => Math.max(a, Math.min(b, x));
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const KEY = 'trailReady.v1';
+const STEPS = [['brief','Brief'],['site','Campsite'],['gear','Gear'],['menu','Menu'],['roster','Duty roster'],['sched','Schedule'],['safety','Safety'],['go','Review']];
+
+let S = load();
+let view = S.cur ? (S.cur.phase || 'plan') : 'home';
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch(e){} return {v:1, best:{}, cur:null, seen:false}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- run generation ---------- */
+function genRun(sc, seed){
+  const r = rng(seed), ri = (a,b) => a + Math.floor(r() * (b - a + 1));
+  const pick = a => a[Math.floor(r() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const size = ri(sc.size[0], sc.size[1]);
+  const W = {hi:ri(sc.hi[0], sc.hi[1]), lo:ri(sc.lo[0], sc.lo[1]), rain:ri(sc.rain[0], sc.rain[1])};
+  W.lo = Math.min(W.lo, W.hi - 10);
+  // campsites
+  let pool = ['near','hollow','deadtree','meadow','trail'];
+  if (sc.storm || sc.wind !== 'light') pool.push('ridge');
+  if (sc.water === 'canoe' || sc.backpack) pool.push('wash');
+  pool = shuffle(pool);
+  const ideal = ri(0,3), sites = [];
+  let k = 0;
+  for (let i = 0; i < 4; i++){
+    if (i === ideal){ sites.push({flaws:[], d:ri(220,330), good:pick(GOODSITE)}); continue; }
+    const fl = [pool[k++ % pool.length]];
+    if (sc.flaws > 1){ let f2; do { f2 = pick(pool); } while (f2 === fl[0]); fl.push(f2); }
+    sites.push({flaws:fl, d: fl.includes('near') ? ri(5,12)*10 : ri(210,400)});
+  }
+  // schedule blocks
+  const blocks = [{l:'Day 1 · Afternoon', pm:1}, {l:'Day 1 · Evening', eve:1}];
+  for (let d = 2; d <= sc.nights; d++) blocks.push({l:`Day ${d} · Morning`}, {l:`Day ${d} · Afternoon`, pm:1}, {l:`Day ${d} · Evening`, eve:1});
+  const L = sc.nights + 1;
+  blocks.push({l:`Day ${L} · Morning`}, {l:`Day ${L} · Late morning`}, {l:`Day ${L} · Afternoon`, pm:1, last:1});
+  // meals
+  const meals = [{l:'Day 1 Dinner', t:'D'}];
+  for (let d = 2; d <= sc.nights; d++) meals.push({l:`Day ${d} Breakfast`, t:'B'}, {l:`Day ${d} Lunch`, t:'L'}, {l:`Day ${d} Dinner`, t:'D'});
+  meals.push({l:`Day ${L} Breakfast`, t:'B'}, {l:`Day ${L} Lunch`, t:'L'});
+  // events
+  let ev = sc.req.slice();
+  const extra = shuffle(sc.pool.filter(e => !ev.includes(e)));
+  while (ev.length < sc.nev && extra.length) ev.push(extra.pop());
+  ev.sort((a,b) => EVENTS[a].at - EVENTS[b].at);
+  return {size, W, sites, blocks, meals, events:ev, patrol:NICK.slice(0, size)};
+}
+
+function startScenario(i){
+  const sc = SCEN[i], seed = (Math.random() * 2**31) | 0;
+  S.cur = {si:i, seed, run:genRun(sc, seed), step:0, phase:'plan', trip:0,
+    plan:{site:null, gear:{}, menu:{}, amount:null, water:2, safety:{}, roster:{}, sched:{}}};
+  view = 'plan'; save(); render(); scrollTo(0,0);
+}
+
+/* ---------- context & helpers ---------- */
+function C(){
+  const cur = S.cur, sc = SCEN[cur.si], run = cur.run, P = cur.plan, W = run.W;
+  const site = P.site == null ? null : run.sites[P.site];
+  const meals = run.meals.map((m,i) => MEALS.find(x => x.id === P.menu[i])).filter(Boolean);
+  const acts = Object.values(P.sched);
+  return {sc, run, P, W, site, flaws:new Set(site ? site.flaws : []), meals, acts,
+    has:id => !!P.gear[id], saf:id => !!P.safety[id],
+    hot:W.hi >= 85, warm:W.hi >= 80, wet:W.rain >= 50, chilly:W.lo < 50,
+    str:sc.acts.some(a => ACT[a].str) || sc.backpack,
+    needStove: meals.some(m => m.cook === 'stove'), fireMeal: meals.some(m => m.cook === 'fire'),
+    perish: meals.some(m => m.perish), meat: meals.some(m => m.meat)};
+}
+function needOf(id, c){
+  const s = c.sc;
+  const E = 'One of the Scout Basic Essentials — carry all ten on every outing.';
+  switch(id){
+    case 'knife': case 'fak': case 'extraclothes': case 'raingear': case 'bottle': case 'flashlight':
+    case 'trailfood': case 'matches': case 'sun': case 'mapcompass': return ['req', E];
+    case 'whistle': return ['rec','Three blasts means “help.” A whistle carries much farther than your voice.'];
+    case 'base': return [s.cold ? 'req' : (c.wet || c.chilly) ? 'rec' : 'opt', 'Synthetic or wool layers keep you warm even when damp.'];
+    case 'fleece': return [c.chilly || s.cold ? 'req' : 'rec', 'The insulating layer is what traps your body heat on cold nights.'];
+    case 'warmhat': return [c.W.lo < 45 ? 'req' : c.W.lo < 55 ? 'rec' : 'opt', 'A warm hat keeps a lot of heat in — wear it to bed on cold nights.'];
+    case 'gloves': return [s.cold ? 'req' : 'opt', 'Cold, wet hands lose skill fast and can get frostnip.'];
+    case 'socks': return [c.str ? 'req' : 'rec', 'Dry socks prevent blisters and cold feet.'];
+    case 'boots': return [c.str ? 'req' : 'opt', 'Broken-in boots protect ankles and prevent blisters. Never break in new boots on a trip.'];
+    case 'sunhat': return [c.hot ? 'req' : 'opt', 'A brimmed hat shades your face and neck on hot, sunny days.'];
+    case 'swimsuit': return [s.water ? 'req' : 'opt', 'You’ll be swimming on this trip.'];
+    case 'cotton': return [(s.cold || c.wet || c.chilly) ? 'bad' : 'opt', 'Cotton soaks up rain and sweat and stays wet — wet clothes pull heat from your body fast.'];
+    case 'tent': return ['req','Your shelter. Practice setting it up before the trip, rain fly included.'];
+    case 'bag': return ['req','A sleeping bag rated for the forecast low lets you sleep warm.'];
+    case 'pad': return ['req','The cold ground steals heat faster than the air. A pad insulates you from it.'];
+    case 'stove': case 'fuel': return [(s.backpack || s.fireBan || s.cold || c.needStove) ? 'req' : 'rec', s.fireBan ? 'Campfires are banned on this trip, so the stove is your only way to cook.' : 'Stoves are quicker, cleaner and lower-impact than cooking on a fire.'];
+    case 'cookkit': return ['req','Pots, pans, spatula and utensils for patrol cooking.'];
+    case 'cooler': return s.backpack ? ['bad','Far too heavy to carry. Backpackers plan meals that don’t need refrigeration.'] : c.perish ? ['req','Perishable food (meat, dairy, eggs) must stay at 40°F or below.'] : ['opt',''];
+    case 'watertreat': return [s.tap ? 'opt' : 'req', 'No tap water here. Treat all stream and lake water — it can carry germs you can’t see.'];
+    case 'bearbag': return [(s.bears || !s.toilets) ? 'req' : 'rec', 'Animals raid food left out at night. Hang it or lock it up.'];
+    case 'trowel': return [s.toilets ? 'opt' : 'req', 'No toilets: you’ll dig catholes 6–8 inches deep, 200 ft from water.'];
+    case 'groupfak': return ['req','The patrol kit handles bigger cuts, burns and blisters.'];
+    case 'tarp': return [c.wet ? 'req' : 'rec', 'A dining fly gives the patrol a dry place to cook and eat in the rain.'];
+    case 'trash': return ['req','Pack it in, pack it out.'];
+    case 'firebucket': return s.fireBan ? ['opt',''] : [(c.fireMeal || c.acts.includes('campfire')) ? 'req' : 'rec', 'Keep water and a shovel at every fire, ready to put it out.'];
+    case 'thermometer': return [c.meat ? 'req' : 'opt', 'Only a thermometer can tell you meat is cooked to a safe temperature.'];
+    case 'handwash': return ['req','Washing hands with soap is the best way to prevent stomach bugs in camp.'];
+    case 'pfd': return [s.water === 'canoe' ? 'req' : 'opt', 'Everyone wears a properly fitted life jacket on the water.'];
+    case 'buddyboard': return [s.water ? 'req' : 'opt', 'The buddy board tracks who is in the water at every buddy check.'];
+    case 'dutch': return s.backpack ? ['bad','15 pounds of iron in a backpack!'] : c.meals.some(m => m.dutch) ? ['req','Your chili and cornbread need it.'] : ['opt',''];
+    case 'glass': return ['bad','Glass breaks. Repackage food into bags or plastic containers before the trip.'];
+    case 'gamer': return ['bad','Leave electronics at home — they break, get wet and pull you out of the outdoors.'];
+    case 'speaker': return ['bad','Be considerate of other visitors: let nature’s sounds win (Leave No Trace).'];
+    case 'perfume': return ['bad','Scents attract bugs, raccoons and bears.'];
+    case 'fireworks': return ['bad','Fireworks aren’t allowed on outings and can start wildfires.'];
+  }
+  return ['opt',''];
+}
+function packWeight(c){
+  let w = 4; // the pack itself
+  for (const it of ITEMS) if (c.has(it.id)) w += it.group ? it.w / c.run.size : it.share ? it.w / it.share : it.w;
+  w += (AMOUNTS[c.P.amount] || AMOUNTS.std).lb * (c.sc.nights + 1) * 0.8;
+  w += 2 * 2.2; // two liters of water on your back
+  return Math.round(w * 10) / 10;
+}
+const PACK_LIMIT = 32;
+
+/* ---------- scoring ---------- */
+function chk(list, ok, t, why, pts=1){ list.push({ok, t, why, pts}); }
+function sectionScore(list){ let p = 0, e = 0; for (const x of list){ if (x.pts > 0){ p += x.pts; if (x.ok) e += x.pts; } else if (!x.ok) e += x.pts; } return p ? clamp(e / p, 0, 1) : 1; }
+
+function scoreSite(c){
+  const L = [];
+  if (!c.site){ chk(L, false, 'No campsite chosen', 'Pick a site before you go.', 3); return L; }
+  if (!c.site.flaws.length) chk(L, true, 'Great pick: ' + c.site.good + ', ' + c.site.d + ' ft from water', 'High, well-drained, durable ground, 200+ ft from water, nothing dead overhead and out of sight of the trail — that’s the textbook site.', 3);
+  for (const f of c.site.flaws) chk(L, false, FLAWS[f].bad.replace('{d}', c.site.d), FLAWS[f].why, 1.5);
+  if (c.site.flaws.length === 1) L.push({ok:true, t:'Otherwise solid ground', why:'Only one problem — but one is all it takes when the weather turns.', pts:0});
+  return L;
+}
+function scoreGear(c){
+  const L = [], miss = [], rec = [];
+  for (const it of ITEMS){
+    const [nd, why] = needOf(it.id, c), h = c.has(it.id);
+    if (nd === 'req'){ if (h) L.push({ok:true, t:it.n, why, pts:2, quiet:1}); else chk(L, false, 'Forgot: ' + it.n, why, 2); }
+    else if (nd === 'rec'){ if (h) L.push({ok:true, t:it.n, why, pts:1, quiet:1}); else chk(L, false, 'Would have helped: ' + it.n, why, 1); }
+    else if (nd === 'bad' && h) chk(L, false, 'Shouldn’t pack: ' + it.n, why, -2);
+  }
+  if (c.sc.backpack){
+    const w = packWeight(c);
+    if (w > PACK_LIMIT) chk(L, false, `Pack too heavy: about ${w} lb (target ${PACK_LIMIT})`, 'A heavy pack wears you out and causes injuries. Leave luxuries home, share group gear and pick lightweight food. A common guideline is a pack no more than about a quarter of your body weight.', -Math.ceil((w - PACK_LIMIT) / 3));
+    else chk(L, true, `Pack weight about ${w} lb — under the ${PACK_LIMIT} lb target`, 'Light packs make long, hot climbs safer and more fun.', 1);
+  }
+  const got = L.filter(x => x.quiet && x.ok).length;
+  if (got) L.unshift({ok:true, t:`Packed ${got} needed items`, why:'', pts:0});
+  return L;
+}
+function scoreMenu(c){
+  const L = [], s = c.sc, run = c.run, P = c.P;
+  const chosen = run.meals.map((m,i) => MEALS.find(x => x.id === P.menu[i]));
+  const missing = chosen.filter(x => !x).length;
+  if (missing) chk(L, false, `${missing} meal${missing > 1 ? 's' : ''} not planned`, 'Plan every meal. Hungry scouts get cold, cranky and careless.', 2*missing);
+  else chk(L, true, 'Every meal is planned', 'A full menu means a full shopping list — nothing forgotten.', 2);
+  const ms = chosen.filter(Boolean);
+  if (c.needStove){ const ok = c.has('stove') && c.has('fuel'); chk(L, ok, ok ? 'Stove meals + stove and fuel packed' : 'Stove meals planned but no stove/fuel packed', 'Check your menu against your gear list: every cooking method needs its equipment.', 2); }
+  if (c.fireMeal){
+    if (s.fireBan) chk(L, false, 'Fire-cooked meals planned during a fire ban', 'When fires are banned, they’re banned — plan stove meals instead.', 3);
+    else { const ok = c.has('matches') && c.has('firebucket'); chk(L, ok, ok ? 'Fire meals with matches and a fire bucket' : 'Fire meals without matches or a fire bucket', 'Every cooking fire needs a way to light it and a way to put it out.', 1); }
+  }
+  const per = chosen.map((m,i) => m && m.perish && (i > 0 || !s.backpack) ? m : null).filter(Boolean);
+  if (s.backpack){
+    if (per.length) chk(L, false, `${per.length} perishable meal${per.length > 1 ? 's' : ''} on a backpacking trip`, 'There’s no fridge on your back. After the first night, choose dried, dehydrated or shelf-stable food (hard cheese and summer sausage keep for a few days).', 1.5 * per.length);
+    else if (ms.length) chk(L, true, 'Shelf-stable backpacking food', 'Dried and dehydrated foods won’t spoil in the heat and weigh much less.', 2);
+    const heavy = ms.filter(m => m.heavy).length;
+    if (heavy) chk(L, false, 'Heavy meals in a backpack', 'Pancake mix, sausage and Dutch-oven meals are great car-camping food, but heavy to carry.', heavy);
+  } else if (c.perish){
+    chk(L, c.has('cooler'), c.has('cooler') ? 'Perishables kept in an iced cooler' : 'Perishable food but no cooler', 'Keep meat, dairy and eggs at 40°F or below. Bacteria multiply fast between 40°F and 140°F.', 2);
+  }
+  if (c.meat){ const ok = c.has('thermometer') || c.saf('cookmeat'); chk(L, ok, ok ? 'Meat on the menu, cooked to a safe temperature' : 'Meat on the menu with no thermometer plan', 'Ground meat to 160°F, chicken to 165°F. You can’t tell by color.', 1); }
+  if (ms.some(m => m.dutch) && !s.backpack && !c.has('dutch')) chk(L, false, 'Dutch-oven meal, but no Dutch oven packed', 'Check the menu against your gear.', 1);
+  const junk = ms.filter(m => m.junk).length;
+  if (junk) chk(L, false, `${junk} junk-food meal${junk > 1 ? 's' : ''}`, 'Active days outdoors burn a lot of energy. Sugar crashes fast — plan real food with protein, carbs and some fat.', 1.5 * junk);
+  if (s.cold){
+    const cold = chosen.filter((m,i) => m && run.meals[i].t !== 'L' && !m.hot).length;
+    if (ms.length) chk(L, !cold, cold ? `${cold} cold breakfast/dinner in winter` : 'Hot breakfasts and dinners in winter', 'Hot food and drinks help warm you from the inside. A hot dinner right before bed helps you sleep warm.', 2);
+  }
+  if (s.backpack || s.water === 'canoe'){
+    const lunches = chosen.filter((m,i) => m && run.meals[i].t === 'L');
+    const ok = lunches.every(m => m.cook === 'none');
+    if (lunches.length) chk(L, ok, ok ? 'No-cook trail lunches' : 'Lunches that need cooking on the trail', 'On travel days, lunch should come out of a bag at a rest stop — no unpacking the stove.', 1);
+  }
+  const counts = {}; ms.forEach(m => counts[m.id] = (counts[m.id] || 0) + 1);
+  if (Object.values(counts).some(n => n > 2)) chk(L, false, 'Same meal three or more times', 'Variety keeps people eating — and eating keeps them warm and strong.', 0.5);
+  // amount
+  const want = s.cold ? ['hearty'] : s.backpack || s.water === 'canoe' ? ['std','hearty'] : ['std','hearty'];
+  if (!P.amount) chk(L, false, 'Food amount not chosen', 'Decide how much food per scout per day so you buy the right amount.', 1.5);
+  else chk(L, want.includes(P.amount), `Food amount: ${AMOUNTS[P.amount].n} (~${AMOUNTS[P.amount].lb} lb per scout per day)`, s.cold ? 'Your body burns extra energy just staying warm in winter — plan hearty portions.' : 'About 2 pounds of food per person per day is a common camping guideline; more for very active or cold trips.', 1.5);
+  const needW = c.hot ? 4 : 3;
+  chk(L, P.water >= needW, `Water plan: ${P.water} liters per scout per day`, `Plan at least ${needW} liters per person per day here${c.hot ? ' — heat means more sweating' : s.cold ? ' — cold air is dry and you still lose water' : ''}. Thirst shows up after you’re already low.`, 2);
+  return L;
+}
+function scoreRoster(c){
+  const L = [], R = c.P.roster, run = c.run, n = run.meals.length, pat = run.patrol;
+  let empty = 0, dup = 0, b2b = 0;
+  const cnt = {}; pat.forEach(p => cnt[p] = 0);
+  for (let i = 0; i < n; i++){
+    const row = [0,1,2].map(j => R[i + '-' + j]).filter(Boolean);
+    empty += 3 - row.length;
+    if (new Set(row).size < row.length) dup++;
+    row.forEach(p => cnt[p]++);
+    if (i > 0 && R[i + '-0'] && R[i + '-0'] === R[(i-1) + '-0']) b2b++;
+  }
+  chk(L, !empty, empty ? `${empty} empty job slot${empty > 1 ? 's' : ''}` : 'Every job filled for every meal', 'A duty roster makes sure the cooking, water and cleanup always get done — no arguing at mealtime.', 2);
+  chk(L, !dup, dup ? `Someone has two jobs at the same meal (${dup}×)` : 'One job per scout per meal', 'Spread the work: the cook shouldn’t also be on cleanup for the same meal.', 1.5);
+  const v = Object.values(cnt), mx = Math.max(...v), mn = Math.min(...v);
+  const fair = mx - mn <= 1;
+  chk(L, fair, fair ? 'Work shared fairly across the patrol' : `Uneven work: one scout has ${mx} jobs, another has ${mn}`, 'Rotate jobs so everyone cooks, everyone cleans and everyone learns. That’s how a patrol works.', 2);
+  if (n > 1) chk(L, !b2b, b2b ? 'The same cook works back-to-back meals' : 'Cooks rotate every meal', 'Rotating cooks gives everyone practice and a break.', 1);
+  return L;
+}
+function scoreSched(c){
+  const L = [], B = c.run.blocks, P = c.P.sched, s = c.sc;
+  const a = B.map((b,i) => P[i] || null);
+  const filled = a.filter(Boolean).length;
+  if (filled < B.length) chk(L, false, `${B.length - filled} time block${B.length - filled > 1 ? 's' : ''} left empty`, 'Fill every block — even “free time” is a plan.', 1);
+  chk(L, a[0] === 'setup', a[0] === 'setup' ? 'Camp goes up first' : 'Camp isn’t set up first', 'Pitch tents and set up the kitchen as soon as you arrive, while it’s light and dry.', 2);
+  chk(L, a[a.length-1] === 'pack', a[a.length-1] === 'pack' ? 'Time saved for pack-up and a Leave No Trace sweep' : 'No time saved for packing up', 'Leave the site better than you found it. That takes time — schedule it.', 2);
+  for (const act of s.acts){
+    const need = act === 'canoe' ? Math.min(3, s.nights) : 1, have = a.filter(x => x === act).length;
+    chk(L, have >= need, have >= need ? `${ACT[act].n} scheduled` : `${ACT[act].n} ${need > 1 ? `needs ${need} blocks` : 'is missing'}`, 'It’s one of the trip’s planned activities.', 1.5);
+  }
+  B.forEach((b,i) => {
+    const x = a[i]; if (!x) return; const A = ACT[x];
+    if (b.eve && A.wet) chk(L, false, `${A.n} in the evening (${b.l})`, 'No swimming or boating after dark — you can’t see a swimmer in trouble.', 2);
+    if (b.eve && A.str) chk(L, false, `${A.n} in the evening (${b.l})`, 'Hiking in the dark is how people get lost and hurt. Do it in daylight.', 1.5);
+    if (b.pm && c.hot && A.str && !b.last) chk(L, false, `${A.n} in the heat of the afternoon (${b.l})`, 'In hot weather, do hard activities in the cool morning and rest in the shade in the afternoon.', 1.5);
+    if (b.pm && s.storm && A.exposed && !b.last) chk(L, false, `${A.n} in the afternoon storm window (${b.l})`, 'Summer thunderstorms usually build in the afternoon. Be off ridges and water by early afternoon.', 2);
+  });
+  if (L.every(x => x.ok)) L.push({ok:true, t:'Smart timing all around', why:'', pts:0});
+  return L;
+}
+function relevantSafety(c){ return SAFETY.filter(o => !o.when || o.when(c.sc, c.W)); }
+function scoreSafety(c){
+  const L = [];
+  for (const o of relevantSafety(c)){
+    const h = c.saf(o.id);
+    if (o.bad){ if (h) chk(L, false, 'Unsafe choice: ' + o.n, safetyWhy(o.id), -2); }
+    else if (h) L.push({ok:true, t:o.n, why:'', pts:1, quiet:1}); else chk(L, false, 'Missing: ' + o.n, safetyWhy(o.id), 1);
+  }
+  const got = L.filter(x => x.quiet).length;
+  if (got) L.unshift({ok:true, t:`${got} good safety rules in your plan`, why:'', pts:0});
+  return L;
+}
+function safetyWhy(id){
+  return ({
+    buddy:'The buddy system is the backbone of outdoor safety: every scout always knows where their buddy is.',
+    twodeep:'Two registered adults on every outing is a core youth-protection rule.',
+    tripplan:'If something goes wrong, someone at home knows where to send help and when to worry.',
+    forms:'Leaders need health info and emergency contacts on hand in an emergency.',
+    firstaid:'Trained people turn a scary moment into a handled one.',
+    alone:'Never split off alone. Lost and hurt hikers are almost always solo.',
+    checkfc:'Forecasts change. Check again so you can adjust your plan or gear.',
+    lightning:'Lightning is one of the biggest outdoor dangers. Know the plan before you need it.',
+    tree:'Tall, lone trees attract lightning. Get to lower ground among smaller trees instead.',
+    heat:'Heat exhaustion sneaks up on active people. Water, shade and rest prevent it.',
+    coldplan:'Wet and sweaty is how cold injuries start. Stay dry and adjust layers early.',
+    ssd_super:'Safe Swim Defense starts with qualified adult supervision for every swim.',
+    ssd_ability:'Ability groups keep non-swimmers and beginners in water they can handle.',
+    ssd_lookout:'A lookout who sees the whole area can spot trouble right away.',
+    ssd_buddy:'Frequent buddy checks catch a missing swimmer in seconds.',
+    nightswim:'Never swim after dark; nobody can see a swimmer in trouble.',
+    sa_pfd:'Life jackets only work if you’re wearing them when the boat tips.',
+    sa_float:'A float plan tells people where you are and when to expect you.',
+    sa_skill:'Practiced paddlers stay calm and know what to do in a capsize.',
+    pfdseat:'A life jacket under the seat floats away when you capsize. Wear it.',
+    cold40:'Keep cold food cold; bacteria multiply fast above 40°F.',
+    cookmeat:'Undercooked meat can make the whole patrol sick.',
+    handwash:'Clean hands prevent most camp stomach bugs.',
+    smell:'Animals follow their noses. Food and smells in tents invite them in.',
+    snacktent:'Snacks in tents invite raccoons, mice and bears inside.',
+    dishes:'Clean dishes keep you healthy; scattering strained gray water far from water protects lakes and streams.',
+    lnt_fire:'Minimize campfire impacts: small fires in existing rings, put out cold.',
+    lnt_ban:'Fire bans protect forests during dry seasons. Stoves are the low-impact choice anyway.',
+    lnt_waste:'Dispose of waste properly: if you packed it in, pack it out.',
+    lnt_cathole:'Catholes keep human waste away from water and other campers.',
+    lnt_wild:'Respect wildlife: observe from a distance, never feed them.',
+    souvenir:'Leave what you find, so the next visitors can enjoy it too.',
+    feed:'Fed animals lose their fear of people and can get sick — or aggressive.'
+  })[id] || '';
+}
+
+/* ---------- trip events ---------- */
+const lowFlaws = f => f.has('hollow') || f.has('wash');
+const EVENTS = {
+  meal:{at:1, t:'First dinner', night:0, run(c){
+    const R = sectionScore(scoreRoster(c));
+    if (c.needStove && !(c.has('stove') && c.has('fuel') && c.has('cookkit'))) return [0, 'Dinner time… and the stove (or its fuel or pots) is still at home. The patrol eats trail mix for dinner.', 'Check every menu item against your gear list before you leave.'];
+    if (c.fireMeal && c.sc.fireBan) return [0, 'The ranger stops by: campfires are banned. Your fire-cooked dinner can’t be cooked.', 'Always plan around fire restrictions — the brief warned about it.'];
+    if (c.fireMeal && !c.has('matches')) return [0, 'Nobody has matches or fire starters. Dinner waits until a neighbor helps.', 'Matches and fire starters are one of the Scout Basic Essentials.'];
+    if (!c.meals.length) return [0, 'Nobody planned dinner. Everyone digs through their packs for snacks.', 'Plan every meal ahead of time.'];
+    if (R >= .85) return [2, 'Everyone knows their job from the duty roster: water’s boiling, the cook is cooking and cleanup is ready. Dinner is on time and the dishes are done before dark.', 'A rotating duty roster turns chaos into teamwork.'];
+    if (R >= .5) return [1, 'Dinner gets made, but there’s some confusion about who’s on cleanup. Dishes finish by flashlight.', 'Fill every job on the duty roster and share the work evenly.'];
+    return [0, 'Two scouts end up doing all the work while others wander off. Dinner is late and tempers are short.', 'A fair duty roster is how a patrol shares the load.'];
+  }},
+  cut:{at:1.4, t:'Ouch — a minor injury', night:0, run(c){
+    const kit = c.has('fak') || c.has('groupfak');
+    const t = c.sc.cold ? 'A scout slips on ice and scrapes a hand.' : c.fireMeal || c.needStove ? 'A scout touches a hot pot handle and gets a small burn.' : 'A scout nicks a finger while whittling.';
+    if (kit && c.saf('firstaid')) return [2, t + ' A trained buddy cools/cleans it and bandages it from the first aid kit. Back to camp life in five minutes.', 'First aid kit + first aid training = minor stays minor.'];
+    if (kit) return [1, t + ' You have a kit but have to read the instructions while the scout waits.', 'Get first aid training before the trip so you know what to do.'];
+    return [0, t + ' No first aid kit! A leader has to improvise with a bandana.', 'A personal first aid kit is a Scout Basic Essential, and the patrol needs a group kit too.'];
+  }},
+  dark:{at:1.6, t:'Darkness falls fast', night:1, run(c){
+    const eveHike = c.run.blocks.some((b,i) => b.eve && ACT[c.P.sched[i]] && ACT[c.P.sched[i]].str);
+    if (!c.has('flashlight')) return [0, 'The sun sets and nobody can find the latrine path, the bear bag line or their tent zipper. No flashlights!', 'A flashlight or headlamp is a Scout Basic Essential.'];
+    if (eveHike) return [1, 'Your evening hike ends in the dark. Flashlights help, but a scout trips on a root.', 'Schedule hikes in daylight; save evenings for camp activities.'];
+    return [2, 'Headlamps click on as the sun sets. Everyone finds their way around camp easily.', 'Days can be shorter than you think — pack lights and plan evenings in camp.'];
+  }},
+  chill:{at:2, t:'A cold night', night:1, run(c){
+    const lo = c.W.lo;
+    const need = ['bag','pad','warmhat', 'fleece'].concat(c.sc.cold ? ['base'] : []);
+    const miss = need.filter(x => !c.has(x)).map(x => ITEMS.find(i => i.id === x).n.toLowerCase());
+    const hot = !c.sc.cold || (c.meals.length && c.meals[0].hot);
+    if (!miss.length && hot) return [2, `It drops to ${lo}°F. With warm layers, a hat, an insulated pad and the right bag, everyone sleeps warm.`, 'Insulation from the ground matters as much as the bag. Wear a dry hat and dry base layer to bed.'];
+    if (miss.length <= 1) return [1, `It drops to ${lo}°F. A few scouts shiver through the night — missing: ${miss.join(', ') || 'a hot dinner'}.`, 'A pad, a warm hat and dry layers make the difference on cold nights.'];
+    return [0, `It drops to ${lo}°F and the patrol is miserable. Missing: ${miss.join(', ')}. Nobody gets much sleep.`, 'Layer up: base layer, insulating layer, warm hat, a pad to stop the ground stealing your heat, and a bag rated for the low.'];
+  }},
+  frost:{at:2.1, t:'Frosty fingers and toes', night:0, run(c){
+    const miss = ['gloves','warmhat','socks'].filter(x => !c.has(x));
+    if (!miss.length && !c.has('cotton') && c.saf('coldplan')) return [2, 'Wind picks up during the snowshoe hike. Gloves, hats and dry socks keep everyone comfortable, and buddies check each other’s cheeks and noses.', 'Stay dry, stay covered, and watch your buddy for pale or waxy skin (frostnip).'];
+    if (miss.length <= 1) return [1, 'Wind picks up. A scout’s fingers go numb and white at the tips. Warm hands in armpits fix it — this time.', 'Insulated gloves, a warm hat and dry socks are must-haves in winter.'];
+    return [0, 'Wind picks up and several scouts have numb hands and feet. The hike is cut short to warm everyone up.', 'Cover up and stay dry. Cotton and missing gloves turn a fun winter day into a cold-injury risk.'];
+  }},
+  rain:{at:2.2, t:'Overnight downpour', night:1, run(c){
+    if (!c.site) return [0, 'Rain all night and no real campsite plan.', ''];
+    if (lowFlaws(c.flaws)) return [0, 'Heavy rain at 2 a.m. Water runs right into your low campsite and pools under the tents. Wet sleeping bags, early wake-up.', 'Choose a site on a slight rise that drains. Low spots and dry washes collect water.'];
+    const miss = ['tent','tarp','raingear'].filter(x => !c.has(x));
+    if (!miss.length) return [2, 'Rain drums on the fly all night, but your site drains well. In the morning the patrol cooks breakfast dry under the dining fly.', 'Good ground + rain fly + dining fly + rain gear = a happy wet weekend.'];
+    return [1, 'Your site drains fine, but without ' + miss.map(x => ITEMS.find(i => i.id === x).n.toLowerCase()).join(' and ') + ' things get soggy.', 'Rain gear is a Scout Basic Essential; a dining fly gives you a dry kitchen.'];
+  }},
+  critter:{at:2.4, t:'Night visitors', night:1, run(c){
+    const bear = c.sc.bears, who = bear ? 'A black bear' : 'A gang of raccoons';
+    const store = c.saf('smell') && (c.has('bearbag') || (!bear && c.sc.toilets));
+    if (c.saf('snacktent') || c.has('perfume')) return [0, `${who} sniffs around the tents — ${c.saf('snacktent') ? 'someone kept snacks inside' : 'someone used scented body spray'}. Lots of yelling, a ripped tent, and nobody sleeps.`, 'Nothing with a smell goes in a tent: food, trash, toothpaste, lotion.'];
+    if (store && c.has('trash')) return [2, `${who} wanders through camp at midnight, finds nothing to eat and leaves. Your food is ${bear ? 'hung high, away from the tents' : 'stored safely'}.`, 'Store food and smellables away from tents overnight — hung, in a canister or locked up.'];
+    if (store) return [1, `${who} can’t reach your food but rips open a loose trash pile.`, 'Pack trash bags and store trash with your food.'];
+    return [0, `${who} raids your kitchen. Breakfast is gone and wrappers are scattered everywhere.`, 'Animals that get human food keep coming back. Store food properly every night.'];
+  }},
+  branch:{at:2.6, t:'Windy night', night:1, run(c){
+    if (c.flaws.has('deadtree')) return [0, 'A gust snaps a dead limb off the tree over your site. It crashes down a few feet from a tent. Everyone is shaken.', 'Always look up. Dead trees and hanging branches (“widowmakers”) fall in wind.'];
+    if (c.flaws.has('ridge')) return [1, 'Wind roars over your exposed site all night. Tent poles bend and nobody sleeps well.', 'Pick a sheltered site lower down, not the high point.'];
+    return [2, 'Wind howls through the trees, but you checked overhead before pitching. Nothing to worry about.', 'Look up, look around: no dead trees or hanging limbs over tents.'];
+  }},
+  thirst:{at:3, t:'Water check', night:0, run(c){
+    const ok = c.has('watertreat') || c.sc.tap, need = c.hot ? 4 : 3;
+    if (!c.has('bottle')) return [0, 'No water bottles means no way to carry water on the trail. A scout gets a headache and dizzy.', 'A water bottle is a Scout Basic Essential.'];
+    if (!ok) return [0, 'The only water is the stream, and nobody brought a filter or treatment. You either risk it or go thirsty.', 'Treat all natural water: filter, chemical treatment or a rolling boil.'];
+    if (c.P.water < need) return [1, `Your ${c.P.water}-liter-per-day plan runs short by mid-afternoon. A couple of scouts get headaches.`, `Plan at least ${need} liters per person per day here. Drink before you’re thirsty.`];
+    return [2, c.sc.cold ? 'Even in the cold, the patrol keeps sipping from insulated bottles. No headaches, no fatigue.' : 'Bottles stay full: the patrol filters water at every stop and drinks on schedule.', 'Thirst arrives late. Drink on a schedule, more in heat, altitude and cold.'];
+  }},
+  packweight:{at:3.05, t:'The long climb', night:0, run(c){
+    const w = packWeight(c);
+    if (w <= PACK_LIMIT) return [2, `Packs are about ${w} lb. The climb is tough but steady, and everyone reaches camp with energy left.`, 'Light packs = safer, happier hikers.'];
+    if (w <= PACK_LIMIT + 6) return [1, `Packs are about ${w} lb. The patrol stops a lot and arrives tired.`, 'Leave luxuries home and pick lightweight gear and food.'];
+    return [0, `Packs are about ${w} lb! A scout strains a knee and the patrol has to redistribute gear.`, 'Heavy packs cause injuries. Cut weight ruthlessly.'];
+  }},
+  canoe:{at:3.1, t:'Capsize!', night:0, run(c){
+    const worn = c.has('pfd') && c.saf('sa_pfd') && !c.saf('pfdseat');
+    if (!worn) return [0, 'A canoe hits a submerged log and flips. ' + (c.has('pfd') ? 'The life jackets were stowed, not worn — they float away.' : 'There aren’t even life jackets!') + ' Leaders pull two scouts out. Trip over.', 'Safety Afloat: life jackets worn and buckled the whole time on the water.'];
+    if (c.saf('sa_skill') && c.saf('buddy')) return [2, 'A canoe hits a submerged log and flips. Both paddlers bob up in their life jackets, and their buddy boat helps them right the canoe — just like the drill.', 'Life jackets + practiced skills + buddy boats = a capsize is just a story.'];
+    return [1, 'A canoe flips. Life jackets keep the paddlers safe, but nobody had practiced and it takes a long time to recover.', 'Practice capsize drills before the trip.'];
+  }},
+  swim:{at:3.2, t:'Swim time', night:0, run(c){
+    const k = ['ssd_super','ssd_ability','ssd_lookout','ssd_buddy'].filter(x => c.saf(x)).length + (c.has('buddyboard') ? 1 : 0) + (c.saf('buddy') ? 1 : 0);
+    const eve = c.run.blocks.some((b,i) => b.eve && c.P.sched[i] === 'swim');
+    if (c.saf('nightswim') || eve) return [0, 'Swimming after dark: a scout swims out of sight and it takes a scary few minutes to find them.', 'Never swim after dark. Safe Swim Defense requires a safe, visible area.'];
+    if (k >= 6) return [2, 'Swim checks done, buddy tags on the board, a lookout up high and an adult watching. A “buddy check!” whistle every few minutes. A great swim.', 'Safe Swim Defense: supervision, health review, safe area, rescue helpers, lookout, ability groups, buddy system and discipline.'];
+    if (k >= 4) return [1, 'The swim goes OK, but some parts of Safe Swim Defense were missing and a beginner drifts into deep water before anyone notices.', 'Use every Safe Swim Defense point, every time.'];
+    return [0, 'No swim check, no buddy board, no lookout. A beginner struggles in deep water and has to be pulled out.', 'Most drownings happen fast and quietly. Safe Swim Defense exists for exactly this.'];
+  }},
+  blister:{at:3.3, t:'Hot spot on the trail', night:0, run(c){
+    if (c.has('socks') && c.has('boots') && (c.has('fak') || c.has('groupfak'))) return [2, 'A scout feels a hot spot at the first break. Moleskin and dry socks take care of it before it becomes a blister.', 'Stop at the first hot spot. Dry socks and broken-in boots prevent most blisters.'];
+    if (c.has('fak') || c.has('groupfak')) return [1, 'A big blister pops up halfway through the hike. You patch it, but the scout limps back.', 'Broken-in boots and extra socks prevent blisters.'];
+    return [0, 'A painful blister and no first aid kit. The hike ends early.', 'Carry a first aid kit with moleskin, and treat hot spots early.'];
+  }},
+  cotton:{at:3.4, t:'Soaked through', night:0, run(c){
+    if (!c.has('cotton')) return [2, 'A scout gets soaked' + (c.sc.cold ? ' rolling in the snow' : ' in a sudden shower') + ', but synthetic layers dry fast and keep them warm.', 'Synthetic and wool keep insulating when wet; cotton doesn’t.'];
+    if (c.has('extraclothes')) return [1, 'Soaked cotton jeans and hoodie get cold fast. Luckily the scout has extra clothes to change into.', 'Leave cotton home on cold or wet trips; always pack extra clothing.'];
+    return [0, 'Soaked cotton jeans and hoodie, and nothing dry to change into. The scout starts shivering — early hypothermia warning signs.', 'Cotton stays wet and pulls heat away. Pack synthetic or wool layers plus extra clothing.'];
+  }},
+  lost:{at:3.5, t:'Which way?', night:0, run(c){
+    const nav = c.has('mapcompass'), wh = c.has('whistle');
+    if (c.saf('alone')) return [0, 'A fast hiker went ahead alone and takes a wrong fork. It takes an hour of searching to find them.', 'Never split off alone. Use the buddy system, always.'];
+    if (c.saf('buddy') && nav) return [2, 'The trail splits at an unsigned junction. Buddies stop together, check the map and compass and pick the right way in two minutes.', 'Stay together, carry a map and compass — and know how to use them.'];
+    if (c.saf('buddy')) return [1, 'At an unsigned fork, buddies stay together but have no map. The patrol backtracks a mile.', 'Map and compass are Scout Basic Essentials.'];
+    return [0, 'Without the buddy system a scout wanders off to explore and gets turned around. ' + (wh ? 'Three whistle blasts bring help.' : 'Lots of shouting before they’re found.'), 'Buddy system, map and compass, and a whistle: if lost, STOP — stay put and signal.'];
+  }},
+  heat:{at:3.6, t:'Heat wave', night:0, run(c){
+    const pmStr = c.run.blocks.some((b,i) => b.pm && !b.last && ACT[c.P.sched[i]] && ACT[c.P.sched[i]].str);
+    let issues = 0; const why = [];
+    if (c.P.water < (c.hot ? 4 : 3)){ issues++; why.push('not enough water'); }
+    if (!c.has('sun')){ issues++; why.push('no sun protection'); }
+    if (c.hot && !c.has('sunhat')){ issues += .5; why.push('no sun hat'); }
+    if (!c.saf('heat')){ issues++; why.push('no heat plan'); }
+    if (pmStr){ issues++; why.push('a hard hike in the afternoon heat'); }
+    if (issues === 0) return [2, `It hits ${c.W.hi}°F. You hiked early, and now the patrol rests in the shade, sipping water. Nobody gets sick.`, 'In heat: start early, rest in shade midday, drink often, cover up.'];
+    if (issues <= 1.5) return [1, `It hits ${c.W.hi}°F. A scout gets a headache and feels dizzy (${why.join(', ')}). Shade and water help.`, 'Watch for heat exhaustion: heavy sweating, dizziness, headache, nausea. Rest, cool off and drink.'];
+    return [0, `It hits ${c.W.hi}°F — ${why.join(', ')}. Two scouts show signs of heat exhaustion and a leader calls off the day.`, 'Heat plans matter: early starts, shade, water, sun protection.'];
+  }},
+  storm:{at:3.8, t:'Thunderstorm!', night:0, run(c){
+    const exposedPM = c.run.blocks.some((b,i) => b.pm && !b.last && ACT[c.P.sched[i]] && ACT[c.P.sched[i]].exposed);
+    if (!c.saf('lightning') || c.saf('tree')) return [0, 'Thunder booms and the patrol huddles under the tallest tree' + (exposedPM ? ' after rushing off the exposed ridge/water' : '') + '. Lightning strikes nearby. Everyone is terrified — and in real danger.', 'When thunder roars, get off high ground and water, avoid lone tall trees, spread out and wait 30 minutes after the last thunder.'];
+    if (exposedPM || c.flaws.has('ridge')) return [1, 'Thunder rumbles while the patrol is exposed. You follow your lightning plan and get down safely, but it’s a close call.', 'Schedule exposed activities for the morning when afternoon storms are forecast, and don’t camp on high points.'];
+    return [2, 'Thunder rumbles at 2 p.m. — but you were off the ridge and out of the water by noon. The patrol waits it out in a safe spot, then 30 minutes after the last thunder, it’s back to fun.', 'Plan around the storm window and know your lightning plan.'];
+  }},
+  spoil:{at:3.9, t:'Food check', night:0, run(c){
+    const per = c.run.meals.map((m,i) => { const x = MEALS.find(y => y.id === c.P.menu[i]); return x && x.perish && (i > 0 || !c.sc.backpack) ? x : null; }).filter(Boolean);
+    if (!per.length) return [2, 'It’s hot, but your food doesn’t care: everything on the menu is shelf-stable.', 'In heat or the backcountry, plan foods that don’t need refrigeration.'];
+    if (c.sc.backpack || !c.has('cooler')) return [0, `The ${per[0].n.toLowerCase()} has been warm for a day. It smells off. The patrol throws it out — or worse, eats it and gets sick.`, 'Perishables must stay at 40°F or below. No cooler, no perishables.'];
+    if (c.saf('cold40')) return [2, 'The cooler is kept in the shade, the ice is topped off and food goes straight back in. Everything stays cold.', 'Keep cold food at 40°F or below and never leave it out more than 2 hours (1 hour above 90°F).'];
+    return [1, 'The cooler sat in the sun with the lid open half the morning. You toss some meat to be safe.', 'Keep the cooler shaded and closed; check that food stays at 40°F or below.'];
+  }},
+  lnt:{at:9, t:'Leave No Trace check', night:0, run(c){
+    const sc = c.sc, P = c.P, a = c.run.blocks.map((b,i) => P.sched[i]);
+    let pts = 0; const miss = [];
+    if (c.has('trash') && c.saf('lnt_waste')) pts++; else miss.push('pack out all trash');
+    if (a[a.length-1] === 'pack') pts++; else miss.push('time for a final sweep');
+    if (!c.flaws.has('meadow') && !c.flaws.has('trail') && !c.flaws.has('near')) pts++; else miss.push('camp on durable ground away from water and trails');
+    if (!sc.toilets && !(c.has('trowel') && c.saf('lnt_cathole'))) miss.push('proper catholes');
+    if (c.saf('souvenir') || c.saf('feed') || c.has('speaker')) miss.push(c.saf('souvenir') ? 'leave what you find' : c.saf('feed') ? 'never feed wildlife' : 'keep the noise down');
+    if (sc.fireBan ? c.saf('lnt_ban') : c.saf('lnt_fire')) pts++; else miss.push(sc.fireBan ? 'respect the fire ban' : 'cold, clean fire ring');
+    if (!miss.length) return [2, 'Final sweep: every scrap picked up, fire ring cold, and the site looks better than when you arrived. A ranger walking by gives the patrol a thumbs-up.', 'The Outdoor Code and Leave No Trace: be clean in your outdoor manners, careful with fire, considerate and conservation-minded.'];
+    if (miss.length <= 2) return [1, 'You leave the site pretty clean, but you missed: ' + miss.join('; ') + '.', 'Leave No Trace: plan ahead, durable surfaces, dispose of waste properly, leave what you find, minimize fire impacts, respect wildlife, be considerate.'];
+    return [0, 'The site is a mess when you leave: ' + miss.join('; ') + '.', 'Leave the campsite better than you found it — the next patrol is counting on you.'];
+  }}
+};
+
+function runTrip(){
+  const c = C();
+  return c.run.events.map(id => { const [g, t, why] = EVENTS[id].run(c); return {id, g, t, why}; });
+}
+function fullScore(){
+  const c = C();
+  const parts = [
+    ['site','Campsite',15,scoreSite(c)], ['gear','Gear',20,scoreGear(c)], ['menu','Menu & water',15,scoreMenu(c)],
+    ['roster','Duty roster',10,scoreRoster(c)], ['sched','Schedule',10,scoreSched(c)], ['safety','Safety & LNT',15,scoreSafety(c)]
+  ].map(([k,n,w,L]) => ({k, n, w, L, s:sectionScore(L)}));
+  const trip = S.cur.tripRes || runTrip();
+  const ts = trip.reduce((a,e) => a + e.g, 0) / (2 * trip.length);
+  parts.push({k:'trip', n:'The trip itself', w:15, s:ts, L:trip.map(e => ({ok:e.g === 2, mid:e.g === 1, t:EVENTS[e.id].t + ': ' + ['Rough','Okay','Great'][e.g], why:e.why, pts:2}))});
+  const total = Math.round(parts.reduce((a,p) => a + p.w * p.s, 0));
+  return {parts, total, stars: total >= 85 ? 3 : total >= 70 ? 2 : total >= 55 ? 1 : 0};
+}
+const RANKS = [[90,'Trail Ready!'],[80,'Patrol Pro'],[70,'Solid Planner'],[55,'Getting There'],[0,'Back to the Drawing Board']];
+
+/* ---------- art ---------- */
+const TREE = (x,y,s=1,col='#2f6b45') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2" y="0" width="4" height="9" fill="#5b3a1e"/><path d="M0-26L12-4H-12Z" fill="${col}"/><path d="M0-18L14 2H-14Z" fill="${col}"/></g>`;
+const TENT = (x,y,col='#fb923c') => `<g transform="translate(${x} ${y})"><path d="M-16 0L0-20L16 0Z" fill="${col}" stroke="#1b1206" stroke-width="1.5" stroke-linejoin="round"/><path d="M0-20L-4 0H4Z" fill="#1b1206" opacity=".55"/></g>`;
+const FIRE = (x,y) => `<g transform="translate(${x} ${y})"><path d="M-9 2l18-4M-9-2l18 4" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/><path class="flick" d="M0-16c5 5 7 9 5 13-1 3-3 4-5 4s-4-1-5-4c-1-3 1-6 3-8 0 2 1 3 2 4 0-3 0-6 0-9Z" fill="#f97316"/><path d="M0-8c2 2 3 4 2 6-.5 1-1 2-2 2s-1.5-1-2-2c0-2 1-3 2-6Z" fill="#fde047"/></g>`;
+function heroArt(){
+  return `<svg viewBox="0 0 320 150" class="hero-art" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#2a2350"/></linearGradient></defs><rect width="320" height="150" fill="url(#hsky)"/><g fill="#fff">${[[30,20],[80,12],[140,26],[200,10],[250,30],[295,16],[60,44],[170,48],[230,56]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.2" opacity=".8"/>`).join('')}</g><circle cx="270" cy="34" r="12" fill="#fef3c7"/><circle cx="276" cy="30" r="11" fill="#0f1436"/><path d="M0 110L60 70L110 100L170 60L230 98L280 76L320 96V150H0Z" fill="#1d2a4a"/><rect y="112" width="320" height="38" fill="#24432f"/>${TREE(24,112,1.1)}${TREE(44,116,.9,'#285c3b')}${TREE(292,112,1.2)}${TREE(270,118,.8,'#285c3b')}${TENT(120,128)}${TENT(158,124,'#38bdf8')}${FIRE(204,130)}<ellipse cx="204" cy="134" rx="40" ry="8" fill="#f97316" opacity=".12"/></svg>`;
+}
+function siteArt(s, i, sc){
+  const f = new Set(s.flaws), cold = sc.cold;
+  const sky = '#18224a', gr = cold ? '#dfe7f2' : f.has('meadow') ? '#4d8a4f' : '#3d6b44';
+  let ground;
+  if (f.has('ridge')) ground = 'M0 80V62L70 30L160 66V80Z';
+  else if (f.has('hollow')) ground = 'M0 80V36Q40 36 70 60Q100 70 130 50Q150 40 160 40V80Z';
+  else if (f.has('wash')) ground = 'M0 80V44Q40 44 60 58H120Q140 44 160 44V80Z';
+  else ground = 'M0 80V56Q60 40 110 46Q140 50 160 54V80Z';
+  const tx = f.has('ridge') ? 70 : f.has('hollow') ? 92 : f.has('wash') ? 90 : 96;
+  const ty = f.has('ridge') ? 32 : f.has('hollow') ? 64 : f.has('wash') ? 58 : 46;
+  const wx = clamp(80 - s.d / 6, 4, 46);
+  let o = `<svg viewBox="0 0 160 80" class="site-art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="80" fill="${sky}"/>`;
+  o += `<path d="${ground}" fill="${gr}"/>`;
+  o += `<path d="M0 ${f.has('wash') ? 60 : 62}H${wx}V80H0Z" fill="#2b6cb0" opacity=".9"/><path d="M4 66h10M18 70h8" stroke="#bfdbfe" stroke-width="1" opacity=".7"/>`;
+  if (f.has('wash')) o += `<path d="M60 58H120" stroke="#d6b77a" stroke-width="4"/>`;
+  if (!f.has('ridge')) o += TREE(150, ty + 6, .8) + TREE(132, ty + 4, .6, '#285c3b');
+  else o += TREE(76, 34, .9, '#285c3b');
+  if (f.has('deadtree')) o += `<g transform="translate(${tx - 14} ${ty})" stroke="#8a7a66" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M0 0V-34M0-22L10-30M0-14L-9-22M0-28L-6-34M10-30L14-27"/><path d="M8-18L18-12" stroke-dasharray="2 2"/></g>`;
+  if (f.has('meadow')) o += [10,22,34,58,120,140].map((x,k) => `<circle cx="${tx - 30 + x / 2}" cy="${ty + 6 + (k % 2) * 3}" r="1.6" fill="${k % 2 ? '#fde047' : '#f472b6'}"/>`).join('');
+  if (f.has('trail')) o += `<path d="M${tx + 12} 80Q${tx + 16} ${ty + 6} ${tx + 26} ${ty - 4}" stroke="#c9a46a" stroke-width="3" stroke-dasharray="4 3" fill="none"/>`;
+  o += `<g transform="scale(.7) translate(${tx / .7 - tx} ${ty / .7 - ty})">${TENT(tx, ty, '#fb923c')}</g>`;
+  o += `<text x="150" y="14" text-anchor="end" font-size="13" font-weight="800" fill="#fde047">${'ABCD'[i]}</text></svg>`;
+  return o;
+}
+function sceneArt(id, c){
+  const ev = EVENTS[id], night = ev.night, sc = c.sc;
+  const stormy = id === 'storm', rainy = id === 'rain' || (id === 'cotton' && !sc.cold);
+  const sky = stormy ? ['#2a2f3d','#4b5563'] : night && rainy ? ['#0b0f1f','#252a3d'] : rainy ? ['#4b5563','#9ca3af'] : night ? ['#060a22','#1b1f45'] : id === 'heat' ? ['#f59e0b','#fde68a'] : sc.cold ? ['#93c5fd','#e0f2fe'] : ['#3b82f6','#bfdbfe'];
+  const ground = sc.cold ? '#e5edf6' : '#2f5e3b';
+  let o = `<svg viewBox="0 0 320 140" class="scene" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="320" height="140" fill="url(#sk)"/>`;
+  if (night && !stormy && !rainy) o += [[20,14],[70,26],[120,10],[180,22],[240,8],[290,30],[150,40]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.2" fill="#fff"/>`).join('') + `<circle cx="276" cy="24" r="10" fill="#fef9c3"/>`;
+  else if (id === 'heat') o += `<circle cx="262" cy="30" r="16" fill="#fff7ed"/><g stroke="#fff7ed" stroke-width="2.5">${[0,45,90,135,180,225,270,315].map(a => `<path d="M${262 + 22*Math.cos(a*Math.PI/180)} ${30 + 22*Math.sin(a*Math.PI/180)}l${6*Math.cos(a*Math.PI/180)} ${6*Math.sin(a*Math.PI/180)}"/>`).join('')}</g>`;
+  else if (!stormy && !rainy) o += `<circle cx="266" cy="28" r="12" fill="#fef3c7"/><path d="M40 30q10-10 22 0q10-6 16 4H36q-2-6 4-4Z" fill="#fff" opacity=".85"/>`;
+  o += `<path d="M0 96L70 62L120 88L190 52L250 84L320 66V140H0Z" fill="${sc.cold ? '#c7d6ea' : '#2a4a5c'}" opacity=".9"/>`;
+  o += `<rect y="100" width="320" height="40" fill="${ground}"/>`;
+  if (sc.water) o += `<path d="M0 118H120V140H0Z" fill="#2563eb" opacity=".85"/><path d="M8 126h20M40 132h18M74 124h22" stroke="#bfdbfe" opacity=".6"/>`;
+  o += TREE(268,104,1.2, sc.cold ? '#2c5440' : '#245c38') + TREE(296,108,1, sc.cold ? '#2c5440' : '#1f5131') + TREE(240,106,.9, sc.cold ? '#2c5440' : '#2a6640');
+  if (id === 'branch' && c.flaws.has('deadtree')) o += `<g stroke="#8a7a66" stroke-width="3" stroke-linecap="round"><path d="M214 106V62M214 76l12-10M214 86l-10-8"/><path d="M180 112l22-6" /></g>`;
+  o += TENT(160,118) + TENT(196,116,'#38bdf8');
+  if (!sc.fireBan && !rainy) o += FIRE(226,124);
+  if (id === 'canoe') o += `<path d="M30 122q30 8 60 0" stroke="#b45309" stroke-width="5" fill="none" transform="rotate(170 60 122)"/><circle cx="44" cy="124" r="4" fill="#fbbf24"/><circle cx="78" cy="125" r="4" fill="#fbbf24"/><rect x="40" y="127" width="8" height="5" fill="#f97316"/><rect x="74" y="128" width="8" height="5" fill="#f97316"/>`;
+  if (id === 'swim') o += [30,52,80].map(x => `<circle cx="${x}" cy="124" r="4" fill="#fcd34d"/>`).join('') + `<path d="M118 118V96h10" stroke="#e5e7eb" stroke-width="2"/><rect x="122" y="90" width="12" height="7" fill="#ef4444"/>`;
+  if (id === 'critter') o += `<g fill="#fde047">${[[110,112],[118,112],[132,108],[139,108]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>`;
+  if (id === 'cut' || id === 'blister') o += `<g transform="translate(120 70)"><rect x="-14" y="-14" width="28" height="28" rx="6" fill="#fff"/><path d="M-4-9h8v5h5v8h-5v5h-8v-5h-5v-8h5Z" fill="#dc2626"/></g>`;
+  if (id === 'lost') o += `<g transform="translate(110 64)"><circle r="16" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/><path d="M0-12L4 0H-4Z" fill="#dc2626"/><path d="M0 12L4 0H-4Z" fill="#334155"/></g>`;
+  if (id === 'thirst') o += `<g transform="translate(112 66)"><rect x="-7" y="-12" width="14" height="26" rx="4" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><rect x="-4" y="-17" width="8" height="5" fill="#0c4a6e"/></g>`;
+  if (id === 'meal') o += `<g transform="translate(116 112)"><rect x="-10" y="-10" width="20" height="10" rx="2" fill="#94a3b8"/><path d="M-6-16q2-4 0-8M2-16q2-4 0-8" stroke="#e2e8f0" fill="none"/></g>`;
+  if (id === 'lnt') o += `<g transform="translate(110 110)"><path d="M-8 0q-2-16 8-18q10 2 8 18Z" fill="#334155"/><path d="M-3-17l3-5l3 5" stroke="#334155" stroke-width="2" fill="none"/></g>`;
+  if (id === 'packweight') o += `<g transform="translate(100 104)"><rect x="-9" y="-30" width="18" height="24" rx="5" fill="#b45309"/><circle cy="-36" r="5" fill="#fcd34d"/><path d="M-3-6v8M3-6v8" stroke="#1e293b" stroke-width="3"/></g>`;
+  if (rainy || stormy) o += `<g class="rain" stroke="#bfdbfe" stroke-width="1.2" opacity=".75">${Array.from({length:40}, (_, k) => `<path d="M${(k * 37) % 320} ${(k * 23) % 100}l-4 10"/>`).join('')}</g>`;
+  if (stormy) o += `<path class="bolt" d="M120 6l-14 34h10l-8 30 24-40h-11l9-24Z" fill="#fde047"/>`;
+  if (sc.cold && (id === 'chill' || id === 'frost')) o += `<g fill="#fff" class="snow">${Array.from({length:30}, (_, k) => `<circle cx="${(k * 41) % 320}" cy="${(k * 29) % 100}" r="1.6"/>`).join('')}</g>`;
+  return o + `</svg>`;
+}
+const ICONS = {
+  leaf:'<svg viewBox="0 0 32 32"><path d="M6 26C6 12 14 6 27 5c0 13-7 21-21 21Z" fill="#f59e0b"/><path d="M6 26L20 12" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/></svg>',
+  drop:'<svg viewBox="0 0 32 32"><path d="M16 4c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17Z" fill="#38bdf8"/><path d="M12 22a4 4 0 0 0 4 4" stroke="#e0f2fe" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  peak:'<svg viewBox="0 0 32 32"><path d="M2 27L12 9l5 8 3-4 10 14Z" fill="#64748b"/><path d="M12 9l-3 6 3-1 2 2 1-3Z" fill="#f8fafc"/></svg>',
+  snow:'<svg viewBox="0 0 32 32" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M12 5l4 3 4-3M12 27l4-3 4 3"/></svg>',
+  canoe:'<svg viewBox="0 0 32 32"><path d="M2 17h28c-3 6-8 8-14 8S5 23 2 17Z" fill="#b45309"/><path d="M20 4l-6 20" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/><path d="M13 22l-1 4 3-1Z" fill="#fde68a"/></svg>'
+};
+
+/* ---------- views ---------- */
+function unlocked(i){ return i === 0 || (S.best[SCEN[i-1].id] && S.best[SCEN[i-1].id].score >= 55); }
+function starStr(n){ return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
+
+function renderHome(){
+  let h = `<section class="glass hero">${heroArt()}<div class="hero-text"><h2>Plan it. Pack it. Live it.</h2><p class="muted">A campout planning trainer for scouts. Read the brief, pick a campsite, pack your gear, plan the menu, duty roster, schedule and safety rules — then see how your plan holds up when the weather and the wildlife show up.</p>`;
+  if (S.cur) h += `<button class="btn primary" data-a="resume">Continue: ${esc(SCEN[S.cur.si].name)}</button>`;
+  h += `</div></section><h2 class="h2">Scenarios</h2><div class="scen-grid">`;
+  SCEN.forEach((sc, i) => {
+    const b = S.best[sc.id], u = unlocked(i);
+    h += `<article class="glass scen ${u ? '' : 'locked'}"><div class="scen-top"><span class="ico">${ICONS[sc.icon]}</span><div><h3>${i + 1}. ${esc(sc.name)}</h3><span class="tag d-${sc.diff.toLowerCase()}">${sc.diff}</span> <span class="muted small">${sc.season} · ${sc.nights} night${sc.nights > 1 ? 's' : ''}</span></div></div><p class="muted">${esc(sc.blurb)}</p><div class="scen-foot"><span class="stars" aria-label="${b ? b.stars : 0} of 3 stars">${starStr(b ? b.stars : 0)}</span>${b ? `<span class="small muted">Best ${b.score}</span>` : ''}<button class="btn ${u ? 'primary' : ''}" data-a="start" data-i="${i}" ${u ? '' : 'disabled'}>${u ? (b ? 'Play again' : 'Plan it') : 'Locked: earn 1★ on #' + i}</button></div></article>`;
+  });
+  h += `</div><p class="hint">Every replay rolls new weather, group size, campsites and trip events. Progress saves on this device.</p>`;
+  app.innerHTML = h;
+}
+
+function stepNav(){
+  const cur = S.cur;
+  return `<nav class="steps" aria-label="Planning steps">${STEPS.map(([k,n], i) => `<button class="stepb ${i === cur.step ? 'on' : ''} ${stepDone(k) ? 'done' : ''}" data-a="step" data-i="${i}" aria-current="${i === cur.step ? 'step' : 'false'}"><b>${i + 1}</b>${n}</button>`).join('')}</nav>`;
+}
+function stepDone(k){
+  const P = S.cur.plan, run = S.cur.run;
+  switch(k){
+    case 'brief': return S.cur.step > 0;
+    case 'site': return P.site != null;
+    case 'gear': return Object.keys(P.gear).length >= 8;
+    case 'menu': return run.meals.every((m,i) => P.menu[i]) && P.amount;
+    case 'roster': return run.meals.every((m,i) => [0,1,2].every(j => P.roster[i + '-' + j]));
+    case 'sched': return run.blocks.every((b,i) => P.sched[i]);
+    case 'safety': return Object.keys(P.safety).length >= 6;
+  }
+  return false;
+}
+function forecastLine(sc, W){
+  const rainWord = sc.cold ? 'snow' : 'rain';
+  return `<ul class="facts"><li><b>Season</b>${sc.season}</li><li><b>High / low</b>${W.hi}°F / ${W.lo}°F</li><li><b>Chance of ${rainWord}</b>${W.rain}%</li>${sc.storm ? '<li><b>Storms</b>Afternoon thunderstorms likely</li>' : ''}<li><b>Wind</b>${sc.wind}</li></ul>`;
+}
+function renderPlan(){
+  const cur = S.cur, sc = SCEN[cur.si], run = cur.run, P = cur.plan, k = STEPS[cur.step][0];
+  let h = `<div class="plan-head"><button class="btn sm" data-a="home">← Scenarios</button><h2>${esc(sc.name)} <span class="tag d-${sc.diff.toLowerCase()}">${sc.diff}</span></h2></div>${stepNav()}<section class="glass panel">`;
+  const c = C();
+  if (k === 'brief'){
+    h += `<h3>Campout brief</h3><p>${esc(sc.blurb)}</p><p><b>Where:</b> ${esc(sc.terrain)}</p>${forecastLine(sc, run.W)}<ul class="facts"><li><b>Patrol</b>${run.size} scouts + 2 adult leaders</li><li><b>Length</b>${sc.nights} night${sc.nights > 1 ? 's' : ''} (${sc.nights + 1} days)</li><li><b>Planned activities</b>${sc.acts.map(a => ACT[a].n).join(', ')}</li></ul><p class="muted small">Your patrol goes by trail nicknames: ${run.patrol.join(', ')}. You’re the patrol’s planner. Work through each tab, then start the campout. You can jump between tabs any time.</p>`;
+  }
+  if (k === 'site'){
+    h += `<h3>Choose your campsite</h3><p class="muted">Walk the area and compare the four open sites. Think about water, drainage, what’s overhead, the ground and other visitors.</p><div class="sites">`;
+    run.sites.forEach((s, i) => {
+      const f = new Set(s.flaws);
+      const ground = f.has('ridge') ? 'Open hilltop, highest point around' : f.has('hollow') ? 'Low, flat dip' : f.has('wash') ? (sc.water ? 'Low sandbar at river level' : 'Smooth sandy dry creek bed') : 'Slight rise, gentle slope';
+      const surface = f.has('meadow') ? 'Wildflowers and grass, no tent pads' : f.has('wash') ? 'Sand' : 'Established site, packed bare ground';
+      const over = f.has('deadtree') ? 'One big dead tree with broken, hanging limbs' : f.has('ridge') ? 'Open sky, one lone tall pine' : 'Healthy trees of similar height';
+      const trail = f.has('trail') ? '20 ft from the main trail' : 'Out of sight of the trail';
+      const pro = s.flaws.length ? FLAWS[s.flaws[0]].pro : 'A few minutes’ walk to fill water bottles, but nice and level';
+      h += `<button class="site ${P.site === i ? 'on' : ''}" data-a="site" data-i="${i}" aria-pressed="${P.site === i}">${siteArt(s, i, sc)}<span class="site-body"><b>Site ${'ABCD'[i]}</b><em>“${esc(pro)}”</em><span><i>Water</i>${s.d} ft away</span><span><i>Ground</i>${ground}</span><span><i>Surface</i>${surface}</span><span><i>Overhead</i>${over}</span><span><i>Trail</i>${trail}</span></span></button>`;
+    });
+    h += `</div>`;
+  }
+  if (k === 'gear'){
+    h += `<h3>Pack your gear</h3><p class="muted">Tap to pack. Some of these don’t belong on this trip.</p>`;
+    if (sc.backpack) h += `<div class="meter"><span>Est. pack weight</span><b id="pw">${packWeight(c)} lb</b><span class="muted small">target ≤ ${PACK_LIMIT} lb (group gear is shared)</span></div>`;
+    for (const cat of ['e','c','s','g','x']){
+      h += `<h4>${CATN[cat]}</h4><div class="chips">${ITEMS.filter(x => x.cat === cat).map(it => `<button class="chip ${P.gear[it.id] ? 'on' : ''}" data-a="gear" data-id="${it.id}" aria-pressed="${!!P.gear[it.id]}">${esc(it.n)}${sc.backpack && it.w >= 1 ? `<small>${it.w} lb</small>` : ''}</button>`).join('')}</div>`;
+    }
+    h += `<div class="row"><button class="btn sm" data-a="essentials">Pack all 10 Scout Basic Essentials</button></div>`;
+  }
+  if (k === 'menu'){
+    h += `<h3>Plan the menu</h3><p class="muted">One choice per meal. Think about cooking gear, refrigeration, weight, weather and energy.</p><div class="menu">`;
+    run.meals.forEach((m, i) => {
+      h += `<label class="sel"><span>${m.l}</span><select data-a="menu" data-i="${i}"><option value="">— choose —</option>${MEALS.filter(x => x.t === m.t).map(x => `<option value="${x.id}" ${P.menu[i] === x.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select></label>`;
+    });
+    const days = sc.nights + 1;
+    h += `</div><h4>Food amount per scout per day</h4><div class="seg" role="group">${Object.entries(AMOUNTS).map(([k2,a]) => `<button data-a="amount" data-k="${k2}" aria-pressed="${P.amount === k2}">${a.n}<small>${a.lb} lb</small></button>`).join('')}</div>`;
+    if (P.amount) h += `<p class="small muted">Shopping estimate: ${AMOUNTS[P.amount].lb} lb × ${run.size + 2} people × ${days} days ≈ <b>${Math.round(AMOUNTS[P.amount].lb * (run.size + 2) * days * 0.8)} lb</b> of food (partial first and last days).</p>`;
+    h += `<h4>Water per scout per day</h4><div class="water"><button class="btn sm" data-a="water" data-d="-1" aria-label="Less water">−</button><b>${P.water} liters</b><button class="btn sm" data-a="water" data-d="1" aria-label="More water">+</button><span class="muted small">≈ ${P.water * (run.size + 2) * days} L for the group</span></div>`;
+  }
+  if (k === 'roster'){
+    h += `<h3>Duty roster</h3><p class="muted">Assign a <b>cook</b>, a <b>helper</b> (water, stove/fire, setup) and a <b>cleanup</b> crew member for every meal. A good roster shares the work.</p><div class="roster"><div class="rh"><span>Meal</span><span>Cook</span><span>Helper</span><span>Cleanup</span></div>`;
+    run.meals.forEach((m, i) => {
+      h += `<div class="rr"><span class="ml">${m.l}</span>${[0,1,2].map(j => `<select data-a="roster" data-i="${i}-${j}" aria-label="${m.l} ${['cook','helper','cleanup'][j]}"><option value="">—</option>${run.patrol.map(p => `<option ${P.roster[i + '-' + j] === p ? 'selected' : ''}>${p}</option>`).join('')}</select>`).join('')}</div>`;
+    });
+    const cnt = {}; run.patrol.forEach(p => cnt[p] = 0); Object.values(P.roster).forEach(p => { if (p in cnt) cnt[p]++; });
+    h += `</div><p class="small muted">Jobs so far: ${run.patrol.map(p => `${p} ${cnt[p]}`).join(' · ')}</p>`;
+  }
+  if (k === 'sched'){
+    const acts = ['setup', ...sc.acts, 'firstaid', 'knots', 'nature', 'games', sc.fireBan ? 'stars' : 'campfire', 'stars', 'free', 'pack'].filter((x,i,a) => a.indexOf(x) === i);
+    h += `<h3>Activity schedule</h3><p class="muted">Fill every time block. Check the forecast: ${run.W.hi}°F high${sc.storm ? ', afternoon storms likely' : ''}${sc.cold ? ', early sunset' : ''}.</p><div class="menu">`;
+    run.blocks.forEach((b, i) => {
+      h += `<label class="sel"><span>${b.l}</span><select data-a="sched" data-i="${i}"><option value="">— choose —</option>${acts.map(a => `<option value="${a}" ${P.sched[i] === a ? 'selected' : ''}>${esc(ACT[a].n)}</option>`).join('')}</select></label>`;
+    });
+    h += `</div>`;
+  }
+  if (k === 'safety'){
+    h += `<h3>Safety & Leave No Trace plan</h3><p class="muted">Pick every rule your patrol will follow. Careful — a few are bad ideas.</p>`;
+    const list = relevantSafety(c);
+    let g = null;
+    for (const o of list){
+      if (o.g !== g){ if (g) h += `</div>`; g = o.g; h += `<h4>${g}</h4><div class="checks">`; }
+      h += `<button class="check ${P.safety[o.id] ? 'on' : ''}" data-a="safety" data-id="${o.id}" aria-pressed="${!!P.safety[o.id]}"><span class="box" aria-hidden="true"></span>${esc(o.n)}</button>`;
+    }
+    h += `</div>`;
+  }
+  if (k === 'go'){
+    const todo = STEPS.slice(1, 7).filter(([k2]) => !stepDone(k2));
+    h += `<h3>Ready to head out?</h3>`;
+    h += todo.length ? `<p>These tabs still look unfinished: ${todo.map(([k2,n]) => `<button class="link" data-a="step" data-i="${STEPS.findIndex(s => s[0] === k2)}">${n}</button>`).join(', ')}. You can go anyway — the trip will test whatever you planned.</p>` : `<p>Every tab has a plan. Time to see how it holds up.</p>`;
+    h += `<p class="muted small">Once you start, the plan is locked. The trip plays out event by event, then you get a debrief with a score and the reasons behind it.</p><button class="btn primary big" data-a="go">Start the campout</button>`;
+  }
+  h += `</section><div class="navbar"><button class="btn" data-a="prev" ${cur.step === 0 ? 'disabled' : ''}>← Back</button><span class="small muted">${cur.step + 1} / ${STEPS.length}</span>${cur.step < STEPS.length - 1 ? `<button class="btn primary" data-a="next">Next →</button>` : '<span></span>'}</div>`;
+  app.innerHTML = h;
+}
+
+function renderTrip(){
+  const cur = S.cur, c = C(), res = cur.tripRes, i = cur.trip, e = res[i];
+  const lbl = ['Rough','Okay','Great'][e.g];
+  let h = `<div class="plan-head"><h2>${esc(c.sc.name)}: on the trail</h2><span class="small muted">Event ${i + 1} of ${res.length}</span></div><div class="prog"><i style="width:${(i + 1) / res.length * 100}%"></i></div>`;
+  h += `<section class="glass panel trip">${sceneArt(e.id, c)}<h3>${esc(EVENTS[e.id].t)}</h3><p class="story">${esc(e.t)}</p><div class="verdict g${e.g}"><b>${lbl}</b><span>${esc(e.why)}</span></div><div class="row end"><button class="btn primary" data-a="tnext">${i < res.length - 1 ? 'Next event →' : 'See the debrief →'}</button></div></section>`;
+  app.innerHTML = h;
+}
+
+function renderDebrief(){
+  const cur = S.cur, sc = SCEN[cur.si], R = cur.result;
+  const rank = RANKS.find(r => R.total >= r[0])[1];
+  const next = cur.si + 1 < SCEN.length && unlocked(cur.si + 1);
+  let h = `<div class="plan-head"><h2>Debrief: ${esc(sc.name)}</h2></div><section class="glass panel deb"><div class="ring" style="--p:${R.total}"><b>${R.total}</b><span>/ 100</span></div><div><div class="stars big">${starStr(R.stars)}</div><h3>${rank}</h3><p class="muted">${R.stars ? (next && cur.si + 1 < SCEN.length ? `Scenario ${cur.si + 2} is unlocked.` : 'Nice work.') : 'Score 55 or more for a star and to unlock the next scenario.'} Tap a section to see what worked and why.</p></div></section>`;
+  for (const p of R.parts){
+    const pct = Math.round(p.s * 100);
+    h += `<details class="glass part"><summary><span class="pn">${p.n}</span><span class="bar"><i style="width:${pct}%" class="${pct >= 80 ? 'hi' : pct >= 55 ? 'mid' : 'lo'}"></i></span><span class="pp">${Math.round(p.w * p.s)}/${p.w}</span></summary><ul class="cl">`;
+    for (const x of p.L.filter(x => !x.quiet)) h += `<li class="${x.ok ? 'ok' : x.mid ? 'mid' : 'no'}"><b>${x.ok ? '✓' : x.mid ? '~' : '✗'} ${esc(x.t)}</b>${x.why ? `<span>${esc(x.why)}</span>` : ''}</li>`;
+    h += `</ul></details>`;
+  }
+  h += `<div class="row end wrap-row"><button class="btn" data-a="home">All scenarios</button><button class="btn" data-a="start" data-i="${cur.si}">Replay (new weather & events)</button>${next ? `<button class="btn primary" data-a="start" data-i="${cur.si + 1}">Next scenario →</button>` : ''}</div>`;
+  app.innerHTML = h;
+}
+
+function render(){
+  if (view === 'home' || !S.cur) { view = 'home'; renderHome(); }
+  else if (view === 'plan') renderPlan();
+  else if (view === 'trip') renderTrip();
+  else renderDebrief();
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]'); if (!b || b.tagName === 'SELECT') return;
+  const a = b.dataset.a, cur = S.cur, P = cur && cur.plan;
+  let keepScroll = true;
+  switch(a){
+    case 'start': startScenario(+b.dataset.i); return;
+    case 'resume': view = cur.phase || 'plan'; keepScroll = false; break;
+    case 'home': view = 'home'; keepScroll = false; break;
+    case 'step': cur.step = +b.dataset.i; keepScroll = false; break;
+    case 'next': cur.step = Math.min(STEPS.length - 1, cur.step + 1); keepScroll = false; break;
+    case 'prev': cur.step = Math.max(0, cur.step - 1); keepScroll = false; break;
+    case 'site': P.site = +b.dataset.i; break;
+    case 'gear': P.gear[b.dataset.id] ? delete P.gear[b.dataset.id] : P.gear[b.dataset.id] = 1; break;
+    case 'essentials': ITEMS.filter(x => x.cat === 'e').forEach(x => P.gear[x.id] = 1); toast('All ten essentials packed'); break;
+    case 'amount': P.amount = b.dataset.k; break;
+    case 'water': P.water = clamp(P.water + +b.dataset.d, 1, 8); break;
+    case 'safety': P.safety[b.dataset.id] ? delete P.safety[b.dataset.id] : P.safety[b.dataset.id] = 1; break;
+    case 'go': cur.tripRes = runTrip(); cur.trip = 0; cur.phase = 'trip'; view = 'trip'; keepScroll = false; break;
+    case 'tnext':
+      if (cur.trip < cur.tripRes.length - 1) cur.trip++;
+      else {
+        cur.result = fullScore(); cur.phase = 'debrief'; view = 'debrief';
+        const id = SCEN[cur.si].id, old = S.best[id];
+        if (!old || cur.result.total > old.score) S.best[id] = {score:cur.result.total, stars:Math.max(cur.result.stars, old ? old.stars : 0)};
+        else if (cur.result.stars > old.stars) old.stars = cur.result.stars;
+      }
+      keepScroll = false; break;
+    default: return;
+  }
+  save(); const y = scrollY; render(); scrollTo(0, keepScroll ? y : 0);
+});
+app.addEventListener('change', ev => {
+  const s = ev.target; if (s.tagName !== 'SELECT') return;
+  const P = S.cur.plan, a = s.dataset.a, k = s.dataset.i;
+  const m = {menu:P.menu, roster:P.roster, sched:P.sched}[a]; if (!m) return;
+  if (s.value) m[k] = s.value; else delete m[k];
+  save();
+  if (a === 'roster'){ const y = scrollY; render(); scrollTo(0, y); }
+});
+$('#helpBtn').addEventListener('click', () => $('#helpDlg').showModal());
+$('#aboutBtn').addEventListener('click', () => $('#aboutDlg').showModal());
+document.querySelectorAll('dialog [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+$('#srcList').innerHTML = SOURCES.map(([t, w]) => `<li><b>${esc(t)}</b> — ${esc(w)}</li>`).join('');
+render();
+if (!S.seen){ S.seen = true; save(); $('#helpDlg').showModal(); }
+window.__TR = {S:() => S, C, fullScore, runTrip, render, set:v => { view = v; render(); }};
+})();
+</script>
+</body>
+</html>
