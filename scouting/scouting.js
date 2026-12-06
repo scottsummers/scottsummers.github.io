@@ -8,7 +8,8 @@
     pptx:   { label: 'PPTX',          action: 'Download PPTX',  download: true  },
     slides: { label: 'Google Slides', action: 'Open slides',    download: false },
     link:   { label: 'Link',          action: 'Visit link',     download: false },
-    doc:    { label: 'Doc',           action: 'Open',           download: false }
+    doc:    { label: 'Doc',           action: 'Open',           download: false },
+    game:   { label: 'Game',          action: 'Play',           download: false, sameTab: true }
   };
 
   var groupsEl = document.getElementById('groups');
@@ -41,7 +42,8 @@
 
   function link(href, text, cls, opts) {
     var a = el('a', { class: cls, href: href, text: text });
-    if (isExternal(href) || !opts.download) { a.target = '_blank'; a.rel = 'noopener'; }
+    if (opts.sameTab) { /* open practice games in this tab */ }
+    else if (isExternal(href) || !opts.download) { a.target = '_blank'; a.rel = 'noopener'; }
     if (opts.download && !isExternal(href)) a.setAttribute('download', '');
     if (opts.label) a.setAttribute('aria-label', opts.label);
     return a;
@@ -57,7 +59,7 @@
     ]);
     var actions = el('div', { class: 'res-actions' });
     if (pdf && r.type !== 'pdf') actions.appendChild(link(pdf, 'Open PDF', 'btn primary', { label: 'Open PDF: ' + r.title }));
-    if (main) actions.appendChild(link(main, t.action, pdf && r.type !== 'pdf' ? 'btn ghost' : 'btn primary', { download: t.download, label: t.action + ': ' + r.title }));
+    if (main) actions.appendChild(link(main, t.action, pdf && r.type !== 'pdf' ? 'btn ghost' : 'btn primary', { download: t.download, sameTab: !!t.sameTab, label: t.action + ': ' + r.title }));
     return el('li', { style: 'display:flex' }, [
       el('article', { class: 'card glass res' }, [
         top,
@@ -120,7 +122,8 @@
     presentations: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 21h8M7 12l3-3 2 2 4-4"/></g></svg>',
     handouts: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 16l1.5 1.5 3-3"/></g></svg>',
     skills: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-6 6-1 8-6s5-5 8-6"/><path d="M4 18c2 0 3 1 3 3M20 6c-2 0-3-1-3-3"/></g></svg>',
-    links: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></svg>'
+    links: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></svg>',
+    games: '<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></g></svg>'
   };
 
   function buildChips() {

@@ -273,12 +273,20 @@ h2{margin:0;font:700 clamp(1.9rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:
 .scout-card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(126,224,161,.14),transparent 45%)}
 .scout-cats{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 .6rem;padding:0}
 .scout-cats li{padding:.28rem .7rem;border-radius:999px;font-size:.8rem;font-weight:500;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.scout-game{margin:.4rem 0 0;font-size:.9rem;color:var(--muted)}
-.scout-game a{color:#a8f0c2;font-weight:600}
+.scout-games{grid-template-columns:repeat(2,1fr);margin-top:1.25rem}
+.scout-play.scout-card{display:flex;flex-direction:column}
+.scout-play .scout-art{height:180px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+.scout-play .scout-art svg{width:120px;height:120px}
+.scout-play h3{font-size:1.3rem}
+.scout-play .scout-art.art-tr{color:#bbf7d0;background:radial-gradient(circle at 70% 70%,rgba(74,222,128,.3),transparent 55%),radial-gradient(circle at 25% 25%,rgba(251,191,36,.2),transparent 55%),linear-gradient(135deg,#0c1a12,#18140b)}
+.scout-play .scout-art.art-tq{color:#fde68a;background:radial-gradient(circle at 25% 25%,rgba(74,222,128,.28),transparent 55%),radial-gradient(circle at 78% 80%,rgba(253,224,71,.22),transparent 55%),linear-gradient(135deg,#0a1a12,#1a150b)}
 @media (max-width:760px){
   .scout-card{grid-template-columns:1fr}
   .scout-card .scout-art{min-height:150px;border-right:0;border-bottom:1px solid var(--line)}
   .scout-card .scout-art svg{width:100px;height:100px}
+  .scout-games{grid-template-columns:1fr}
+  .scout-play .scout-art{height:150px}
+  .scout-play .scout-art svg{width:100px;height:100px}
 }
 /* ---------- featured wide game cards (Castaway Cove, Lantern Deep) ---------- */
 .game.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(240px,38%) 1fr}
