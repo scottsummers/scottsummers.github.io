@@ -8,7 +8,7 @@ This repo is a static GitHub Pages site. There is no build step.
 
 ## Games
 
-Twenty games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games.
+Eighteen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games. Two more practice games live in the [Scouting](https://scottsummers.github.io/#scouting) section and are not part of this count.
 
 ### Featured
 
@@ -36,8 +36,6 @@ The drop log and rotation rules live in [`games/weekly-drops.md`](games/weekly-d
 
 - **[Castaway Cove](https://scottsummers.github.io/games/castaway-cove/)** (2026-11-25) — Also featured above. Shipwrecked pirate gather-and-build adventure; now an endless voyage of random islands and bosses.
 - **[Campfire Rows](https://scottsummers.github.io/games/campfire-rows/)** (2026-11-25) — Campout logic puzzle: one campfire per row, column and campsite, and no two fires touching. Daily puzzle, hints, 5×5 to 9×9.
-- **[Trail Ready](https://scottsummers.github.io/games/trail-ready/)** (2026-12-05) — Campout planning trainer for scouts: choose a campsite, pack gear, plan the menu, duty roster, schedule and safety rules, then play out the trip (rain, heat, storms, critters, scrapes) and get a scored debrief that explains why. Five scenarios from a first overnight to a river canoe trek.
-- **[Trail Quiz Board](https://scottsummers.github.io/games/trail-quiz-board/)** (2026-12-05) — Scouting quiz board for Scouts BSA practice: 12 categories (knots, first aid, navigation, Outdoor Ethics, camping and cooking, Oath and Law, citizenship, nature, water safety, tools, troop life and rank requirements), 360 multiple-choice clues with explanations, solo or 2 to 4 teams, Daily Double and Final round. Unofficial study aid.
 
 **Also on the site**
 
@@ -57,7 +55,10 @@ Each game in this repo is a single self-contained HTML file (`games/<slug>/index
 
 [scottsummers.github.io/scouting](https://scottsummers.github.io/scouting/) is an unofficial library of briefs, presentations, handouts, and how-tos that scouts can open or download. Free to use, nothing to sign in to. It isn't affiliated with or endorsed by any scouting organization.
 
-To practice planning a campout, try [Trail Ready](https://scottsummers.github.io/games/trail-ready/) in the Games section. To quiz yourself on scout skills and rank requirements, try [Trail Quiz Board](https://scottsummers.github.io/games/trail-quiz-board/).
+Two practice games live in this section and do not count toward the 20-game homepage limit or the Thursday game-drop rotation:
+
+- **[Trail Ready](https://scottsummers.github.io/scouting/trail-ready/)** — Campout planning trainer: choose a campsite, pack gear, plan the menu, duty roster, schedule and safety rules, then play out the trip (rain, heat, storms, critters, scrapes) and get a scored debrief that explains why. Five scenarios from a first overnight to a river canoe trek. (`scouting/trail-ready/`; the older `/games/trail-ready/` URL still redirects here.)
+- **[Trail Quiz Board](https://scottsummers.github.io/scouting/trail-quiz-board/)** — Scouting quiz board for Scouts BSA practice: 12 categories (knots, first aid, navigation, Outdoor Ethics, camping and cooking, Oath and Law, citizenship, nature, water safety, tools, troop life and rank requirements), 360 multiple-choice clues with explanations, solo or 2 to 4 teams, Daily Double and Final round. Unofficial study aid. (`scouting/trail-quiz-board/`; the older `/games/trail-quiz-board/` URL still redirects here.)
 
 Files live in `scouting/files/` and are listed in `scouting/resources.json`. See [`scouting/HOW_TO_ADD.md`](scouting/HOW_TO_ADD.md) for the format. Because the page is public and used by minors, resources stay generic: no troop numbers, names, photos, or places.
 
@@ -69,7 +70,9 @@ assets/                Shared CSS and favicon
 chess/                 Featured chess game
 games/                 Browser games, one folder per title
   weekly-drops.md      Thursday drop log and rotation rules
-scouting/              Scouting resources page
+scouting/              Scouting resources page and practice games
+  trail-ready/         Campout planning trainer
+  trail-quiz-board/    Scouting quiz board
 ```
 
 The homepage also has a Projects section (Hadoop-era cluster tools, data pipelines, and the games' source) and a short list of the data-platform technologies I work with.

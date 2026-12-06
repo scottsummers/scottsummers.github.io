@@ -1,18 +1,43 @@
 {
   "categories": [
-    { "id": "briefs", "name": "Briefs", "blurb": "Short one- or two-page summaries to read before a meeting or outing." },
-    { "id": "presentations", "name": "Presentations", "blurb": "Slide decks used in meetings and skill sessions." },
-    { "id": "handouts", "name": "Handouts & Guides", "blurb": "Printable checklists, worksheets and reference guides." },
-    { "id": "skills", "name": "Skills / How-tos", "blurb": "Step-by-step help for scout skills." },
-    { "id": "links", "name": "Links", "blurb": "Useful pages elsewhere on the web." }
+    {
+      "id": "games",
+      "name": "Practice games",
+      "blurb": "Browser games for practicing campout planning and scout skills."
+    },
+    {
+      "id": "briefs",
+      "name": "Briefs",
+      "blurb": "Short one- or two-page summaries to read before a meeting or outing."
+    },
+    {
+      "id": "presentations",
+      "name": "Presentations",
+      "blurb": "Slide decks used in meetings and skill sessions."
+    },
+    {
+      "id": "handouts",
+      "name": "Handouts & Guides",
+      "blurb": "Printable checklists, worksheets and reference guides."
+    },
+    {
+      "id": "skills",
+      "name": "Skills / How-tos",
+      "blurb": "Step-by-step help for scout skills."
+    },
+    {
+      "id": "links",
+      "name": "Links",
+      "blurb": "Useful pages elsewhere on the web."
+    }
   ],
   "resources": [
     {
       "title": "Trail Ready: campout planning trainer",
       "description": "Practice planning a campout: pick a campsite, pack the Scout Basic Essentials, plan meals, a duty roster, a schedule and safety rules, then see how your plan holds up. Plays in the browser, nothing to install.",
-      "category": "skills",
-      "type": "link",
-      "url": "https://scottsummers.github.io/games/trail-ready/",
+      "category": "games",
+      "type": "game",
+      "url": "/scouting/trail-ready/",
       "updated": "2026-12",
       "tags": [
         "camping",
@@ -26,9 +51,9 @@
     {
       "title": "Trail Quiz Board: scouting quiz game",
       "description": "Test what you know about knots, first aid, navigation, Outdoor Ethics, camping and cooking, the Oath and Law, citizenship, nature, water safety and Scout through First Class requirements. Solo or in teams, nothing to install.",
-      "category": "skills",
-      "type": "link",
-      "url": "https://scottsummers.github.io/games/trail-quiz-board/",
+      "category": "games",
+      "type": "game",
+      "url": "/scouting/trail-quiz-board/",
       "updated": "2026-12",
       "tags": [
         "quiz",
