@@ -8,7 +8,7 @@ This repo is a static GitHub Pages site. There is no build step.
 
 ## Games
 
-Eighteen games you can play in the browser — no install, no sign-in. Four featured builds sit at the top of the [Games](https://scottsummers.github.io/#games) section; the rest are shorter puzzles and arcade games. Two more practice games live in the [Scouting](https://scottsummers.github.io/#scouting) section and are not part of this count.
+Eighteen games you can play in the browser — no install, no sign-in. The homepage [Games](https://scottsummers.github.io/#games) section shows the four featured builds and the six newest games, with a link to the full catalog at [`/games/`](https://scottsummers.github.io/games/), which lists all eighteen. Two more practice games live in the [Scouting](https://scottsummers.github.io/#scouting) section and are not part of this count.
 
 ### Featured
 
@@ -19,7 +19,7 @@ Eighteen games you can play in the browser — no install, no sign-in. Four feat
 
 ### Weekly drops
 
-A new game is added every Thursday. Once more than about 20 games are showing on the homepage, the oldest weekly drops are hidden from the homepage until 20 remain. Hidden games are never deleted — their URLs keep working. The four featured games above are never rotated off.
+A new game is added every Thursday. It goes at the top of the full catalog (`games/index.html`) and into the homepage's "Latest games" row, which always shows the six newest. Once more than about 20 games are in the catalog, the oldest weekly drops are hidden from it until 20 remain. Hidden games are never deleted — their URLs keep working. The four featured games above are never rotated off.
 
 The drop log and rotation rules live in [`games/weekly-drops.md`](games/weekly-drops.md).
 
@@ -65,17 +65,25 @@ Files live in `scouting/files/` and are listed in `scouting/resources.json`. See
 ## Repo layout
 
 ```
-index.html             Homepage
+index.html             Homepage (hero, Games, Scouting, Projects, About)
 assets/                Shared CSS and favicon
 chess/                 Featured chess game
 games/                 Browser games, one folder per title
+  index.html           Full games catalog (all games, newest first)
   weekly-drops.md      Thursday drop log and rotation rules
 scouting/              Scouting resources page and practice games
   trail-ready/         Campout planning trainer
   trail-quiz-board/    Scouting quiz board
 ```
 
-The homepage also has a Projects section (Hadoop-era cluster tools, data pipelines, and the games' source) and a short list of the data-platform technologies I work with.
+The homepage is a short overview with four sections, each a compact preview with a link to the full list:
+
+1. **Games** — the four featured builds (Castaway Cove, Lantern Deep, AI-Built Chess, Word Explorer), the six newest games, and an "All games" link to `/games/`.
+2. **Scouting** — the resources library and the two practice games (Trail Ready, Trail Quiz Board).
+3. **Projects** — six selected repositories, with a link to the rest on GitHub.
+4. **About** — a short intro and the data-platform technologies I work with.
+
+Anchors `#games`, `#brain-breaks`, `#scouting`, `#projects`, `#about` and `#focus` (plus the old `#cat-hadoop`, `#cat-data` and `#cat-games`) all still resolve.
 
 ## Run locally
 

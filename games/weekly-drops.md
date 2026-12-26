@@ -1,8 +1,16 @@
 # Weekly game drops
 
-A new browser game is added to the homepage every Thursday. Each one is a single self-contained HTML file in `games/<slug>/`, with nothing loaded from outside the site.
+A new browser game is added to the site every Thursday. Each one is a single self-contained HTML file in `games/<slug>/`, with nothing loaded from outside the site.
 
-Rotation: once more than 20 games are showing on the homepage, the oldest weekly drops are hidden from the homepage (card removed, counts updated) until 20 remain. Hidden games are never deleted; their files stay in place so the URL keeps working, and they're marked **archived** below. Chess, Word Explorer, Lantern Deep and Castaway Cove are featured games: they are never hidden and are not part of the weekly rotation.
+Rotation: once more than 20 games are listed in the catalog (`games/index.html`), the oldest weekly drops are hidden from it (tile removed, count updated) until 20 remain. The homepage only previews the games: the four featured builds plus the six newest. It is not part of the 20-game count. Hidden games are never deleted; their files stay in place so the URL keeps working, and they're marked **archived** below. Chess, Word Explorer, Lantern Deep and Castaway Cove are featured games: they are never hidden and are not part of the weekly rotation.
+
+## How to add a Thursday drop (checklist)
+
+1. Create `games/<slug>/index.html` (single self-contained file).
+2. **`games/index.html`**: add a tile for the new game at the **top** of the list between `<!-- GAMES-LIST: newest first -->` and `<!-- /GAMES-LIST -->` (copy an existing `<a class="card glass tile">` tile and swap in the thumbnail SVG, `art-*` class, genre, link and blurb). Update the count in the hero paragraph between `<!-- COUNT -->` and `<!-- /COUNT -->`. If the catalog now has more than 20 games, remove the oldest drop's tile (never a Featured one) and mark it archived below.
+3. **`index.html`**: add a compact tile (`<a class="card glass tile sm">`) at the **start** of the "Latest games" row (`<h3 class="sub" id="brain-breaks">`) and remove the **last** tile in that row, so the row always shows six. There is no count text on the homepage to update.
+4. Add a row to the Weekly drops table below, and a line to the README's "Thursday drops so far" list and the count sentence in its Games intro.
+5. Do not touch the Scouting section: scouting practice games are listed there, not here.
 
 ## Games already on the site before the weekly drops started
 
@@ -20,7 +28,7 @@ Rotation: once more than 20 games are showing on the homepage, the oldest weekly
 
 ## Featured games (not weekly drops)
 
-Bigger builds shown in the top row of the Games section. They are never rotated off or hidden.
+Bigger builds shown in the Featured row of the homepage and of the catalog. They are never rotated off or hidden.
 
 | Added | Name | Slug | Genre | Status |
 |---|---|---|---|---|
@@ -29,17 +37,17 @@ Bigger builds shown in the top row of the Games section. They are never rotated 
 
 ## Bonus games (added outside the Thursday schedule)
 
-Extra games added on request, not as a Thursday drop. They sit in the Brain breaks grid like the weekly drops and count toward the 20-game homepage limit. Don't make another game in the same genre as one listed here.
+Extra games added on request, not as a Thursday drop. They sit in the catalog list like the weekly drops and count toward the 20-game limit. Don't make another game in the same genre as one listed here.
 
 | Date | Name | Slug | Genre | Description | Status |
 |---|---|---|---|---|---|
-| 2026-11-25 | Castaway Cove | `castaway-cove` | Gather-and-build adventure RPG (top-down open map, auto-gathering, base building, crafting and gear upgrades) | Shipwrecked pirate island adventure: auto-chop palms and mine rocks, haul resources back to camp to build a campfire, workbench, storage chest, forge and lookout, craft axe/pickaxe/cutlass/armor upgrades, clear the gated ruins and fort, beat Captain Saltbeard's Ghost and repair a ship to escape. Since 2026-11-25 it's a four-island voyage: Castaway Cove → Fogmire Isle (swamp, silver, King Clawdius) → Ember Isle (volcano, obsidian, Magmaw the Lava Golem) → Kraken's Reef (frozen, coral, the Kraken), each bigger and harder; level and gear carry over, with Easy/Normal/Hard, a voyage chart between islands and New Voyage+. Since 2026-11-25 (later the same day) the voyage is endless: after Castaway Cove every island is generated from a random seed (7 biomes, 8 bosses including the new Sandfang the Serpent, Captain Dreadmast, Polly the Plunderer and King Morel, never the same biome or boss twice in a row), difficulty and gear keep scaling with no cap, New Voyage+ was folded into it, the best voyage is kept per difficulty, and there's a full-screen button plus a web app manifest for Add to Home Screen. Minimap, objective tracker, autosave. Don't make another game in this genre (gather/craft/base-building RPG). | Live · featured wide card next to Lantern Deep (not in the Brain breaks grid, so it doesn't count toward the 20-game limit; never hidden) |
+| 2026-11-25 | Castaway Cove | `castaway-cove` | Gather-and-build adventure RPG (top-down open map, auto-gathering, base building, crafting and gear upgrades) | Shipwrecked pirate island adventure: auto-chop palms and mine rocks, haul resources back to camp to build a campfire, workbench, storage chest, forge and lookout, craft axe/pickaxe/cutlass/armor upgrades, clear the gated ruins and fort, beat Captain Saltbeard's Ghost and repair a ship to escape. Since 2026-11-25 it's a four-island voyage: Castaway Cove → Fogmire Isle (swamp, silver, King Clawdius) → Ember Isle (volcano, obsidian, Magmaw the Lava Golem) → Kraken's Reef (frozen, coral, the Kraken), each bigger and harder; level and gear carry over, with Easy/Normal/Hard, a voyage chart between islands and New Voyage+. Since 2026-11-25 (later the same day) the voyage is endless: after Castaway Cove every island is generated from a random seed (7 biomes, 8 bosses including the new Sandfang the Serpent, Captain Dreadmast, Polly the Plunderer and King Morel, never the same biome or boss twice in a row), difficulty and gear keep scaling with no cap, New Voyage+ was folded into it, the best voyage is kept per difficulty, and there's a full-screen button plus a web app manifest for Add to Home Screen. Minimap, objective tracker, autosave. Don't make another game in this genre (gather/craft/base-building RPG). | Live · featured wide card next to Lantern Deep (Featured, so it doesn't count toward the 20-game limit; never hidden) |
 | 2026-11-25 | Campfire Rows | `campfire-rows` | Logic (Star Battle / "Queens"-style placement puzzle) | Scouting campout logic puzzle: place one campfire in every row, column and colored campsite with no two fires touching. Generated puzzles with exactly one solution, 5×5 to 9×9, logic-step hints, a daily puzzle and best times. | Live |
 
 
 ## Scouting practice games (not homepage games)
 
-These two titles live in the [Scouting section](https://scottsummers.github.io/#scouting) and on the [scouting resources page](https://scottsummers.github.io/scouting/), not in the Games / Brain breaks grid. They do **not** count toward the 20-game homepage limit, and the weekly Thursday game-drop routine should not add, hide, or count them.
+These two titles live in the [Scouting section](https://scottsummers.github.io/#scouting) and on the [scouting resources page](https://scottsummers.github.io/scouting/), not in the games catalog. They do **not** count toward the 20-game limit, and the weekly Thursday game-drop routine should not add, hide, or count them.
 
 | Date | Name | Path | Genre | Description | Status |
 |---|---|---|---|---|---|

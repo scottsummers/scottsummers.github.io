@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="bg" aria-hidden="true">
@@ -32,10 +32,10 @@
     <nav aria-label="Primary">
       <ul>
         <li><a href="#games">Games</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#scouting">Scouting</a></li>
-        <li><a href="#focus">Focus</a></li>
-        <li><a class="nav-gh" href="https://github.com/scottsummers" rel="me">GitHub</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="nav-gh-li"><a class="nav-gh" href="https://github.com/scottsummers" rel="me">GitHub</a></li>
       </ul>
     </nav>
   </header></div>
@@ -44,478 +44,95 @@
     <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Senior Solutions Architect · Cloudera</p>
       <h1 id="hero-title">Scott <span class="grad">Summers</span></h1>
-      <p class="tagline">I design and tune large-scale data platforms by day. In my spare time I build small tools and games, many of them with AI as a pair programmer.</p>
+      <p class="tagline">I design and tune large-scale data platforms by day. In my spare time I build small tools and browser games, many of them with AI as a pair programmer.</p>
       <div class="cta">
-        <a class="btn primary" href="#games">Play the games
+        <a class="btn primary" href="#games">Play a game
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn ghost" href="https://github.com/scottsummers" rel="me">
-          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-          github.com/scottsummers
-        </a>
+        <a class="btn ghost" href="#projects">See projects</a>
       </div>
-      <dl class="stats">
-        <div><dt>Focus</dt><dd>Cloudera CDP</dd></div>
-        <div><dt>Live demos</dt><dd>19</dd></div>
-        <div><dt>Categories</dt><dd>3</dd></div>
-      </dl>
     </section>
 
     <section id="games" class="section" aria-labelledby="games-title">
       <div class="section-head">
-        <p class="kicker">01 · Play</p>
-        <h2 id="games-title">Games</h2>
-        <p class="lede">Eighteen browser games: four bigger builds made with AI coding tools, including the Castaway Cove island adventure and the Lantern Deep dungeon adventure, plus fourteen quick brain-break games and puzzles. No install, no sign-in.</p>
+        <div>
+          <p class="kicker">01 · Play</p>
+          <h2 id="games-title">Games</h2>
+          <p class="lede">Free browser games. No install, no sign-in.</p>
+        </div>
       </div>
-
-      <div class="cards games">
-        <article class="card glass game wide">
-          <div class="card-art game-art art-cc" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"><path d="M8 100q8-5 16 0t16 0M80 104q8-5 16 0t16 0M14 18q6-4 12 0"/></g><ellipse cx="54" cy="92" rx="44" ry="13" fill="#fcd34d" opacity=".9"/><ellipse cx="54" cy="88" rx="30" ry="7" fill="#4ade80" opacity=".55"/><path d="M42 88c0-20 3-36 11-50" stroke="#a16207" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M53 38c-12-5-22-2-28 6 9-3 18-4 28-6Zm0 0c8-9 20-9 27-1-9-2-18-2-27 1Zm0 0c-3 11-11 17-18 20 3-9 9-16 18-20Zm0 0c6 8 8 17 5 25-3-8-5-16-5-25Zm0 0c-9 2-15 9-16 16" fill="#34d399"/><circle cx="51" cy="42" r="3" fill="#78350f"/><circle cx="56" cy="43" r="3" fill="#92400e"/><rect x="62" y="80" width="18" height="12" rx="2" fill="#92400e"/><rect x="62" y="76" width="18" height="7" rx="3" fill="#b45309"/><path d="M62 82h18M71 76v16" stroke="#facc15" stroke-width="2"/><path d="M92 74h20l-4 8H96Z" fill="#7c2d12"/><path d="M102 74V50" stroke="#e2e8f0" stroke-width="2"/><path d="M103 52c7 4 8 12 6 19h-6Z" fill="#f8fafc"/><path d="M102 50l7 2-7 3" fill="#fb923c"/><g fill="#fde047"><circle cx="30" cy="86" r="3"/><circle cx="36" cy="89" r="2.4"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">New · Adventure RPG</span>
-            <h3>Castaway Cove</h3>
-            <p>Shipwrecked on a pirate island! Chop, mine and haul your loot back to camp, build a forge and craft better gear, beat the island's boss, then fix your ship and sail on. The voyage never ends: every sail lands you on a brand new random island (swamp, volcano, frozen reef, desert, mushroom forest or ghost-ship graveyard) with new creatures, a new ore and a random boss, each one tougher than the last. Your level and gear sail with you.</p>
-            <ul class="game-feats" role="list"><li>Endless voyage</li><li>Random islands</li><li>8 bosses</li><li>Easy, Normal or Hard</li><li>Full screen</li><li>Autosaves</li><li>Keyboard or touch</li></ul>
-            <a class="btn primary play" href="/games/castaway-cove/" aria-label="Play Castaway Cove"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Castaway Cove</a>
-          </div>
-        </article>
-
-        <article class="card glass game wide">
-          <div class="card-art game-art art-ld" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="currentColor" opacity=".14"><rect x="4" y="74" width="22" height="22" rx="2"/><rect x="28" y="74" width="22" height="22" rx="2"/><rect x="70" y="74" width="22" height="22" rx="2"/><rect x="94" y="74" width="22" height="22" rx="2"/><rect x="4" y="98" width="22" height="18" rx="2"/><rect x="94" y="98" width="22" height="18" rx="2"/></g><circle cx="60" cy="56" r="30" fill="#fbbf24" opacity=".22"/><path d="M50 18h20M60 18v7" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/><rect x="45" y="25" width="30" height="40" rx="8" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M60 33c6 7 6 13 0 21-6-8-6-14 0-21Z" fill="#fbbf24"/><rect x="47" y="65" width="26" height="6" rx="2" fill="#a78bfa"/><path d="M20 102c0-9 6-15 12-15s12 6 12 15Z" fill="#4ade80"/><circle cx="28" cy="96" r="1.8" fill="#0d0b18"/><circle cx="36" cy="96" r="1.8" fill="#0d0b18"/><g fill="#fde047"><circle cx="88" cy="100" r="4"/><circle cx="98" cy="104" r="3.4"/></g><path d="M86 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1Z" fill="#c4b5fd" opacity=".8"/></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Roguelike</span>
-            <h3>Lantern Deep</h3>
-            <p>A real-time dungeon adventure. Every run builds a brand-new dungeon: explore by lantern light, swing your sword and dash past slimes, bats, mushrooms and golems, grab loot, pick perks at the campfire, and beat two bosses to reach the bottom of ten floors.</p>
-            <ul class="game-feats" role="list"><li>New dungeon every run</li><li>2 bosses</li><li>12 perks</li><li>Easy · Normal · Hard</li><li>Keyboard or touch</li></ul>
-            <a class="btn primary play" href="/games/lantern-deep/" aria-label="Play Lantern Deep"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Lantern Deep</a>
-          </div>
-        </article>
-
-        <article class="card glass game">
-          <div class="card-art game-art art-chess" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><pattern id="cb" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="currentColor" opacity=".22"/><rect x="15" y="15" width="15" height="15" fill="currentColor" opacity=".22"/></pattern></defs><rect width="120" height="120" fill="url(#cb)"/><path d="M60 22c-6 0-10 4.5-10 10 0 3.6 1.9 6.7 4.7 8.5L48 66h24l-6.7-25.5C68.1 38.7 70 35.6 70 32c0-5.5-4-10-10-10Zm-16 50h32l4 10H40l4-10Zm-8 14h48v10H36V86Z" fill="currentColor"/></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Live</span>
-            <h3>AI-Built Chess</h3>
-            <p>A full chess game in one HTML file, written with an LLM. It handles castling, promotion and undo, and the computer opponent uses minimax search at Easy, Medium and Hard levels.</p>
-            <a class="btn primary play" href="/chess/" aria-label="Play AI-Built Chess"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Chess</a>
-          </div>
-        </article>
-
-        <article class="card glass game">
-          <div class="card-art game-art art-word" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="30" width="26" height="26" rx="6"/><rect x="47" y="30" width="26" height="26" rx="6"/><rect x="80" y="30" width="26" height="26" rx="6"/><rect x="30" y="64" width="26" height="26" rx="6" opacity=".55"/><rect x="63" y="64" width="26" height="26" rx="6" opacity=".55"/></g><g fill="currentColor" font-family="Sora, sans-serif" font-weight="700" font-size="16" text-anchor="middle"><text x="27" y="49">W</text><text x="60" y="49">O</text><text x="93" y="49">R</text><text x="43" y="83" opacity=".55">D</text><text x="76" y="83" opacity=".55">S</text></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Live</span>
-            <h3>Word Explorer</h3>
-            <p>A customizable word game built as a classroom teaching aid. Enter the lesson letters, pick the words that match, then play through them for an end-of-round score.</p>
-            <a class="btn primary play" href="https://scottsummers.github.io/word-explorer/" aria-label="Play Word Explorer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Word Explorer</a>
-          </div>
-        </article>
+      <div class="tiles cols-4">
+        <a class="card glass tile" href="/games/castaway-cove/"><div class="thumb game-art art-cc" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"><path d="M8 100q8-5 16 0t16 0M80 104q8-5 16 0t16 0M14 18q6-4 12 0"/></g><ellipse cx="54" cy="92" rx="44" ry="13" fill="#fcd34d" opacity=".9"/><ellipse cx="54" cy="88" rx="30" ry="7" fill="#4ade80" opacity=".55"/><path d="M42 88c0-20 3-36 11-50" stroke="#a16207" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M53 38c-12-5-22-2-28 6 9-3 18-4 28-6Zm0 0c8-9 20-9 27-1-9-2-18-2-27 1Zm0 0c-3 11-11 17-18 20 3-9 9-16 18-20Zm0 0c6 8 8 17 5 25-3-8-5-16-5-25Zm0 0c-9 2-15 9-16 16" fill="#34d399"/><circle cx="51" cy="42" r="3" fill="#78350f"/><circle cx="56" cy="43" r="3" fill="#92400e"/><rect x="62" y="80" width="18" height="12" rx="2" fill="#92400e"/><rect x="62" y="76" width="18" height="7" rx="3" fill="#b45309"/><path d="M62 82h18M71 76v16" stroke="#facc15" stroke-width="2"/><path d="M92 74h20l-4 8H96Z" fill="#7c2d12"/><path d="M102 74V50" stroke="#e2e8f0" stroke-width="2"/><path d="M103 52c7 4 8 12 6 19h-6Z" fill="#f8fafc"/><path d="M102 50l7 2-7 3" fill="#fb923c"/><g fill="#fde047"><circle cx="30" cy="86" r="3"/><circle cx="36" cy="89" r="2.4"/></g></svg></div><div class="tile-body"><span class="meta">Adventure RPG</span><h3>Castaway Cove</h3><p>Shipwrecked on a pirate island: gather, build, craft and sail on to ever-tougher islands.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
+        <a class="card glass tile" href="/games/lantern-deep/"><div class="thumb game-art art-ld" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="currentColor" opacity=".14"><rect x="4" y="74" width="22" height="22" rx="2"/><rect x="28" y="74" width="22" height="22" rx="2"/><rect x="70" y="74" width="22" height="22" rx="2"/><rect x="94" y="74" width="22" height="22" rx="2"/><rect x="4" y="98" width="22" height="18" rx="2"/><rect x="94" y="98" width="22" height="18" rx="2"/></g><circle cx="60" cy="56" r="30" fill="#fbbf24" opacity=".22"/><path d="M50 18h20M60 18v7" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/><rect x="45" y="25" width="30" height="40" rx="8" fill="none" stroke="#e2e8f0" stroke-width="3.5"/><path d="M60 33c6 7 6 13 0 21-6-8-6-14 0-21Z" fill="#fbbf24"/><rect x="47" y="65" width="26" height="6" rx="2" fill="#a78bfa"/><path d="M20 102c0-9 6-15 12-15s12 6 12 15Z" fill="#4ade80"/><circle cx="28" cy="96" r="1.8" fill="#0d0b18"/><circle cx="36" cy="96" r="1.8" fill="#0d0b18"/><g fill="#fde047"><circle cx="88" cy="100" r="4"/><circle cx="98" cy="104" r="3.4"/></g><path d="M86 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1Z" fill="#c4b5fd" opacity=".8"/></svg></div><div class="tile-body"><span class="meta">Roguelike</span><h3>Lantern Deep</h3><p>Real-time dungeon crawl: a new dungeon every run, two bosses, ten floors.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
+        <a class="card glass tile" href="/chess/"><div class="thumb game-art art-chess" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><pattern id="cb" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="currentColor" opacity=".22"/><rect x="15" y="15" width="15" height="15" fill="currentColor" opacity=".22"/></pattern></defs><rect width="120" height="120" fill="url(#cb)"/><path d="M60 22c-6 0-10 4.5-10 10 0 3.6 1.9 6.7 4.7 8.5L48 66h24l-6.7-25.5C68.1 38.7 70 35.6 70 32c0-5.5-4-10-10-10Zm-16 50h32l4 10H40l4-10Zm-8 14h48v10H36V86Z" fill="currentColor"/></svg></div><div class="tile-body"><span class="meta">Strategy</span><h3>AI-Built Chess</h3><p>Full chess with castling, promotion and undo, against a computer at three levels.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
+        <a class="card glass tile" href="https://scottsummers.github.io/word-explorer/"><div class="thumb game-art art-word" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="30" width="26" height="26" rx="6"/><rect x="47" y="30" width="26" height="26" rx="6"/><rect x="80" y="30" width="26" height="26" rx="6"/><rect x="30" y="64" width="26" height="26" rx="6" opacity=".55"/><rect x="63" y="64" width="26" height="26" rx="6" opacity=".55"/></g><g fill="currentColor" font-family="Sora, sans-serif" font-weight="700" font-size="16" text-anchor="middle"><text x="27" y="49">W</text><text x="60" y="49">O</text><text x="93" y="49">R</text><text x="43" y="83" opacity=".55">D</text><text x="76" y="83" opacity=".55">S</text></g></svg></div><div class="tile-body"><span class="meta">Word game</span><h3>Word Explorer</h3><p>Customizable classroom word game, built as a teaching aid.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
       </div>
-
-      <div class="brain-head" id="brain-breaks">
-        <h3>Brain breaks</h3>
-        <p>Fourteen quick games and puzzles that save your best scores and work offline. Each one is a single HTML file with no outside downloads.</p>
+      <h3 class="sub" id="brain-breaks">Latest games</h3>
+      <div class="tiles cols-3 small">
+        <a class="card glass tile sm" href="/games/waterworks/"><div class="thumb game-art art-ww" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="8" fill="#463820" stroke="#fde047" stroke-opacity=".25" stroke-width="2"/><g stroke="#1b1206" stroke-opacity=".35" stroke-width="1"><path d="M45.3 16v88M74.7 16v88M16 45.3h88M16 74.7h88"/></g><g fill="none" stroke-linecap="square"><path d="M60 60H31V31M60 60H89V89M60 60V89" stroke="#94a3b8" stroke-width="11"/><path d="M60 60H31V31M60 60H89V89M60 60V89" stroke="#38bdf8" stroke-width="5"/><path d="M89 31H100M89 31V20" stroke="#94a3b8" stroke-width="11"/><path d="M89 31H100M89 31V20" stroke="#64748b" stroke-width="5"/></g><circle cx="60" cy="60" r="9" fill="#075985" stroke="#7dd3fc" stroke-width="2.5"/><path d="M60 53.5c3 3.8 4.2 5.8 4.2 8a4.2 4.2 0 0 1-8.4 0c0-2.2 1.2-4.2 4.2-8Z" fill="#e0f2fe"/><g fill="#facc15"><circle cx="31" cy="26.5" r="3.2"/><circle cx="35.3" cy="29.6" r="3.2"/><circle cx="33.6" cy="34.6" r="3.2"/><circle cx="28.4" cy="34.6" r="3.2"/><circle cx="26.7" cy="29.6" r="3.2"/><circle cx="89" cy="84.5" r="3.2"/><circle cx="93.3" cy="87.6" r="3.2"/><circle cx="91.6" cy="92.6" r="3.2"/><circle cx="86.4" cy="92.6" r="3.2"/><circle cx="84.7" cy="87.6" r="3.2"/><circle cx="60" cy="84.5" r="3.2"/><circle cx="64.3" cy="87.6" r="3.2"/><circle cx="62.6" cy="92.6" r="3.2"/><circle cx="57.4" cy="92.6" r="3.2"/><circle cx="55.7" cy="87.6" r="3.2"/></g><g fill="#4ade80"><circle cx="31" cy="31" r="3"/><circle cx="89" cy="89" r="3"/><circle cx="60" cy="89" r="3"/></g><circle cx="89" cy="31" r="7" fill="#3f2d16" stroke="#1c1408" stroke-width="1.5"/><circle cx="89" cy="31" r="3" fill="#78716c"/></svg></div><div class="tile-body"><h4>Waterworks</h4><span class="meta">Pipe puzzle</span></div></a>
+        <a class="card glass tile sm" href="/games/reversi/"><div class="thumb game-art art-rv" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="10" fill="#0f5c3f" stroke="#34d399" stroke-width="2" stroke-opacity=".6"/><g stroke="#062418" stroke-width="1.5" opacity=".8"><path d="M38 16v88M60 16v88M82 16v88M16 38h88M16 60h88M16 82h88"/></g><g><circle cx="49" cy="49" r="8.5" fill="#f8fafc"/><circle cx="71" cy="49" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="49" cy="71" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="71" cy="71" r="8.5" fill="#f8fafc"/><circle cx="71" cy="27" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="27" cy="71" r="8.5" fill="#f8fafc"/><ellipse cx="93" cy="71" rx="3" ry="8.5" fill="#cbd5e1"/></g><g fill="#a3e635" opacity=".85"><circle cx="27" cy="49" r="2.6"/><circle cx="93" cy="93" r="2.6"/><circle cx="49" cy="93" r="2.6"/></g></svg></div><div class="tile-body"><h4>Reversi</h4><span class="meta">Board game</span></div></a>
+        <a class="card glass tile sm" href="/games/campfire-rows/"><div class="thumb game-art art-cf" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><g id="cfz"><path d="M3 17l16-4M3 13l16 4" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/><path d="M11 1c5 5 7 9 4.5 14h-9C4 10 6 6 11 1Z" fill="#f97316" stroke="#3b2208" stroke-width="1"/><path d="M11 7c2.5 3 3.5 5 2.3 8h-4.6C7.5 12 8.5 10 11 7Z" fill="#fde047"/></g></defs><rect x="16" y="16" width="22" height="22" fill="#d8bf86"/><rect x="38" y="16" width="22" height="22" fill="#d8bf86"/><rect x="60" y="16" width="22" height="22" fill="#d8bf86"/><rect x="82" y="16" width="22" height="22" fill="#4a86b8"/><rect x="16" y="38" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="38" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="38" width="22" height="22" fill="#4a86b8"/><rect x="82" y="38" width="22" height="22" fill="#4a86b8"/><rect x="16" y="60" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="60" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="60" width="22" height="22" fill="#c2704f"/><rect x="82" y="60" width="22" height="22" fill="#4a86b8"/><rect x="16" y="82" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="82" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="82" width="22" height="22" fill="#c2704f"/><rect x="82" y="82" width="22" height="22" fill="#c2704f"/><g stroke="#1b1206" stroke-opacity=".3" stroke-width="1" fill="none"><path d="M38 16v88M16 38h88M60 16v88M16 60h88M82 16v88M16 82h88"/></g><path d="M16 38h22M38 38h22M82 16v22M60 38h22M60 38v22M60 60h22M60 60v22M82 60v22M82 82h22M60 82v22" stroke="#1b1206" stroke-width="2.8" stroke-linecap="round" fill="none"/><rect x="16" y="16" width="88" height="88" rx="4" fill="none" stroke="#1b1206" stroke-width="3.1"/><use href="#cfz" x="38" y="17"/><use href="#cfz" x="82" y="39"/><use href="#cfz" x="16" y="61"/><use href="#cfz" x="60" y="83"/><path d="M23.9 23.9l6.3 6.3M30.1 23.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M23.9 45.9l6.3 6.3M30.1 45.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M67.9 67.9l6.3 6.3M74.1 67.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M89.9 89.9l6.3 6.3M96.1 89.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M89.9 23.9l6.3 6.3M96.1 23.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg></div><div class="tile-body"><h4>Campfire Rows</h4><span class="meta">Logic puzzle</span></div></a>
+        <a class="card glass tile sm" href="/games/brick-breaker/"><div class="thumb game-art art-bb" aria-hidden="true"><svg viewBox="0 0 120 120"><g><rect x="14" y="20" width="27" height="11" rx="3" fill="#fb7185"/><rect x="46" y="20" width="27" height="11" rx="3" fill="#fb923c"/><rect x="78" y="20" width="27" height="11" rx="3" fill="#facc15"/><rect x="14" y="35" width="27" height="11" rx="3" fill="#38bdf8"/><rect x="78" y="35" width="27" height="11" rx="3" fill="#a3e635"/><rect x="30" y="50" width="27" height="11" rx="3" fill="#a78bfa"/><rect x="62" y="50" width="27" height="11" rx="3" fill="#34d399" opacity=".45"/></g><path d="M58 92 76 66" stroke="#22d3ee" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/><circle cx="78" cy="63" r="5.5" fill="#ffffff"/><rect x="38" y="94" width="40" height="8" rx="4" fill="url(#bbp)"/><defs><linearGradient id="bbp" x1="0" x2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg></div><div class="tile-body"><h4>Brick Breaker</h4><span class="meta">Arcade</span></div></a>
+        <a class="card glass tile sm" href="/games/snowman/"><div class="thumb game-art art-sm" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="96" cy="26" r="11" fill="#fde047"/><ellipse cx="60" cy="104" rx="40" ry="7" fill="#e8eefc" opacity=".9"/><circle cx="60" cy="84" r="20" fill="#f1f5ff"/><circle cx="60" cy="56" r="14" fill="#f1f5ff"/><circle cx="60" cy="34" r="10" fill="#f1f5ff"/><rect x="50" y="20" width="20" height="4" rx="1.5" fill="#0f172a"/><rect x="53" y="8" width="14" height="13" rx="1.5" fill="#0f172a"/><path d="M60 34 l11 2 -11 2z" fill="#fb923c"/><circle cx="56" cy="31" r="1.4" fill="#1e293b"/><circle cx="64" cy="31" r="1.4" fill="#1e293b"/><path d="M51 44 q9 5 18 0 v4 q-9 5 -18 0z" fill="#f43f5e"/><g fill="#fff" opacity=".7"><circle cx="18" cy="22" r="1.5"/><circle cx="34" cy="50" r="1.2"/><circle cx="88" cy="58" r="1.3"/><circle cx="104" cy="80" r="1.1"/></g></svg></div><div class="tile-body"><h4>Snowman</h4><span class="meta">Word game</span></div></a>
+        <a class="card glass tile sm" href="/games/mancala/"><div class="thumb game-art art-mc" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="6" y="34" width="108" height="52" rx="26" fill="#2a1d12" stroke="#fbbf24" stroke-width="2.5"/><rect x="12" y="42" width="14" height="36" rx="7" fill="#140d08"/><rect x="94" y="42" width="14" height="36" rx="7" fill="#140d08"/><g fill="#140d08"><circle cx="40" cy="50" r="7"/><circle cx="60" cy="50" r="7"/><circle cx="80" cy="50" r="7"/><circle cx="40" cy="70" r="7"/><circle cx="60" cy="70" r="7"/><circle cx="80" cy="70" r="7"/></g><g><circle cx="38" cy="49" r="2.6" fill="#38bdf8"/><circle cx="42" cy="52" r="2.6" fill="#fbbf24"/><circle cx="60" cy="50" r="2.6" fill="#f472b6"/><circle cx="78" cy="69" r="2.6" fill="#34d399"/><circle cx="82" cy="72" r="2.6" fill="#38bdf8"/><circle cx="58" cy="70" r="2.6" fill="#a78bfa"/><circle cx="62" cy="71" r="2.6" fill="#fbbf24"/><circle cx="101" cy="56" r="2.6" fill="#38bdf8"/><circle cx="101" cy="64" r="2.6" fill="#fb923c"/><circle cx="19" cy="60" r="2.6" fill="#fbbf24"/></g></svg></div><div class="tile-body"><h4>Mancala</h4><span class="meta">Board game</span></div></a>
       </div>
-      <div class="cards games brain">
-        <article class="card glass game mini art-cb">
-          <div class="card-art game-art art-cb" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="currentColor"><circle cx="30" cy="40" r="11"/><circle cx="60" cy="40" r="11" opacity=".7"/><circle cx="90" cy="40" r="11" opacity=".45"/></g><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="78" r="11" stroke-dasharray="4 4"/><circle cx="60" cy="78" r="11" stroke-dasharray="4 4"/><circle cx="90" cy="78" r="11" stroke-dasharray="4 4"/></g><g fill="currentColor" font-family="system-ui,sans-serif" font-weight="800" font-size="13" text-anchor="middle"><text x="30" y="83">?</text><text x="60" y="83">?</text><text x="90" y="83">?</text></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Mastermind</span>
-            <h3>Code Breaker</h3>
-            <p>Crack a secret color code with logic. Green dots and white rings are your only clues. Three difficulty levels.</p>
-            <a class="btn primary play" href="/games/code-breaker/" aria-label="Play Code Breaker"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
+      <p class="more"><a class="btn ghost" href="/games/">All games <span aria-hidden="true">→</span></a></p>
+    </section>
 
-        <article class="card glass game mini art-lo">
-          <div class="card-art game-art art-lo" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="currentColor"><rect x="18" y="18" width="24" height="24" rx="6"/><rect x="48" y="18" width="24" height="24" rx="6" opacity=".22"/><rect x="78" y="18" width="24" height="24" rx="6"/><rect x="18" y="48" width="24" height="24" rx="6" opacity=".22"/><rect x="48" y="48" width="24" height="24" rx="6"/><rect x="78" y="48" width="24" height="24" rx="6" opacity=".22"/><rect x="18" y="78" width="24" height="24" rx="6"/><rect x="48" y="78" width="24" height="24" rx="6" opacity=".22"/><rect x="78" y="78" width="24" height="24" rx="6"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Logic</span>
-            <h3>Lights Out</h3>
-            <p>Every tap flips a tile and its neighbors. Switch the whole board off in as few moves as you can. Endless levels, three stars each.</p>
-            <a class="btn primary play" href="/games/lights-out/" aria-label="Play Lights Out"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-
-        <article class="card glass game mini art-ms">
-          <div class="card-art game-art art-ms" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M24 36h22M35 25v22"/><path d="M74 36h22"/><path d="M26 76l18 18M44 76 26 94"/><path d="M74 80h22M74 92h22"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Speed</span>
-            <h3>Math Sprint</h3>
-            <p>60 seconds of mental math that levels up as you go. Build a streak multiplier, and every 10 in a row buys you more time.</p>
-            <a class="btn primary play" href="/games/math-sprint/" aria-label="Play Math Sprint"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-
-        <article class="card glass game mini art-px">
-          <div class="card-art game-art art-px" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g fill="currentColor"><rect x="34" y="34" width="16" height="16" rx="2"/><rect x="52" y="34" width="16" height="16" rx="2" opacity=".25"/><rect x="70" y="34" width="16" height="16" rx="2"/><rect x="34" y="52" width="16" height="16" rx="2"/><rect x="52" y="52" width="16" height="16" rx="2"/><rect x="70" y="52" width="16" height="16" rx="2"/><rect x="34" y="70" width="16" height="16" rx="2" opacity=".25"/><rect x="52" y="70" width="16" height="16" rx="2"/><rect x="70" y="70" width="16" height="16" rx="2" opacity=".25"/></g><g fill="currentColor" font-family="ui-monospace,monospace" font-weight="700" font-size="10" text-anchor="end" opacity=".75"><text x="28" y="46">1 1</text><text x="28" y="64">3</text><text x="28" y="82">1</text></g><g fill="currentColor" font-family="ui-monospace,monospace" font-weight="700" font-size="10" text-anchor="middle" opacity=".75"><text x="42" y="28">2</text><text x="60" y="28">2</text><text x="78" y="28">2</text></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Daily</span>
-            <h3>Daily Pixel Puzzle</h3>
-            <p>A new picture-logic puzzle every day in three sizes. Use the number clues to reveal the hidden pixel art and keep your day streak alive.</p>
-            <a class="btn primary play" href="/games/daily-pixel/" aria-label="Play Daily Pixel Puzzle"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-
-        <article class="card glass game mini art-sd">
-          <div class="card-art game-art art-sd" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M47.3 22v76M72.7 22v76M22 47.3h76M22 72.7h76" stroke="currentColor" stroke-width="2" opacity=".55"/><g fill="currentColor" font-family="system-ui,sans-serif" font-weight="800" font-size="17" text-anchor="middle"><text x="34.7" y="41">5</text><text x="85.3" y="41" opacity=".6">3</text><text x="60" y="66">9</text><text x="34.7" y="91" opacity=".6">7</text><text x="85.3" y="91">1</text></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Classic</span>
-            <h3>Sudoku</h3>
-            <p>Fill the grid so every row, column and box has 1 to 9. Easy, Medium, Hard and a Daily puzzle, each with exactly one answer.</p>
-            <a class="btn primary play" href="/games/sudoku/" aria-label="Play Sudoku"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-
-        <article class="card glass game mini art-sn">
-          <div class="card-art game-art art-sn" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><path d="M24 86h44a14 14 0 0 0 0-28H52a14 14 0 0 1 0-28h30" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="27" r="2.6" fill="#1c100c"/><circle cx="84" cy="33" r="2.6" fill="#1c100c"/><circle cx="98" cy="86" r="7" fill="#ff4d6d"/><path d="M98 79c1-3 3-4 5-4" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Arcade</span>
-            <h3>Snake</h3>
-            <p>The classic, with Chill, Normal and Turbo speeds, wrap-around edges, bonus stars and an Obstacles mode. Best score saved per mode.</p>
-            <a class="btn primary play" href="/games/snake/" aria-label="Play Snake"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-
-        <article class="card glass game mini art-gw">
-          <div class="card-art game-art art-gw" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="27" y="27" width="18" height="18" rx="3" fill="#fb7185" opacity=".35"/><rect x="51" y="27" width="18" height="18" rx="3" fill="#fb7185" opacity=".35"/><rect x="75" y="51" width="18" height="18" rx="3" fill="#38bdf8" opacity=".35"/><g stroke-width="4" stroke-linecap="round" fill="none"><path stroke="#fb7185" d="M24 24H72M24 48H72M24 24V48M48 24V48M72 24V48"/><path stroke="#38bdf8" d="M72 48H96M72 72H96M96 48V72M72 48V72M96 24V48M24 96H48M48 72V96"/><path stroke="#fb7185" d="M72 24H96M24 72V96"/></g><g fill="#e6e9ff"><circle cx="24" cy="24" r="3.6"/><circle cx="48" cy="24" r="3.6"/><circle cx="72" cy="24" r="3.6"/><circle cx="96" cy="24" r="3.6"/><circle cx="24" cy="48" r="3.6"/><circle cx="48" cy="48" r="3.6"/><circle cx="72" cy="48" r="3.6"/><circle cx="96" cy="48" r="3.6"/><circle cx="24" cy="72" r="3.6"/><circle cx="48" cy="72" r="3.6"/><circle cx="72" cy="72" r="3.6"/><circle cx="96" cy="72" r="3.6"/><circle cx="24" cy="96" r="3.6"/><circle cx="48" cy="96" r="3.6"/><circle cx="72" cy="96" r="3.6"/><circle cx="96" cy="96" r="3.6"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">2 players</span>
-            <h3>Grid War</h3>
-            <p>Classic dots and boxes, Red vs Blue. Draw lines between dots, close a box to claim it and go again. Most boxes wins. Play a friend or the computer.</p>
-            <a class="btn primary play" href="/games/grid-war/" aria-label="Play Grid War"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-pu">
-          <div class="card-art game-art art-pu" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g transform="rotate(-10 40 62)"><rect x="18" y="32" width="44" height="58" rx="8" fill="#1a2140" stroke="#34d399" stroke-width="3"/><path d="M40 76c-9-6.6-12-11-12-15a6 6 0 0 1 12-1.8 6 6 0 0 1 12 1.8c0 4-3 8.4-12 15z" fill="#fb7185"/></g><g transform="rotate(10 80 62)"><rect x="58" y="32" width="44" height="58" rx="8" fill="#1a2140" stroke="#a78bfa" stroke-width="3"/><path d="M80 76c-9-6.6-12-11-12-15a6 6 0 0 1 12-1.8 6 6 0 0 1 12 1.8c0 4-3 8.4-12 15z" fill="#fb7185"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Memory</span>
-            <h3>Pair Up</h3>
-            <p>The classic memory card game. Flip two cards, find the matching pairs and go again when you do. Play solo against the clock or beat the computer at three memory levels.</p>
-            <a class="btn primary play" href="/games/pair-up/" aria-label="Play Pair Up"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-mc">
-          <div class="card-art game-art art-mc" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="6" y="34" width="108" height="52" rx="26" fill="#2a1d12" stroke="#fbbf24" stroke-width="2.5"/><rect x="12" y="42" width="14" height="36" rx="7" fill="#140d08"/><rect x="94" y="42" width="14" height="36" rx="7" fill="#140d08"/><g fill="#140d08"><circle cx="40" cy="50" r="7"/><circle cx="60" cy="50" r="7"/><circle cx="80" cy="50" r="7"/><circle cx="40" cy="70" r="7"/><circle cx="60" cy="70" r="7"/><circle cx="80" cy="70" r="7"/></g><g><circle cx="38" cy="49" r="2.6" fill="#38bdf8"/><circle cx="42" cy="52" r="2.6" fill="#fbbf24"/><circle cx="60" cy="50" r="2.6" fill="#f472b6"/><circle cx="78" cy="69" r="2.6" fill="#34d399"/><circle cx="82" cy="72" r="2.6" fill="#38bdf8"/><circle cx="58" cy="70" r="2.6" fill="#a78bfa"/><circle cx="62" cy="71" r="2.6" fill="#fbbf24"/><circle cx="101" cy="56" r="2.6" fill="#38bdf8"/><circle cx="101" cy="64" r="2.6" fill="#fb923c"/><circle cx="19" cy="60" r="2.6" fill="#fbbf24"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Board game</span>
-            <h3>Mancala</h3>
-            <p>The ancient stone-sowing game. Scoop up a pit, sow the stones around the board, and chase extra turns and big captures. Play the computer at three levels or a friend.</p>
-            <a class="btn primary play" href="/games/mancala/" aria-label="Play Mancala"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-sm">
-          <div class="card-art game-art art-sm" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="96" cy="26" r="11" fill="#fde047"/><ellipse cx="60" cy="104" rx="40" ry="7" fill="#e8eefc" opacity=".9"/><circle cx="60" cy="84" r="20" fill="#f1f5ff"/><circle cx="60" cy="56" r="14" fill="#f1f5ff"/><circle cx="60" cy="34" r="10" fill="#f1f5ff"/><rect x="50" y="20" width="20" height="4" rx="1.5" fill="#0f172a"/><rect x="53" y="8" width="14" height="13" rx="1.5" fill="#0f172a"/><path d="M60 34 l11 2 -11 2z" fill="#fb923c"/><circle cx="56" cy="31" r="1.4" fill="#1e293b"/><circle cx="64" cy="31" r="1.4" fill="#1e293b"/><path d="M51 44 q9 5 18 0 v4 q-9 5 -18 0z" fill="#f43f5e"/><g fill="#fff" opacity=".7"><circle cx="18" cy="22" r="1.5"/><circle cx="34" cy="50" r="1.2"/><circle cx="88" cy="58" r="1.3"/><circle cx="104" cy="80" r="1.1"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Word game</span>
-            <h3>Snowman</h3>
-            <p>Guess the secret word one letter at a time before the sun melts your snowman. Six categories, three levels, and a 2-player mode where a friend picks the word.</p>
-            <a class="btn primary play" href="/games/snowman/" aria-label="Play Snowman"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-bb">
-          <div class="card-art game-art art-bb" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><g><rect x="14" y="20" width="27" height="11" rx="3" fill="#fb7185"/><rect x="46" y="20" width="27" height="11" rx="3" fill="#fb923c"/><rect x="78" y="20" width="27" height="11" rx="3" fill="#facc15"/><rect x="14" y="35" width="27" height="11" rx="3" fill="#38bdf8"/><rect x="78" y="35" width="27" height="11" rx="3" fill="#a3e635"/><rect x="30" y="50" width="27" height="11" rx="3" fill="#a78bfa"/><rect x="62" y="50" width="27" height="11" rx="3" fill="#34d399" opacity=".45"/></g><path d="M58 92 76 66" stroke="#22d3ee" stroke-width="2" stroke-dasharray="3 4" opacity=".7"/><circle cx="78" cy="63" r="5.5" fill="#ffffff"/><rect x="38" y="94" width="40" height="8" rx="4" fill="url(#bbp)"/><defs><linearGradient id="bbp" x1="0" x2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Arcade</span>
-            <h3>Brick Breaker</h3>
-            <p>Bounce the ball off your paddle and smash every brick. Six stages, tough multi-hit bricks, power-ups, and Easy, Normal and Hard levels. Mouse, keys or touch.</p>
-            <a class="btn primary play" href="/games/brick-breaker/" aria-label="Play Brick Breaker"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-cf">
-          <div class="card-art game-art art-cf" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><g id="cfz"><path d="M3 17l16-4M3 13l16 4" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/><path d="M11 1c5 5 7 9 4.5 14h-9C4 10 6 6 11 1Z" fill="#f97316" stroke="#3b2208" stroke-width="1"/><path d="M11 7c2.5 3 3.5 5 2.3 8h-4.6C7.5 12 8.5 10 11 7Z" fill="#fde047"/></g></defs><rect x="16" y="16" width="22" height="22" fill="#d8bf86"/><rect x="38" y="16" width="22" height="22" fill="#d8bf86"/><rect x="60" y="16" width="22" height="22" fill="#d8bf86"/><rect x="82" y="16" width="22" height="22" fill="#4a86b8"/><rect x="16" y="38" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="38" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="38" width="22" height="22" fill="#4a86b8"/><rect x="82" y="38" width="22" height="22" fill="#4a86b8"/><rect x="16" y="60" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="60" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="60" width="22" height="22" fill="#c2704f"/><rect x="82" y="60" width="22" height="22" fill="#4a86b8"/><rect x="16" y="82" width="22" height="22" fill="#4f8a5b"/><rect x="38" y="82" width="22" height="22" fill="#4f8a5b"/><rect x="60" y="82" width="22" height="22" fill="#c2704f"/><rect x="82" y="82" width="22" height="22" fill="#c2704f"/><g stroke="#1b1206" stroke-opacity=".3" stroke-width="1" fill="none"><path d="M38 16v88M16 38h88M60 16v88M16 60h88M82 16v88M16 82h88"/></g><path d="M16 38h22M38 38h22M82 16v22M60 38h22M60 38v22M60 60h22M60 60v22M82 60v22M82 82h22M60 82v22" stroke="#1b1206" stroke-width="2.8" stroke-linecap="round" fill="none"/><rect x="16" y="16" width="88" height="88" rx="4" fill="none" stroke="#1b1206" stroke-width="3.1"/><use href="#cfz" x="38" y="17"/><use href="#cfz" x="82" y="39"/><use href="#cfz" x="16" y="61"/><use href="#cfz" x="60" y="83"/><path d="M23.9 23.9l6.3 6.3M30.1 23.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M23.9 45.9l6.3 6.3M30.1 45.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M67.9 67.9l6.3 6.3M74.1 67.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M89.9 89.9l6.3 6.3M96.1 89.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/><path d="M89.9 23.9l6.3 6.3M96.1 23.9l-6.3 6.3" stroke="#1b1206" stroke-width="1.8" stroke-linecap="round" opacity=".65"/></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Logic puzzle</span>
-            <h3>Campfire Rows</h3>
-            <p>A campout logic puzzle: light one campfire in every row, column and campsite, and keep the fires from touching. New puzzles every time, a daily puzzle, hints, and grids from 5×5 to 9×9.</p>
-            <a class="btn primary play" href="/games/campfire-rows/" aria-label="Play Campfire Rows"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-rv">
-          <div class="card-art game-art art-rv" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="10" fill="#0f5c3f" stroke="#34d399" stroke-width="2" stroke-opacity=".6"/><g stroke="#062418" stroke-width="1.5" opacity=".8"><path d="M38 16v88M60 16v88M82 16v88M16 38h88M16 60h88M16 82h88"/></g><g><circle cx="49" cy="49" r="8.5" fill="#f8fafc"/><circle cx="71" cy="49" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="49" cy="71" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="71" cy="71" r="8.5" fill="#f8fafc"/><circle cx="71" cy="27" r="8.5" fill="#111827" stroke="#4b5563"/><circle cx="27" cy="71" r="8.5" fill="#f8fafc"/><ellipse cx="93" cy="71" rx="3" ry="8.5" fill="#cbd5e1"/></g><g fill="#a3e635" opacity=".85"><circle cx="27" cy="49" r="2.6"/><circle cx="93" cy="93" r="2.6"/><circle cx="49" cy="93" r="2.6"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Board game</span>
-            <h3>Reversi</h3>
-            <p>Trap your opponent's discs between yours to flip them to your color, and own the board at the end. Play the computer at Easy, Normal or Hard, or a friend.</p>
-            <a class="btn primary play" href="/games/reversi/" aria-label="Play Reversi"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
-        <article class="card glass game mini art-ww">
-          <div class="card-art game-art art-ww" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="16" y="16" width="88" height="88" rx="8" fill="#463820" stroke="#fde047" stroke-opacity=".25" stroke-width="2"/><g stroke="#1b1206" stroke-opacity=".35" stroke-width="1"><path d="M45.3 16v88M74.7 16v88M16 45.3h88M16 74.7h88"/></g><g fill="none" stroke-linecap="square"><path d="M60 60H31V31M60 60H89V89M60 60V89" stroke="#94a3b8" stroke-width="11"/><path d="M60 60H31V31M60 60H89V89M60 60V89" stroke="#38bdf8" stroke-width="5"/><path d="M89 31H100M89 31V20" stroke="#94a3b8" stroke-width="11"/><path d="M89 31H100M89 31V20" stroke="#64748b" stroke-width="5"/></g><circle cx="60" cy="60" r="9" fill="#075985" stroke="#7dd3fc" stroke-width="2.5"/><path d="M60 53.5c3 3.8 4.2 5.8 4.2 8a4.2 4.2 0 0 1-8.4 0c0-2.2 1.2-4.2 4.2-8Z" fill="#e0f2fe"/><g fill="#facc15"><circle cx="31" cy="26.5" r="3.2"/><circle cx="35.3" cy="29.6" r="3.2"/><circle cx="33.6" cy="34.6" r="3.2"/><circle cx="28.4" cy="34.6" r="3.2"/><circle cx="26.7" cy="29.6" r="3.2"/><circle cx="89" cy="84.5" r="3.2"/><circle cx="93.3" cy="87.6" r="3.2"/><circle cx="91.6" cy="92.6" r="3.2"/><circle cx="86.4" cy="92.6" r="3.2"/><circle cx="84.7" cy="87.6" r="3.2"/><circle cx="60" cy="84.5" r="3.2"/><circle cx="64.3" cy="87.6" r="3.2"/><circle cx="62.6" cy="92.6" r="3.2"/><circle cx="57.4" cy="92.6" r="3.2"/><circle cx="55.7" cy="87.6" r="3.2"/></g><g fill="#4ade80"><circle cx="31" cy="31" r="3"/><circle cx="89" cy="89" r="3"/><circle cx="60" cy="89" r="3"/></g><circle cx="89" cy="31" r="7" fill="#3f2d16" stroke="#1c1408" stroke-width="1.5"/><circle cx="89" cy="31" r="3" fill="#78716c"/></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">New · Pipe puzzle</span>
-            <h3>Waterworks</h3>
-            <p>Turn the twisted pipes so water from the spring reaches every garden with no leaks. Four sizes from 5×5 to 11×11, a daily puzzle, hints and par turns for 3 stars.</p>
-            <a class="btn primary play" href="/games/waterworks/" aria-label="Play Waterworks"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play</a>
-          </div>
-        </article>
+    <section id="scouting" class="section" aria-labelledby="scouting-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Scouts</p>
+          <h2 id="scouting-title">Scouting</h2>
+          <p class="lede">Resources and practice games for scouts. Free to use, nothing to sign in to.</p>
+        </div>
+      </div>
+      <div class="tiles cols-3">
+        <a class="card glass tile" href="/scouting/"><div class="thumb scout-res" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M60 16v8M60 96v8M16 60h8M96 60h8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M74 46 66 66l-20 8 8-20Z" fill="currentColor"/><circle cx="60" cy="60" r="4" fill="#0b1712"/></svg></div><div class="tile-body"><span class="meta">Resources</span><h3>Scouting resources</h3><p>Briefs, presentations, handouts and how-tos for scouts. Searchable, free, no sign-in.</p><span class="go">Browse resources <span aria-hidden="true">→</span></span></div></a>
+        <a class="card glass tile" href="/scouting/trail-ready/"><div class="thumb game-art art-tr" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="14" y="18" width="50" height="66" rx="6" fill="#f8fafc" opacity=".92"/><rect x="30" y="13" width="18" height="9" rx="3" fill="#94a3b8"/><g stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 33l3.5 3.5L30 30M21 49l3.5 3.5L30 46M21 65l3.5 3.5L30 62"/></g><g stroke="#94a3b8" stroke-width="3" stroke-linecap="round"><path d="M35 34h22M35 50h18M35 66h20"/></g><path d="M48 104L76 58l28 46Z" fill="#4ade80" stroke="#052e16" stroke-width="2.5" stroke-linejoin="round"/><path d="M76 58l-8 46h16Z" fill="#052e16" opacity=".6"/><path d="M40 106h74" stroke="#1b1206" stroke-opacity=".5" stroke-width="2"/><g transform="translate(100 34)"><path d="M0-12c6 6 8 11 6 15-1 3-3 5-6 5s-5-2-6-5c-1-4 1-7 3-9 0 3 1 4 3 5 0-4-1-7 0-11Z" fill="#fbbf24"/></g></svg></div><div class="tile-body"><span class="meta">Practice game</span><h3>Trail Ready</h3><p>Plan a campout: pick a site, pack gear, set the menu and roster, then see how the trip plays out.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
+        <a class="card glass tile" href="/scouting/trail-quiz-board/"><div class="thumb game-art art-tq" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="12" y="14" width="96" height="92" rx="8" fill="#0b1f14" stroke="#fde047" stroke-opacity=".25" stroke-width="2"/><rect x="18.0" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="18.0" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="40.4" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="62.8" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="85.2" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><path d="M23.0 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M23.0 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M23.0 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M23.0 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M45.4 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M45.4 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M45.4 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M45.4 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M67.8 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M90.2 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><g transform="translate(88 92)"><circle r="15" fill="#fde047" stroke="#1b1206" stroke-width="2.5"/><path d="M-5.5-4.5a5.5 5.5 0 1 1 8 4.9c-1.8 1-2.5 1.8-2.5 3.6" fill="none" stroke="#1b1206" stroke-width="3" stroke-linecap="round"/><circle cy="8.6" r="1.9" fill="#1b1206"/></g></svg></div><div class="tile-body"><span class="meta">Practice game</span><h3>Trail Quiz Board</h3><p>Jeopardy-style scouting quiz with 12 categories. Solo or teams.</p><span class="go">Play <span aria-hidden="true">→</span></span></div></a>
       </div>
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="section-head">
-        <p class="kicker">02 · Build</p>
-        <h2 id="projects-title">Projects by category</h2>
-        <p class="lede">26 projects, grouped by era and purpose. Forks are marked.</p>
+        <div>
+          <p class="kicker">03 · Build</p>
+          <h2 id="projects-title">Projects</h2>
+          <p class="lede">A few open-source tools from my GitHub, from Hadoop-era scripts to data pipelines.</p>
+        </div>
       </div>
-
-      <nav class="catbar" aria-label="Project categories">
-        <ul role="list">
-          <li><a href="#cat-hadoop" data-cat="hadoop" class="cat-hadoop"><i aria-hidden="true"></i>Hadoop-era &amp; Big Data<b>4</b></a></li>
-          <li><a href="#cat-data" data-cat="data" class="cat-data"><i aria-hidden="true"></i>Data Tools &amp; Pipelines<b>3</b></a></li>
-          <li><a href="#cat-games" data-cat="games" class="cat-games"><i aria-hidden="true"></i>Games<b>19</b></a></li>
-          <li><a href="#games" class="cat-play">▶ Play the games</a></li>
-        </ul>
-      </nav>
-
-      <div class="cat-group cat-hadoop" id="cat-hadoop" aria-labelledby="cat-hadoop-title">
-        <header class="cat-head">
-          <span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></g></svg></span>
-          <div class="cat-text">
-            <p class="cat-num">2.1</p>
-            <h3 id="cat-hadoop-title">Hadoop-era &amp; Big Data</h3>
-            <p>Cluster automation, scheduling and benchmarks from the Ambari, Oozie and HBase days.</p>
-          </div>
-          <span class="cat-count">4 repos</span>
-        </header>
-        <ul class="cards repos" role="list">
-          <li><a class="card glass repo" href="https://github.com/scottsummers/ambariscripts">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>ambariscripts</h3></div>
-            <p>Bash scripts that drive Ambari’s REST API: start and stop services, run service checks, and set up HA and Tez.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#89e051"></i>Shell</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/oozie-cronscheduler-examples">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>oozie-cronscheduler-examples</h3></div>
-            <p>Examples of the cron-style coordinator scheduling added to Oozie in OOZIE-1306.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#c9a0ff"></i>Oozie</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/HiBench">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg><h3>HiBench</h3></div>
-            <p>HiBench is a Hadoop benchmark suite.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#b07219"></i>Java</span><span class="tag fork">Fork</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/twitbase">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg><h3>twitbase</h3></div>
-            <p>TwitBase is a running example used throughout <em>HBase in Action</em>.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#b07219"></i>Java</span><span class="tag fork">Fork</span></div></a></li>
-        </ul>
-      </div>
-
-      <div class="cat-group cat-data" id="cat-data" aria-labelledby="cat-data-title">
-        <header class="cat-head">
-          <span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h4a3 3 0 0 1 3 3v4"/><path d="m13.5 11.5 2.5 2.5 2.5-2.5"/></g></svg></span>
-          <div class="cat-text">
-            <p class="cat-num">2.2</p>
-            <h3 id="cat-data-title">Data Tools &amp; Pipelines</h3>
-            <p>Utilities for moving, generating and reviewing data and platform configuration.</p>
-          </div>
-          <span class="cat-count">3 repos</span>
-        </header>
-        <ul class="cards repos" role="list">
-          <li><a class="card glass repo" href="https://github.com/scottsummers/yarnSchedulerToExcel">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>yarnSchedulerToExcel</h3></div>
-            <p>Converts the capacity-scheduler.xml produced by <code>yarn fs2cs</code> into an Excel workbook so admins can review queues.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#3572a5"></i>Python</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/nifiTemplates">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>nifiTemplates</h3></div>
-            <p>Apache NiFi flow templates, including drop-folder processing and compression pipelines.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#7fd3c8"></i>NiFi</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/randomMySQLData">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>randomMySQLData</h3></div>
-            <p>Generates large volumes of random test data into a MySQL database.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#b07219"></i>Java</span></div></a></li>
-        </ul>
-      </div>
-
-      <div class="cat-group cat-games" id="cat-games" aria-labelledby="cat-games-title">
-        <header class="cat-head">
-          <span class="cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".6" fill="currentColor"/></g></svg></span>
-          <div class="cat-text">
-            <p class="cat-num">2.3</p>
-            <h3 id="cat-games-title">Games</h3>
-            <p>Source for the games above, including the fourteen brain-break games, plus a classic I keep a fork of. <a class="cat-jump" href="#games">Play them ↑</a></p>
-          </div>
-          <span class="cat-count">19 projects</span>
-        </header>
-        <ul class="cards repos" role="list">
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/chess">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>chess/</h3></div>
-            <p>Single-file HTML source for AI-Built Chess, in this site’s repo.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/word-explorer">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>word-explorer</h3></div>
-            <p>Source for the Word Explorer game, published with GitHub Pages.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/castaway-cove">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/castaway-cove/</h3></div>
-            <p>Single-file shipwrecked-island adventure RPG: an endless voyage of seeded random islands (7 biomes, 8 bosses with their own attack patterns), gather, build and craft at camp, gear that keeps upgrading between islands, difficulty levels, best-voyage tracking, full screen / Add to Home Screen and autosave.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/lantern-deep">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/lantern-deep/</h3></div>
-            <p>Single-file canvas roguelike: seeded random dungeons, real-time sword combat, five monster types, two bosses, loot, perks and saved best runs, with keyboard and touch controls.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/code-breaker">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/code-breaker/</h3></div>
-            <p>Single-file Code Breaker (Mastermind-style) with three difficulty levels and saved streaks.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/lights-out">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/lights-out/</h3></div>
-            <p>Single-file Lights Out puzzle with seeded levels, hints, undo and star ratings.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/math-sprint">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/math-sprint/</h3></div>
-            <p>Single-file 60-second mental math game with levels, streak multipliers and time bonuses.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/daily-pixel">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/daily-pixel/</h3></div>
-            <p>Single-file daily nonogram, seeded by date and checked to be solvable by logic alone.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/sudoku">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/sudoku/</h3></div>
-            <p>Single-file Sudoku with a unique-solution generator, notes, undo, hints, daily puzzle and saved games.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/snake">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/snake/</h3></div>
-            <p>Single-file canvas Snake with speed levels, wrap-around, bonus fruit, obstacles and touch controls.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/grid-war">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/grid-war/</h3></div>
-            <p>Single-file dots and boxes game: Red vs Blue on 3×3 to 5×5 boards, local 2-player and three computer levels.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/pair-up">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/pair-up/</h3></div>
-            <p>Single-file memory match game: 12 to 24 cards, solo best scores, local 2-player and a computer with three memory levels.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/mancala">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/mancala/</h3></div>
-            <p>Single-file Mancala (Kalah rules): 3 to 5 stones per pit, captures and extra turns, local 2-player and a minimax computer at three levels.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/snowman">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/snowman/</h3></div>
-            <p>Single-file guess-the-word game: 190+ kid-friendly words in six categories, three difficulty levels, hints and a 2-player secret-word mode.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/brick-breaker">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/brick-breaker/</h3></div>
-            <p>Single-file canvas Breakout: six stages, multi-hit bricks, power-ups, three difficulty levels, and mouse, keyboard and touch controls.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/campfire-rows">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/campfire-rows/</h3></div>
-            <p>Single-file campfire logic puzzle (Star Battle rules): seeded generator with a uniqueness solver, logic-step hints, daily puzzle and saved best times.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/reversi">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/reversi/</h3></div>
-            <p>Single-file Reversi (Othello rules): legal-move hints, undo, play as Black or White, local 2-player and an alpha-beta computer at three levels.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io/tree/main/games/waterworks">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg><h3>games/waterworks/</h3></div>
-            <p>Single-file pipe-rotation puzzle: random spanning-tree generator, live water flow and leak check, four sizes, daily seeded puzzle, hints, lock tiles and par turns.</p>
-            <div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span><span class="tag live">Live</span></div></a></li>
-          <li><a class="card glass repo" href="https://github.com/scottsummers/CnC_Red_Alert">
-            <div class="repo-top"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg><h3>CnC_Red_Alert</h3></div>
-            <p>Command and Conquer: Red Alert.</p>
-            <div class="repo-foot"><span class="lang"></span><span class="tag fork">Fork</span></div></a></li>
-        </ul>
-      </div>
+      <ul class="cards repos" role="list">
+        <li id="cat-hadoop"><a class="card glass repo" href="https://github.com/scottsummers/ambariscripts"><div class="repo-top"><span class="meta">Hadoop-era</span></div><h3>ambariscripts</h3><p>Bash scripts that drive Ambari’s REST API: start and stop services, run service checks, set up HA and Tez.</p><div class="repo-foot"><span class="lang"><i style="--c:#89e051"></i>Shell</span></div></a></li>
+        <li><a class="card glass repo" href="https://github.com/scottsummers/oozie-cronscheduler-examples"><div class="repo-top"><span class="meta">Hadoop-era</span></div><h3>oozie-cronscheduler-examples</h3><p>Examples of the cron-style coordinator scheduling added to Oozie in OOZIE-1306.</p><div class="repo-foot"><span class="lang"><i style="--c:#c9a0ff"></i>Oozie</span></div></a></li>
+        <li id="cat-data"><a class="card glass repo" href="https://github.com/scottsummers/yarnSchedulerToExcel"><div class="repo-top"><span class="meta">Data tools</span></div><h3>yarnSchedulerToExcel</h3><p>Converts the capacity-scheduler.xml from <code>yarn fs2cs</code> into an Excel workbook so admins can review queues.</p><div class="repo-foot"><span class="lang"><i style="--c:#3572a5"></i>Python</span></div></a></li>
+        <li><a class="card glass repo" href="https://github.com/scottsummers/nifiTemplates"><div class="repo-top"><span class="meta">Data tools</span></div><h3>nifiTemplates</h3><p>Apache NiFi flow templates, including drop-folder processing and compression pipelines.</p><div class="repo-foot"><span class="lang"><i style="--c:#7fd3c8"></i>NiFi</span></div></a></li>
+        <li><a class="card glass repo" href="https://github.com/scottsummers/randomMySQLData"><div class="repo-top"><span class="meta">Data tools</span></div><h3>randomMySQLData</h3><p>Generates large volumes of random test data into a MySQL database.</p><div class="repo-foot"><span class="lang"><i style="--c:#b07219"></i>Java</span></div></a></li>
+        <li id="cat-games"><a class="card glass repo" href="https://github.com/scottsummers/scottsummers.github.io"><div class="repo-top"><span class="meta">Games source</span></div><h3>scottsummers.github.io</h3><p>Source for this site and every game on it: single-file HTML, no build step.</p><div class="repo-foot"><span class="lang"><i style="--c:#e34c26"></i>HTML</span></div></a></li>
+      </ul>
+      <p class="more"><a class="btn ghost" href="https://github.com/scottsummers?tab=repositories" rel="me">All repositories on GitHub <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section id="scouting" class="section" aria-labelledby="scouting-title">
+    <section id="about" class="section" aria-labelledby="about-title">
+      <span id="focus" class="anchor-alias"></span>
       <div class="section-head">
-        <p class="kicker">03 · Scouts</p>
-        <h2 id="scouting-title">Scouting</h2>
-        <p class="lede">A resource library for scouts: briefs, presentations, handouts and how-tos to open or download, plus practice games for campout planning and scout skills.</p>
-      </div>
-      <article class="card glass scout-card">
-        <div class="card-art scout-art" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M60 16v8M60 96v8M16 60h8M96 60h8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M74 46 66 66l-20 8 8-20Z" fill="currentColor"/><circle cx="60" cy="60" r="4" fill="#0b1712"/></svg>
+        <div>
+          <p class="kicker">04 · About</p>
+          <h2 id="about-title">About</h2>
+          <p class="lede">I help teams run and tune large data platforms, and I build small tools and games for fun.</p>
         </div>
-        <div class="card-body">
-          <span class="tag live">Resources</span>
-          <h3>Scouting resources</h3>
-          <p>Briefs, presentations, handouts and skill guides, sorted by category with search. PDFs open on any phone; slide decks come with a PDF copy where possible.</p>
-          <ul class="scout-cats" role="list"><li>Practice games</li><li>Briefs</li><li>Presentations</li><li>Handouts &amp; Guides</li><li>Skills / How-tos</li><li>Links</li></ul>
-          <a class="btn primary play" href="/scouting/" aria-label="Open the scouting resources"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Browse resources</a>
-        </div>
-      </article>
-      <div class="cards scout-games">
-        <article class="card glass scout-card scout-play">
-          <div class="card-art scout-art art-tr" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="14" y="18" width="50" height="66" rx="6" fill="#f8fafc" opacity=".92"/><rect x="30" y="13" width="18" height="9" rx="3" fill="#94a3b8"/><g stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 33l3.5 3.5L30 30M21 49l3.5 3.5L30 46M21 65l3.5 3.5L30 62"/></g><g stroke="#94a3b8" stroke-width="3" stroke-linecap="round"><path d="M35 34h22M35 50h18M35 66h20"/></g><path d="M48 104L76 58l28 46Z" fill="#4ade80" stroke="#052e16" stroke-width="2.5" stroke-linejoin="round"/><path d="M76 58l-8 46h16Z" fill="#052e16" opacity=".6"/><path d="M40 106h74" stroke="#1b1206" stroke-opacity=".5" stroke-width="2"/><g transform="translate(100 34)"><path d="M0-12c6 6 8 11 6 15-1 3-3 5-6 5s-5-2-6-5c-1-4 1-7 3-9 0 3 1 4 3 5 0-4-1-7 0-11Z" fill="#fbbf24"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Practice game</span>
-            <h3>Trail Ready</h3>
-            <p>A campout planning trainer for scouts: pick a campsite, pack the essentials, plan the menu, duty roster, schedule and safety rules, then see how your plan holds up against rain, heat, storms and raccoons. Five scenarios with a scored debrief.</p>
-            <a class="btn primary play" href="/scouting/trail-ready/" aria-label="Play Trail Ready"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Trail Ready</a>
-          </div>
-        </article>
-        <article class="card glass scout-card scout-play">
-          <div class="card-art scout-art art-tq" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><rect x="12" y="14" width="96" height="92" rx="8" fill="#0b1f14" stroke="#fde047" stroke-opacity=".25" stroke-width="2"/><rect x="18.0" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="18.0" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="18.0" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="40.4" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="40.4" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="62.8" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="62.8" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="20" width="20" height="12" rx="3" fill="#6b5230"/><rect x="85.2" y="36" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="53" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="70" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><rect x="85.2" y="87" width="20" height="14" rx="3" fill="#166534" stroke="#4ade80" stroke-opacity=".5"/><path d="M23.0 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M23.0 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M23.0 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M23.0 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M45.4 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M45.4 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M45.4 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M45.4 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M67.8 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M67.8 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 43h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><path d="M90.2 60h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 77h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/><path d="M90.2 94h10" stroke="#fde047" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45"/><g transform="translate(88 92)"><circle r="15" fill="#fde047" stroke="#1b1206" stroke-width="2.5"/><path d="M-5.5-4.5a5.5 5.5 0 1 1 8 4.9c-1.8 1-2.5 1.8-2.5 3.6" fill="none" stroke="#1b1206" stroke-width="3" stroke-linecap="round"/><circle cy="8.6" r="1.9" fill="#1b1206"/></g></svg>
-          </div>
-          <div class="card-body">
-            <span class="tag live">Practice game</span>
-            <h3>Trail Quiz Board</h3>
-            <p>A scouting quiz board with twelve categories from knots and first aid to Outdoor Ethics and rank requirements. Pick a clue, answer, learn why. Play solo or pass and play with up to four teams, with Daily Double wagers and a Final round.</p>
-            <a class="btn primary play" href="/scouting/trail-quiz-board/" aria-label="Play Trail Quiz Board"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play Trail Quiz Board</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="focus" class="section" aria-labelledby="focus-title">
-      <div class="section-head">
-        <p class="kicker">04 · Focus</p>
-        <h2 id="focus-title">What I work with</h2>
       </div>
       <div class="focus glass">
-        <div class="focus-group">
-          <h3>Platform</h3>
-          <ul class="chips" role="list"><li>Cloudera CDP</li><li>Cloudera Manager</li><li>Apache Ambari</li></ul>
+        <div class="focus-intro">
+          <h3>What I work with</h3>
+          <p>Day to day I work on Cloudera CDP and the Hadoop ecosystem around it.</p>
+          <a class="btn primary" href="https://github.com/scottsummers" rel="me"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Find me on GitHub</a>
         </div>
-        <div class="focus-group">
-          <h3>Storage &amp; tables</h3>
-          <ul class="chips" role="list"><li>HDFS</li><li>Apache Iceberg</li><li>Hive Metastore</li><li>Hadoop</li></ul>
-        </div>
-        <div class="focus-group">
-          <h3>Compute &amp; query</h3>
-          <ul class="chips" role="list"><li>Apache Spark</li><li>Impala</li><li>YARN</li></ul>
-        </div>
-        <div class="focus-group">
-          <h3>Flow &amp; orchestration</h3>
-          <ul class="chips" role="list"><li>Apache NiFi</li><li>Oozie</li><li>DistCp &amp; replication</li></ul>
+        <div class="focus-rows">
+<div class="focus-row"><h3>Platform</h3><ul class="chips" role="list"><li>Cloudera CDP</li><li>Cloudera Manager</li><li>Apache Ambari</li></ul></div>
+<div class="focus-row"><h3>Storage &amp; tables</h3><ul class="chips" role="list"><li>HDFS</li><li>Apache Iceberg</li><li>Hive Metastore</li><li>Hadoop</li></ul></div>
+<div class="focus-row"><h3>Compute &amp; query</h3><ul class="chips" role="list"><li>Apache Spark</li><li>Impala</li><li>YARN</li></ul></div>
+<div class="focus-row"><h3>Flow &amp; orchestration</h3><ul class="chips" role="list"><li>Apache NiFi</li><li>Oozie</li><li>DistCp &amp; replication</li></ul></div>
         </div>
       </div>
     </section>
@@ -529,17 +146,7 @@
   </footer>
 
   <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-    if ('IntersectionObserver' in window) {
-      var links = document.querySelectorAll('.catbar a[data-cat]');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) links.forEach(function (l) { var on = 'cat-' + l.dataset.cat === en.target.id; l.classList.toggle('on', on);
-            if (on) { var ul = l.closest('ul'); ul.scrollTo({ left: l.offsetLeft - 8, behavior: 'smooth' }); } });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      document.querySelectorAll('.cat-group').forEach(function (g) { io.observe(g); });
-    }
+    var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
       document.querySelectorAll('.card').forEach(function (c) {
         c.addEventListener('pointermove', function (e) {
