@@ -18,6 +18,7 @@ nothing to remove when a category is empty.
 | `pptx`   | PowerPoint deck             | `scouting/files/…pptx`                      | Download PPTX      |
 | `slides` | Google Slides deck          | A share link (`url`)                         | Open slides        |
 | `link`   | Any other web page          | A link (`url`)                               | Visit link         |
+| `game`   | Practice game on this site  | A site path or `https://` URL (`url`)        | Play (same tab)    |
 
 **Add a PDF copy of every PPTX.** Many phones, and most school Chromebooks, can't
 open a `.pptx`. In PowerPoint use *File → Export → PDF* (Keynote and Google Slides
@@ -33,6 +34,7 @@ Use one of these `category` ids:
 
 | id              | Shows as            |
 |-----------------|---------------------|
+| `games`         | Practice games      |
 | `briefs`        | Briefs              |
 | `presentations` | Presentations       |
 | `handouts`      | Handouts & Guides   |
@@ -62,9 +64,9 @@ To add a new category, add an object to `categories` with an `id`, `name` and `b
 | `title`       | yes      | Card heading. |
 | `description` | yes      | One or two sentences. |
 | `category`    | yes      | One of the ids above. |
-| `type`        | yes      | `pdf`, `pptx`, `slides` or `link`. |
+| `type`        | yes      | `pdf`, `pptx`, `slides`, `link` or `game`. |
 | `file`        | for `pdf` / `pptx` | Path relative to `scouting/`, e.g. `files/name.pdf`. |
-| `url`         | for `slides` / `link` | Full `https://` link. |
+| `url`         | for `slides` / `link` / `game` | Full `https://` link, or a site path such as `/scouting/trail-ready/` for a practice game. |
 | `pdf`         | recommended for `pptx` / `slides` | PDF copy, e.g. `files/name.pdf`. |
 | `size`, `updated` | no   | Shown small on the card, e.g. `"2.1 MB"`, `"2026-11"`. |
 | `tags`        | no       | Extra words the search box will match. |
