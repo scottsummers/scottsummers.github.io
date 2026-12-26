@@ -55,6 +55,8 @@ Each game in this repo is a single self-contained HTML file (`games/<slug>/index
 
 [scottsummers.github.io/scouting](https://scottsummers.github.io/scouting/) is an unofficial library of briefs, presentations, handouts, and how-tos that scouts can open or download. Free to use, nothing to sign in to. It isn't affiliated with or endorsed by any scouting organization.
 
+**Requirement presentations:** [scottsummers.github.io/scouting/presentations](https://scottsummers.github.io/scouting/presentations/) has browser-based slide decks for the Tenderfoot, Second Class and First Class requirements, one deck per skill area, with a requirement crosswalk. They are plain HTML, CSS and JS driven by JSON files; see [`scouting/presentations/README.md`](scouting/presentations/README.md) for how to add or change a deck.
+
 Two practice games live in this section and do not count toward the 20-game homepage limit or the Thursday game-drop rotation:
 
 - **[Trail Ready](https://scottsummers.github.io/scouting/trail-ready/)** — Campout planning trainer: choose a campsite, pack gear, plan the menu, duty roster, schedule and safety rules, then play out the trip (rain, heat, storms, critters, scrapes) and get a scored debrief that explains why. Five scenarios from a first overnight to a river canoe trek. (`scouting/trail-ready/`; the older `/games/trail-ready/` URL still redirects here.)
@@ -72,6 +74,7 @@ games/                 Browser games, one folder per title
   index.html           Full games catalog (all games, newest first)
   weekly-drops.md      Thursday drop log and rotation rules
 scouting/              Scouting resources page and practice games
+  presentations/       Requirement slide decks (engine + JSON data)
   trail-ready/         Campout planning trainer
   trail-quiz-board/    Scouting quiz board
 ```

@@ -1,0 +1,108 @@
+{
+  "slug": "citizenship-service",
+  "category": "citizenship",
+  "title": "Citizenship & Service",
+  "tagline": "The flag, service projects, earning and saving, citizen rights, and caring for the community.",
+  "lessons": [
+    {
+      "id": "flag",
+      "title": "The U.S. flag",
+      "reqs": ["TF-7a", "SC-8a", "SC-8b"],
+      "teach": [
+        "Display, raise, lower, and fold the flag with respect. Raise it briskly and lower it slowly and ceremoniously; never let it touch the ground.",
+        "Folding takes two or more people: fold lengthwise twice, then into triangles until only the blue field shows.",
+        "A flag ceremony can be at school, a place of worship, a chartered organization, a community event, or a Scouting activity.",
+        "Learn the respect due the flag: how to display, salute, treat a worn flag, and the Pledge of Allegiance."
+      ],
+      "activity": [
+        "Practice raising, lowering, and folding with a color guard team, then run a short ceremony.",
+        "Discussion: why do we show respect to a flag?"
+      ],
+      "check": [
+        "Can the Scout display, raise, lower, and fold the U.S. flag (Tenderfoot 7a)?",
+        "Did the Scout participate in a flag ceremony (Second Class 8a)?",
+        "Can the Scout explain what respect is due the U.S. flag (Second Class 8b)?"
+      ]
+    },
+    {
+      "id": "service",
+      "title": "Service projects",
+      "reqs": ["TF-7b", "SC-8e", "FC-9d"],
+      "teach": [
+        "Service hours grow by rank: one hour at Tenderfoot, two at Second Class, and three at First Class. Projects must be approved by your Scoutmaster, and First Class projects can't repeat earlier ones.",
+        "Choose service that meets a real need: ask the people you are helping what they need.",
+        "Connect it to the Scouting ideals: the Scout slogan and motto for Tenderfoot, the Scout Oath for Second Class, and the Scout Law for First Class.",
+        "Keep a log: what, when, how long, and who approved it."
+      ],
+      "activity": [
+        "Brainstorm service ideas as a patrol, rate them by need and effort, and plan one.",
+        "Reflection circle after service: what did you do, what difference did it make, and which Scouting ideal did it connect to?"
+      ],
+      "check": [
+        "Did the Scout complete the right number of service hours for the rank and have them approved by the Scoutmaster?",
+        "Can the Scout explain how the service relates to the required ideal (slogan and motto, Oath, or Law)?",
+        "For First Class, are the projects different from those used for Tenderfoot 7b and Second Class 8e?"
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Earning, saving, and comparing prices",
+      "reqs": ["SC-8c", "SC-8d"],
+      "teach": [
+        "Pick a goal item with your parent or guardian and decide how much money you want to earn.",
+        "Write a plan: how you will earn the money, how long it will take, and checkpoints. Changing the plan along the way is fine.",
+        "Compare the price at a minimum of three locations to find the best place to buy, then decide whether to buy as planned, save some or all, or use the money for something else.",
+        "Think about wants and needs, saving, and being a wise consumer."
+      ],
+      "activity": [
+        "Price comparison scavenger: compare one item at three stores or websites and make a quick chart.",
+        "Plan builder: each Scout fills out a simple goal, plan, and checkpoint sheet."
+      ],
+      "check": [
+        "Did the Scout agree on a goal amount with a parent or guardian, write a plan, follow it, and discuss changes and results (8c)?",
+        "Did the Scout compare the cost at three or more locations and decide how to use the money earned (8d)?"
+      ]
+    },
+    {
+      "id": "citizen",
+      "title": "Rights and obligations of a U.S. citizen",
+      "reqs": ["FC-9a"],
+      "teach": [
+        "Prepare questions before you visit: an elected official, judge, attorney, civil servant, principal, or teacher approved by your leader.",
+        "Ask about rights (such as free speech, religion, and fair trial) and obligations (such as obeying laws, serving on a jury, paying taxes, voting when old enough, and respecting others).",
+        "Write notes and share what you learned with your patrol or leader.",
+        "Think about how citizenship connects to the Scout Oath and Law."
+      ],
+      "activity": [
+        "Question workshop: each Scout writes three questions and the patrol picks the best.",
+        "Invite a local guest to a meeting or schedule a visit with a parent."
+      ],
+      "check": [
+        "Did the Scout visit and discuss constitutional rights and obligations with a person approved by their leader?",
+        "Can the Scout share what they learned?"
+      ]
+    },
+    {
+      "id": "environment",
+      "title": "Environmental issues and reducing trash",
+      "reqs": ["FC-9b", "FC-9c"],
+      "teach": [
+        "Pick a real environmental issue in your community (for example litter, water quality, habitat loss, or recycling) and learn the facts from reliable sources.",
+        "Share with your patrol or troop what you learned, and say what you or your community could do, if anything.",
+        "Track the trash you produce on an outing, then plan how to reduce, recycle, or repurpose before the next one.",
+        "Compare your results: weigh or count the trash before and after."
+      ],
+      "activity": [
+        "Trash audit: collect and sort the trash from one campout meal, then plan a reduction.",
+        "Issue brief: each Scout shares a one-minute talk about a local environmental issue."
+      ],
+      "check": [
+        "Did the Scout investigate an environmental issue, share it, and tell what could be done (9b)?",
+        "Did the Scout track trash, plan to reduce, recycle, or repurpose, carry out the plan, and compare results (9c)?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" }
+  ]
+}

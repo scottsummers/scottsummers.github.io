@@ -1,0 +1,711 @@
+{
+ "about": "Official Scouts BSA rank requirement text (Tenderfoot, Second Class, First Class) used by every deck. Text is verbatim from the Scouts BSA Requirements book with Handbook page references and footnote markers removed; footnotes are kept in \"note\". Each requirement has exactly one \"category\" (the deck it is taught in).",
+ "sources": [
+  {
+   "id": "book",
+   "title": "Scouts BSA Requirements book (PDF posted Feb 2026; primary source for the text)",
+   "url": "https://www.scouting.org/wp-content/uploads/2026/02/3321625-Scouts-BSA-Requirements.pdf"
+  },
+  {
+   "id": "tf",
+   "title": "Scouts BSA Rank Requirements, Scout through First Class (PDF posted Dec 2025; Tenderfoot cross-check)",
+   "url": "https://www.scouting.org/wp-content/uploads/2025/12/Scouts-BSA-Rank-Requirements.pdf"
+  },
+  {
+   "id": "sc",
+   "title": "Second Class Rank Requirements (PDF posted Dec 2025; cross-check)",
+   "url": "https://www.scouting.org/wp-content/uploads/2025/12/Second-Class-v2.pdf"
+  },
+  {
+   "id": "fc",
+   "title": "First Class Rank Requirements (PDF posted Dec 2025; cross-check)",
+   "url": "https://www.scouting.org/wp-content/uploads/2025/12/First-Class.pdf"
+  },
+  {
+   "id": "page",
+   "title": "Advancement and Awards (Scouting America)",
+   "url": "https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/"
+  }
+ ],
+ "ranks": [
+  {
+   "id": "TF",
+   "name": "Tenderfoot",
+   "requirements": [
+    {
+     "id": "1a",
+     "key": "TF-1a",
+     "text": "Present yourself to your leader, prepared for an overnight camping trip. Show the personal and camping gear you will use. Show the right way to pack and carry it.",
+     "category": "camping"
+    },
+    {
+     "id": "1b",
+     "key": "TF-1b",
+     "text": "Spend at least one night on a patrol or troop campout. Sleep in a tent you have helped pitch.",
+     "category": "camping"
+    },
+    {
+     "id": "1c",
+     "key": "TF-1c",
+     "text": "Explain how you demonstrated the Outdoor Code and Leave No Trace on campouts or outings.",
+     "category": "camping"
+    },
+    {
+     "id": "2a",
+     "key": "TF-2a",
+     "text": "On the campout, assist in preparing one of the meals. Tell why it is important for each patrol member to share in meal preparation and cleanup.",
+     "category": "cooking"
+    },
+    {
+     "id": "2b",
+     "key": "TF-2b",
+     "text": "While on a campout, demonstrate the appropriate method of safely cleaning items used to prepare, serve, and eat a meal.",
+     "category": "cooking"
+    },
+    {
+     "id": "2c",
+     "key": "TF-2c",
+     "text": "Explain the importance of eating together as a patrol.",
+     "category": "cooking"
+    },
+    {
+     "id": "3a",
+     "key": "TF-3a",
+     "text": "Demonstrate a practical use of the square knot.",
+     "category": "tools"
+    },
+    {
+     "id": "3b",
+     "key": "TF-3b",
+     "text": "Demonstrate a practical use of two half-hitches.",
+     "category": "tools"
+    },
+    {
+     "id": "3c",
+     "key": "TF-3c",
+     "text": "Demonstrate a practical use of the taut-line hitch.",
+     "category": "tools"
+    },
+    {
+     "id": "3d",
+     "key": "TF-3d",
+     "text": "Demonstrate proper care, sharpening, and use of the knife, saw, and ax. Describe when each should be used.",
+     "category": "tools"
+    },
+    {
+     "id": "4a",
+     "key": "TF-4a",
+     "text": "Show first aid for the following:",
+     "category": "first-aid",
+     "bullets": [
+      "Simple cuts and scrapes",
+      "Blisters on the hand and foot",
+      "Minor (thermal/heat) burns or scalds (superficial, or first-degree)",
+      "Bites or stings of insects and ticks",
+      "Venomous snakebite",
+      "Nosebleed",
+      "Frostbite and sunburn",
+      "Choking"
+     ]
+    },
+    {
+     "id": "4b",
+     "key": "TF-4b",
+     "text": "Describe common poisonous or hazardous plants; identify any that grow in your local area or campsite location. Tell how to treat for exposure to them.",
+     "category": "first-aid"
+    },
+    {
+     "id": "4c",
+     "key": "TF-4c",
+     "text": "Tell what you can do while on a campout or other outdoor activity to prevent or reduce the occurrence of injuries or exposure listed in Tenderfoot requirements 4a and 4b.",
+     "category": "first-aid"
+    },
+    {
+     "id": "4d",
+     "key": "TF-4d",
+     "text": "Assemble a personal first-aid kit to carry with you on future campouts and hikes. Tell how each item in the kit would be used.",
+     "category": "first-aid"
+    },
+    {
+     "id": "5a",
+     "key": "TF-5a",
+     "text": "Explain the importance of the buddy system as it relates to your personal safety on outings and where you live. Use the buddy system while on a troop or patrol outing.",
+     "category": "navigation"
+    },
+    {
+     "id": "5b",
+     "key": "TF-5b",
+     "text": "Describe what to do if you become lost on a hike or campout.",
+     "category": "navigation"
+    },
+    {
+     "id": "5c",
+     "key": "TF-5c",
+     "text": "Explain the rules of safe and responsible hiking, both on the highway and cross-country, during the day and at night.",
+     "category": "navigation"
+    },
+    {
+     "id": "5d",
+     "key": "TF-5d",
+     "text": "Explain why it is important to hike on trails or other durable surfaces, and give examples of durable surfaces you saw on your outing.",
+     "category": "navigation"
+    },
+    {
+     "id": "6a",
+     "key": "TF-6a",
+     "text": "Record your best in the following tests:",
+     "category": "fitness",
+     "bullets": [
+      "Pushups (Record the number done correctly in 60 seconds.)",
+      "Situps or curl-ups (Record the number done correctly in 60 seconds.)",
+      "Back-saver sit-and-reach (Record the distance stretched.)",
+      "1-mile walk/run (Record the time.)"
+     ]
+    },
+    {
+     "id": "6b",
+     "key": "TF-6b",
+     "text": "Develop and describe a plan for improvement in each of the activities listed in Tenderfoot requirement 6a. Keep track of your activity for at least 30 days.",
+     "category": "fitness"
+    },
+    {
+     "id": "6c",
+     "key": "TF-6c",
+     "text": "Show improvement (of any degree) in each activity listed in Tenderfoot requirement 6a after practicing for 30 days.",
+     "category": "fitness",
+     "bullets": [
+      "Pushups (Record the number done correctly in 60 seconds.)",
+      "Situps or curl-ups (Record the number done correctly in 60 seconds.)",
+      "Back-saver sit-and-reach (Record the distance stretched.)",
+      "1-mile walk/run (Record the time.)"
+     ]
+    },
+    {
+     "id": "7a",
+     "key": "TF-7a",
+     "text": "Demonstrate how to display, raise, lower, and fold the U.S. flag.",
+     "category": "citizenship"
+    },
+    {
+     "id": "7b",
+     "key": "TF-7b",
+     "text": "Participate in a total of one hour of service in one or more service projects approved by your Scoutmaster. Explain how your service to others relates to the Scout slogan and Scout motto.",
+     "category": "citizenship"
+    },
+    {
+     "id": "8",
+     "key": "TF-8",
+     "text": "Describe the steps in Scouting’s Teaching EDGE method. Use the Teaching EDGE method to teach another person how to tie the square knot.",
+     "category": "spirit"
+    },
+    {
+     "id": "9",
+     "key": "TF-9",
+     "text": "Demonstrate Scout spirit by living the Scout Oath and Scout Law. Tell how you have done your duty to God and how you have lived four different points of the Scout Law in your everyday life.",
+     "category": "spirit"
+    },
+    {
+     "id": "10",
+     "key": "TF-10",
+     "text": "While working toward the Tenderfoot rank, and after completing Scout rank requirement 7, participate in a Scoutmaster conference.",
+     "category": "spirit"
+    },
+    {
+     "id": "11",
+     "key": "TF-11",
+     "text": "Successfully complete your board of review for the Tenderfoot rank.",
+     "category": "spirit"
+    }
+   ]
+  },
+  {
+   "id": "SC",
+   "name": "Second Class",
+   "requirements": [
+    {
+     "id": "1a",
+     "key": "SC-1a",
+     "text": "Since joining Scouts BSA, participate in five separate troop/patrol activities, at least three of which must be held outdoors. Of the outdoor activities, at least two must include overnight camping. These activities do not include troop or patrol meetings. On campouts, spend the night in a tent that you pitch or other structure that you help erect, such as a lean-to, snow cave, or tepee.",
+     "category": "camping"
+    },
+    {
+     "id": "1b",
+     "key": "SC-1b",
+     "text": "Recite the Leave No Trace Seven Principles from memory. Explain how you follow them on all outings.",
+     "category": "camping",
+     "verify": "Wording differs slightly between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "1c",
+     "key": "SC-1c",
+     "text": "On one of these campouts, select a location for your patrol site and recommend it to your patrol leader, senior patrol leader, or troop guide. Explain what factors you should consider when choosing a patrol site and where to pitch a tent.",
+     "category": "camping"
+    },
+    {
+     "id": "2a",
+     "key": "SC-2a",
+     "text": "Explain when it is appropriate to use a fire for cooking or other purposes and when it would not be appropriate to do so.",
+     "category": "cooking"
+    },
+    {
+     "id": "2b",
+     "key": "SC-2b",
+     "text": "Use a pocketknife, and a saw or axe if needed, to prepare tinder, kindling, and fuel wood for a cooking fire.",
+     "category": "cooking"
+    },
+    {
+     "id": "2c",
+     "key": "SC-2c",
+     "text": "Using a minimum-impact method, and at an approved outdoor location and time, use the tinder, kindling, and fuel wood from Second Class requirement 2b to demonstrate how to build a fire. Unless prohibited by local fire restrictions, light the fire. After allowing the flames to burn safely for at least two minutes, safely extinguish the flames with minimal impact to the fire site. Properly dispose of the ashes and any charred remains.",
+     "category": "cooking",
+     "verify": "Wording differs slightly between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "2d",
+     "key": "SC-2d",
+     "text": "Explain when it is appropriate to use a lightweight stove and when it is appropriate to use a propane stove. Set up a lightweight stove or propane stove. Light the stove, unless prohibited by local fire restrictions. Describe the safety procedures for using these types of stoves.",
+     "category": "cooking"
+    },
+    {
+     "id": "2e",
+     "key": "SC-2e",
+     "text": "On one campout, plan and cook one hot breakfast or lunch, selecting foods from MyPlate or the current USDA nutritional model. Explain the importance of good nutrition. Demonstrate how to transport, store, and prepare the foods you selected.",
+     "category": "cooking"
+    },
+    {
+     "id": "2f",
+     "key": "SC-2f",
+     "text": "Demonstrate tying the sheet bend knot. Describe a situation in which you would use this knot.",
+     "category": "tools"
+    },
+    {
+     "id": "2g",
+     "key": "SC-2g",
+     "text": "Demonstrate tying the bowline knot. Describe a situation in which you would use this knot.",
+     "category": "tools"
+    },
+    {
+     "id": "3a",
+     "key": "SC-3a",
+     "text": "Demonstrate how a compass works and how to orient a map. Use a map to point out and tell the meaning of five map symbols.",
+     "category": "navigation"
+    },
+    {
+     "id": "3b",
+     "key": "SC-3b",
+     "text": "Using a compass and map together, take a 5-mile hike (or 10 miles by bike) approved by your adult leader and your parent or guardian.",
+     "category": "navigation",
+     "note": "If you use a wheelchair or crutches, or if it is difficult for you to get around, you may substitute “trip” for “hike” in requirement 3(b) and 3(c)."
+    },
+    {
+     "id": "3c",
+     "key": "SC-3c",
+     "text": "Describe some hazards or injuries that you might encounter on your hike and what you can do to help prevent them.",
+     "category": "navigation",
+     "note": "If you use a wheelchair or crutches, or if it is difficult for you to get around, you may substitute “trip” for “hike” in requirement 3(b) and 3(c)."
+    },
+    {
+     "id": "3d",
+     "key": "SC-3d",
+     "text": "Demonstrate how to find directions during the day and at night without using a compass or an electronic device.",
+     "category": "navigation"
+    },
+    {
+     "id": "4",
+     "key": "SC-4",
+     "text": "Identify or show evidence of at least 10 kinds of wild animals (such as birds, mammals, reptiles, fish, or mollusks) found in your local area or camping location. You may show evidence by tracks, signs, or photographs you have taken.",
+     "category": "nature"
+    },
+    {
+     "id": "5a",
+     "key": "SC-5a",
+     "text": "Tell what precautions must be taken for a safe swim.",
+     "category": "aquatics"
+    },
+    {
+     "id": "5b",
+     "key": "SC-5b",
+     "text": "Demonstrate your ability to pass the Scouting America beginner test: Jump feetfirst into water over your head in depth, level off and swim 25 feet on the surface, stop, turn sharply, resume swimming, then return to your starting place.",
+     "category": "aquatics",
+     "note": "Under certain exceptional conditions, where the climate keeps the outdoor water temperature below safe levels year-round, or where there are no suitably safe and accessible places (outdoors or indoors) within a reasonable traveling distance to swim at any time during the year, the council Scout executive and advancement committee may, on an individual Scout basis, authorize an alternative for requirement 5(b). The local council may establish appropriate procedures for submitting and processing these types of requests. All the other requirements, none of which necessitate entry in the water or entry in a watercraft on the water, must be completed as written.",
+     "verify": "Wording differs in its footnote between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "5c",
+     "key": "SC-5c",
+     "text": "Demonstrate water rescue methods by reaching with your arm or leg, by reaching with a suitable object, and by throwing lines and objects.",
+     "category": "aquatics",
+     "note": "Under certain exceptional conditions, where the climate keeps the outdoor water temperature below safe levels year-round, or where there are no suitably safe and accessible places (outdoors or indoors) within a reasonable traveling distance to swim at any time during the year, the council Scout executive and advancement committee may, on an individual Scout basis, authorize an alternative for requirement 5(b). The local council may establish appropriate procedures for submitting and processing these types of requests. All the other requirements, none of which necessitate entry in the water or entry in a watercraft on the water, must be completed as written.",
+     "verify": "Wording differs in its footnote between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "5d",
+     "key": "SC-5d",
+     "text": "Explain why swimming rescues should not be attempted when a reaching or throwing rescue is possible. Explain why and how a rescue swimmer should avoid contact with the victim.",
+     "category": "aquatics"
+    },
+    {
+     "id": "6a",
+     "key": "SC-6a",
+     "text": "Demonstrate first aid for the following:",
+     "category": "first-aid",
+     "bullets": [
+      "Object in the eye",
+      "Bite of a warm-blooded animal",
+      "Puncture wounds from a splinter, nail, and fishhook",
+      "Serious burns (partial thickness, or second-degree)",
+      "Heat exhaustion",
+      "Shock",
+      "Heatstroke, dehydration, hypothermia, and hyperventilation"
+     ]
+    },
+    {
+     "id": "6b",
+     "key": "SC-6b",
+     "text": "Show what to do for “hurry” cases of stopped breathing, stroke, severe bleeding, and ingested poisoning.",
+     "category": "first-aid"
+    },
+    {
+     "id": "6c",
+     "key": "SC-6c",
+     "text": "Tell what you can do while on a campout or hike to prevent or reduce the occurrence of the injuries listed in Second Class requirements 6a and 6b.",
+     "category": "first-aid"
+    },
+    {
+     "id": "6d",
+     "key": "SC-6d",
+     "text": "Explain what to do in case of accidents that require emergency response in the home and backcountry. Explain what constitutes an emergency and what information you will need to provide to a responder.",
+     "category": "first-aid"
+    },
+    {
+     "id": "6e",
+     "key": "SC-6e",
+     "text": "Tell how you should respond if you come upon the scene of a vehicular accident.",
+     "category": "first-aid"
+    },
+    {
+     "id": "7a",
+     "key": "SC-7a",
+     "text": "After completing Tenderfoot requirement 6c, be physically active at least 30 minutes each day for five days a week for four weeks. Keep track of your activities.",
+     "category": "fitness"
+    },
+    {
+     "id": "7b",
+     "key": "SC-7b",
+     "text": "Share your challenges and successes in completing Second Class requirement 7a. Set a goal for continuing to include physical activity as part of your daily life and develop a plan for doing so.",
+     "category": "fitness"
+    },
+    {
+     "id": "7c",
+     "key": "SC-7c",
+     "text": "Participate in a school, community, or troop program on the dangers of using drugs, alcohol, and tobacco and other practices that could be harmful to your health. Discuss your participation in the program with your family, and explain the dangers of substance addictions. Report to your Scoutmaster or other adult leader in your troop about which parts of the Scout Oath and Scout Law relate to what you learned.",
+     "category": "fitness"
+    },
+    {
+     "id": "8a",
+     "key": "SC-8a",
+     "text": "Participate in a flag ceremony for your school, religious institution, chartered organization, community, or Scouting activity.",
+     "category": "citizenship"
+    },
+    {
+     "id": "8b",
+     "key": "SC-8b",
+     "text": "Explain what respect is due the flag of the United States.",
+     "category": "citizenship"
+    },
+    {
+     "id": "8c",
+     "key": "SC-8c",
+     "text": "With your parent or guardian, decide on an amount of money that you would like to earn, based on the cost of a specific item you would like to purchase. Develop a written plan to earn the amount agreed upon and follow that plan; it is acceptable to make changes to your plan along the way. Discuss any changes made to your original plan and whether you met your goal.",
+     "category": "citizenship",
+     "verify": "Wording differs slightly between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "8d",
+     "key": "SC-8d",
+     "text": "At a minimum of three locations, compare the cost of the item for which you are saving to determine the best place to purchase it. After completing Second Class requirement 8c, decide if you will use the amount that you earned as originally intended, save all or part of it, or use it for another purpose.",
+     "category": "citizenship"
+    },
+    {
+     "id": "8e",
+     "key": "SC-8e",
+     "text": "Participate in two hours of service through one or more service projects approved by your Scoutmaster. Tell how your service to others relates to the Scout Oath.",
+     "category": "citizenship"
+    },
+    {
+     "id": "9a",
+     "key": "SC-9a",
+     "text": "Explain the three R’s of personal safety and protection.",
+     "category": "first-aid"
+    },
+    {
+     "id": "9b",
+     "key": "SC-9b",
+     "text": "Describe bullying; tell what the appropriate response is to someone who is bullying you or another person.",
+     "category": "first-aid"
+    },
+    {
+     "id": "10",
+     "key": "SC-10",
+     "text": "Demonstrate Scout spirit by living the Scout Oath and Scout Law. Tell how you have done your duty to God and how you have lived four different points of the Scout Law (not to include those used for Tenderfoot requirement 9) in your everyday life.",
+     "category": "spirit"
+    },
+    {
+     "id": "11",
+     "key": "SC-11",
+     "text": "While working toward the Second Class rank, and after completing Tenderfoot requirement 10, participate in a Scoutmaster conference.",
+     "category": "spirit"
+    },
+    {
+     "id": "12",
+     "key": "SC-12",
+     "text": "Successfully complete your board of review for the Second Class rank.",
+     "category": "spirit"
+    }
+   ]
+  },
+  {
+   "id": "FC",
+   "name": "First Class",
+   "requirements": [
+    {
+     "id": "1a",
+     "key": "FC-1a",
+     "text": "Since joining Scouts BSA, participate in 10 separate troop/patrol activities, at least six of which must be held outdoors. Of the outdoor activities, at least three must include overnight camping. These activities do not include troop or patrol meetings. On campouts, spend the night in a tent that you pitch or other structure that you help erect, such as a lean-to, snow cave, or tepee.",
+     "category": "camping"
+    },
+    {
+     "id": "1b",
+     "key": "FC-1b",
+     "text": "Explain the potential impacts of camping, both on the environment and on other outdoor users. Explain why the Outdoor Code and Leave No Trace Seven Principles are important for protecting the outdoors.",
+     "category": "camping",
+     "verify": "Wording differs slightly between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "2a",
+     "key": "FC-2a",
+     "text": "Help plan a menu for one of the above campouts that includes at least one breakfast, one lunch, and one dinner, and that requires cooking at least two of the meals. Tell how the menu includes the foods from MyPlate or the current USDA nutritional model and how it meets nutritional needs for the planned activity or campout.",
+     "category": "cooking"
+    },
+    {
+     "id": "2b",
+     "key": "FC-2b",
+     "text": "Using the menu planned in First Class requirement 2a, make a list showing a budget and the food amounts needed to feed three or more youth. Secure the ingredients.",
+     "category": "cooking"
+    },
+    {
+     "id": "2c",
+     "key": "FC-2c",
+     "text": "Show which pans, utensils, and other gear will be needed to cook and serve these meals.",
+     "category": "cooking"
+    },
+    {
+     "id": "2d",
+     "key": "FC-2d",
+     "text": "Demonstrate the procedures to follow in the safe handling and storage of fresh meats, dairy products, eggs, vegetables, and other perishable food products. Show how to properly dispose of camp garbage, cans, plastic containers, waste water, and other rubbish.",
+     "category": "cooking"
+    },
+    {
+     "id": "2e",
+     "key": "FC-2e",
+     "text": "On one campout, serve as cook. Supervise your assistant(s) in using a stove or building a cooking fire. Prepare the breakfast, lunch, and dinner planned in First Class requirement 2a. Supervise the cleanup.",
+     "category": "cooking"
+    },
+    {
+     "id": "3a",
+     "key": "FC-3a",
+     "text": "Discuss when you should and should not use lashings.",
+     "category": "tools"
+    },
+    {
+     "id": "3b",
+     "key": "FC-3b",
+     "text": "Demonstrate tying the timber hitch and clove hitch.",
+     "category": "tools"
+    },
+    {
+     "id": "3c",
+     "key": "FC-3c",
+     "text": "Demonstrate tying the square, shear, and diagonal lashings by joining two or more poles or staves together.",
+     "category": "tools"
+    },
+    {
+     "id": "3d",
+     "key": "FC-3d",
+     "text": "Use lashings to make a useful camp gadget or structure.",
+     "category": "tools"
+    },
+    {
+     "id": "4a",
+     "key": "FC-4a",
+     "text": "Using a map and compass, complete an orienteering course that covers at least one mile and requires measuring the height and/or width of designated items (tree, tower, canyon, ditch, etc.).",
+     "category": "navigation"
+    },
+    {
+     "id": "4b",
+     "key": "FC-4b",
+     "text": "Demonstrate how to use a handheld GPS unit, GPS app on a smartphone, or other electronic navigation system while on a campout or hike. Use GPS to find your current location, a destination of your choice, and the route you will take to get there. Follow that route to arrive at your destination.",
+     "category": "navigation",
+     "verify": "Wording differs slightly between the Scouts BSA Requirements book (posted on scouting.org in Feb 2026, used here) and the scouting.org rank-requirements PDF posted Dec 2025."
+    },
+    {
+     "id": "5a",
+     "key": "FC-5a",
+     "text": "Identify or show evidence of at least 10 kinds of native plants found in your local area or campsite location. You may show evidence by identifying fallen leaves or fallen fruit that you find in the field, or as part of a collection you have made, or by photographs you have taken.",
+     "category": "nature"
+    },
+    {
+     "id": "5b",
+     "key": "FC-5b",
+     "text": "Identify two ways to obtain a weather forecast for an upcoming activity. Explain why weather forecasts are important when planning for an event.",
+     "category": "nature"
+    },
+    {
+     "id": "5c",
+     "key": "FC-5c",
+     "text": "Describe at least three natural indicators of impending hazardous weather, the potential dangerous events that might result from such weather conditions, and the appropriate actions to take.",
+     "category": "nature"
+    },
+    {
+     "id": "5d",
+     "key": "FC-5d",
+     "text": "Describe extreme weather conditions you might encounter in the outdoors in your local geographic area. Discuss how you would determine ahead of time the potential risk of these types of weather dangers, alternative planning considerations to avoid such risks, and how you would prepare for and respond to those weather conditions.",
+     "category": "nature"
+    },
+    {
+     "id": "6a",
+     "key": "FC-6a",
+     "text": "Successfully complete the Scouting America swimmer test.",
+     "category": "aquatics",
+     "note": "See the Swimming merit badge requirements for details about the Scouting America swimmer test. Under certain exceptional conditions, where the climate keeps the outdoor water temperature below safe levels year-round, or where there are no suitably safe and accessible places (outdoors or indoors) within a reasonable traveling distance to swim at any time during the year, the council Scout executive and advancement committee may, on an individual Scout basis, authorize an alternative for requirements 6a and 6e. The local council may establish appropriate procedures for submitting and processing these types of requests. All the other requirements, none of which necessitate entry in the water or entry in a watercraft on the water, must be completed as written."
+    },
+    {
+     "id": "6b",
+     "key": "FC-6b",
+     "text": "Tell what precautions must be taken for a safe trip afloat.",
+     "category": "aquatics"
+    },
+    {
+     "id": "6c",
+     "key": "FC-6c",
+     "text": "Identify the basic parts of a canoe, kayak, or other boat. Identify the parts of a paddle or an oar.",
+     "category": "aquatics"
+    },
+    {
+     "id": "6d",
+     "key": "FC-6d",
+     "text": "Describe proper body positioning in a watercraft, depending on the type and size of the vessel. Explain the importance of proper body position in the boat.",
+     "category": "aquatics"
+    },
+    {
+     "id": "6e",
+     "key": "FC-6e",
+     "text": "With a helper and a practice victim, show a line rescue both as tender and as rescuer. (The practice victim should be approximately 30 feet from shore in deep water.)",
+     "category": "aquatics",
+     "note": "See the Swimming merit badge requirements for details about the Scouting America swimmer test. Under certain exceptional conditions, where the climate keeps the outdoor water temperature below safe levels year-round, or where there are no suitably safe and accessible places (outdoors or indoors) within a reasonable traveling distance to swim at any time during the year, the council Scout executive and advancement committee may, on an individual Scout basis, authorize an alternative for requirements 6a and 6e. The local council may establish appropriate procedures for submitting and processing these types of requests. All the other requirements, none of which necessitate entry in the water or entry in a watercraft on the water, must be completed as written."
+    },
+    {
+     "id": "7a",
+     "key": "FC-7a",
+     "text": "Demonstrate bandages for a sprained ankle and for injuries on the head, the upper arm, and the collarbone.",
+     "category": "first-aid"
+    },
+    {
+     "id": "7b",
+     "key": "FC-7b",
+     "text": "By yourself and with a partner, show how to:",
+     "category": "first-aid",
+     "bullets": [
+      "Transport a person from a smoke-filled room.",
+      "Transport for at least 25 yards a person with a sprained ankle."
+     ]
+    },
+    {
+     "id": "7c",
+     "key": "FC-7c",
+     "text": "Tell the five most common signals of a heart attack. Explain the steps (procedures) in cardiopulmonary resuscitation (CPR).",
+     "category": "first-aid"
+    },
+    {
+     "id": "7d",
+     "key": "FC-7d",
+     "text": "Tell what utility services exist in your home or meeting place. Describe potential hazards associated with these utilities and tell how to respond in emergency situations.",
+     "category": "first-aid"
+    },
+    {
+     "id": "7e",
+     "key": "FC-7e",
+     "text": "Develop an emergency action plan for your home that includes what to do in case of fire, storm, power outage, and water outage.",
+     "category": "first-aid"
+    },
+    {
+     "id": "7f",
+     "key": "FC-7f",
+     "text": "Explain how to obtain potable water in an emergency.",
+     "category": "first-aid"
+    },
+    {
+     "id": "8a",
+     "key": "FC-8a",
+     "text": "After completing Second Class requirement 7a, be physically active at least 30 minutes each day for five days a week for four weeks. Keep track of your activities.",
+     "category": "fitness"
+    },
+    {
+     "id": "8b",
+     "key": "FC-8b",
+     "text": "Share your challenges and successes in completing First Class requirement 8a. Set a goal for continuing to include physical activity as part of your daily life.",
+     "category": "fitness"
+    },
+    {
+     "id": "9a",
+     "key": "FC-9a",
+     "text": "Visit and discuss with a selected individual approved by your leader (for example, an elected official, judge, attorney, civil servant, principal, or teacher) the constitutional rights and obligations of a U.S. citizen.",
+     "category": "citizenship"
+    },
+    {
+     "id": "9b",
+     "key": "FC-9b",
+     "text": "Investigate an environmental issue affecting your community. Share what you learned about that issue with your patrol or troop. Tell what, if anything, could be done by you or your community to address the concern.",
+     "category": "citizenship"
+    },
+    {
+     "id": "9c",
+     "key": "FC-9c",
+     "text": "On a Scouting or family outing, take note of the trash and garbage you produce. Before your next similar outing, decide how you can reduce, recycle, or repurpose what you take on that outing, and then put those plans into action. Compare your results.",
+     "category": "citizenship"
+    },
+    {
+     "id": "9d",
+     "key": "FC-9d",
+     "text": "Participate in three hours of service through one or more service projects approved by your Scoutmaster. The project(s) must not be the same service project(s) used for Tenderfoot requirement 7b and Second Class requirement 8e. Explain how your service to others relates to the Scout Law.",
+     "category": "citizenship"
+    },
+    {
+     "id": "10",
+     "key": "FC-10",
+     "text": "Tell someone who is eligible to join Scouts BSA, or an inactive Scout, about your Scouting activities. Invite this person to an outing, activity, service project, or meeting. Provide information on how to join, or encourage the inactive Scout to become active. Share your efforts with your Scoutmaster or other adult leader.",
+     "category": "spirit"
+    },
+    {
+     "id": "11",
+     "key": "FC-11",
+     "text": "Demonstrate Scout spirit by living the Scout Oath and Scout Law. Tell how you have done your duty to God and how you have lived four different points of the Scout Law (different from those points used for previous ranks) in your everyday life.",
+     "category": "spirit"
+    },
+    {
+     "id": "12",
+     "key": "FC-12",
+     "text": "While working toward the First Class rank, and after completing Second Class requirement 11, participate in a Scoutmaster conference.",
+     "category": "spirit"
+    },
+    {
+     "id": "13",
+     "key": "FC-13",
+     "text": "Successfully complete your board of review for the First Class rank.",
+     "category": "spirit"
+    }
+   ]
+  }
+ ],
+ "rankNotes": "The requirements for Scout, Tenderfoot, Second Class, and First Class ranks may be worked on simultaneously; however, these ranks must be earned in sequence. Alternative requirements are available for Scouts with physical or mental disabilities if they meet the criteria listed in the Scouts BSA Requirements book."
+}

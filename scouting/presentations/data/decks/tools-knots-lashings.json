@@ -1,0 +1,109 @@
+{
+  "slug": "tools-knots-lashings",
+  "category": "tools",
+  "title": "Tools, Knots & Lashings",
+  "tagline": "Knots, hitches, lashings, and safe use of the knife, saw, and ax.",
+  "lessons": [
+    {
+      "id": "basic-knots",
+      "title": "Square knot, two half-hitches, and taut-line hitch",
+      "reqs": ["TF-3a", "TF-3b", "TF-3c"],
+      "teach": [
+        "Square knot: joins two ropes of the same size, or ties a bandage or bundle. Right over left, then left over right.",
+        "Two half-hitches: ties a rope to a post, ring, or tree. Take a turn around the object and make two hitches in the same direction around the standing line.",
+        "Taut-line hitch: an adjustable loop for tent guylines. Slide it to tighten and loosen; it holds under load.",
+        "Practical use means using the knot for a real job, not just tying it on a table."
+      ],
+      "activity": [
+        "Practical-use stations: tie a bundle with a square knot, hang a bag with two half-hitches, and set up a tent line with a taut-line hitch.",
+        "Blindfold relay: partners coach each other through one knot without looking."
+      ],
+      "check": [
+        "Does the Scout tie each knot correctly, and does it hold?",
+        "Does the Scout show a practical use for each knot (3a, 3b, 3c)?"
+      ]
+    },
+    {
+      "id": "knife-saw-ax",
+      "title": "Care, sharpening, and use of the knife, saw, and ax",
+      "reqs": ["TF-3d"],
+      "teach": [
+        "Clear your blade circle: make sure no one is within reach of your swing. Keep blades closed or sheathed when not in use.",
+        "Pass tools safely: handle first, and say what you are doing. Never throw a tool or leave one lying open.",
+        "Use the right tool: a pocketknife for whittling and fine work, a saw for cutting limbs and logs, and an ax for splitting and chopping when allowed.",
+        "Sharp tools are safer than dull ones. Learn the care and sharpening method for each tool from a trained person, and store tools clean, dry, and covered."
+      ],
+      "safety": "Follow the Guide to Safe Scouting and your unit's rules for knives, saws, and axes. Keep supervision close when Scouts are learning, and wear appropriate protection.",
+      "activity": [
+        "Use a tool-care station run by a leader: wipe, inspect, and sharpen a dull tool under supervision, then store it correctly.",
+        "Right tool, right job: match task cards (trim a branch, carve a tent stake, split kindling) to the right tool."
+      ],
+      "check": [
+        "Does the Scout demonstrate proper care, sharpening, and use of the knife, saw, and ax?",
+        "Can the Scout describe when each tool should be used?"
+      ]
+    },
+    {
+      "id": "bends",
+      "title": "Sheet bend and bowline",
+      "reqs": ["SC-2f", "SC-2g"],
+      "teach": [
+        "Sheet bend: joins two ropes, even different sizes. Make a bight in the thicker rope, pass the other rope up through it, around both strands, and tuck it under its own standing part.",
+        "Bowline: makes a fixed loop that will not slip or jam. It is a favorite rescue and anchor knot. The rabbit comes out of the hole, goes around the tree, and goes back down the hole.",
+        "Know a situation for each: sheet bend to extend a line, bowline to make a loop for a rescue or to secure a line.",
+        "Check your knot: it should be neat and dressed, with enough tail."
+      ],
+      "activity": [
+        "Rope challenge: connect two different-sized ropes with a sheet bend and pull test with a leader.",
+        "Bowline around a post: each Scout ties one one-handed or around their own waist for the \"rescue loop\" practice."
+      ],
+      "check": [
+        "Does the Scout correctly tie the sheet bend and the bowline?",
+        "Can the Scout describe a situation in which each knot would be used?"
+      ]
+    },
+    {
+      "id": "hitches",
+      "title": "Timber hitch and clove hitch",
+      "reqs": ["FC-3b"],
+      "teach": [
+        "Clove hitch: starts and finishes lashings and attaches a line to a pole or post. It can slip if the load is not steady, so back it up when it matters.",
+        "Timber hitch: drags or lifts a log or pole. It tightens under load and loosens when the load is off.",
+        "Practice with two loops over a pole for the clove hitch, and wrap around a log for the timber hitch.",
+        "Say where each is used before you tie it."
+      ],
+      "activity": [
+        "Pole hitch stations: tie clove hitches to start a lashing and timber hitches to drag a small log.",
+        "Speed and neatness contest: partners time each other, then check the knots."
+      ],
+      "check": [
+        "Does the Scout correctly tie both the timber hitch and the clove hitch?",
+        "Does each one hold when loaded?"
+      ]
+    },
+    {
+      "id": "lashings",
+      "title": "Lashings and camp gadgets",
+      "reqs": ["FC-3a", "FC-3c", "FC-3d"],
+      "teach": [
+        "Use lashings when you need to join poles without nails or when the structure is temporary. Don't use lashings when a structure would carry people and fail dangerously, or when you can't check it with a leader.",
+        "Square lashing joins two poles crossing at right angles, shear lashing joins two poles side by side to make a leg or spar, and diagonal lashing binds poles that spring apart or cross at an angle.",
+        "Start and finish with a clove hitch, make tight wraps, then frapping turns between the poles to tighten everything.",
+        "Plan a camp gadget (tripod, camp table, flagpole, pot rack) on paper before you build, and list poles, rope, and who does what."
+      ],
+      "safety": "Test gadgets gently before anyone relies on them, and never climb or sit on a lashed structure unless a leader has checked it. Follow the Guide to Safe Scouting for pioneering projects.",
+      "activity": [
+        "Small tripod build: each patrol lashes one with shear lashing and tests it with a light load.",
+        "Gadget design challenge: patrols pick a camp gadget, draw a plan, build it, and present it to another patrol."
+      ],
+      "check": [
+        "Can the Scout discuss when lashings should and should not be used (3a)?",
+        "Does the Scout tie the square, shear, and diagonal lashings when joining two or more poles or staves (3c)?",
+        "Did the Scout use lashings to make a useful camp gadget or structure (3d)?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" }
+  ]
+}

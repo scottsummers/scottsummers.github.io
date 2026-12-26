@@ -1,0 +1,92 @@
+{
+  "slug": "camping-outdoor-ethics",
+  "category": "camping",
+  "title": "Camping & Outdoor Ethics",
+  "tagline": "Packing, camping nights, campsites, and caring for the outdoors.",
+  "lessons": [
+    {
+      "id": "pack",
+      "title": "Packing and presenting your gear",
+      "reqs": ["TF-1a"],
+      "teach": [
+        "Build your pack from a list: shelter, sleeping, clothing, food and water, health and safety, and tools. Check the list against the weather forecast.",
+        "Heavy items go close to your back and in the middle of the pack; things you need fast (rain jacket, water, snacks) go on top or in outside pockets.",
+        "Pack clothes by layers, and keep your sleeping bag and spare clothes in waterproof bags.",
+        "Present yourself ready: gear laid out, pack closed, and you can say what each item is for."
+      ],
+      "activity": [
+        "Gear relay: each Scout gets a list and a pile of gear (some of it wrong for the trip). Sort, pack, and explain one item to a leader.",
+        "Pack check: partners swap packs and look for missing items, heavy items packed wrong, and things that should be in a waterproof bag."
+      ],
+      "check": [
+        "Can the Scout show and explain the personal and camping gear for an overnight trip?",
+        "Can the Scout show how to pack it so it carries well and stays dry?",
+        "Does the leader see a pack that is ready to go, not just a pile of gear?"
+      ]
+    },
+    {
+      "id": "nights",
+      "title": "Nights on patrol and troop campouts",
+      "reqs": ["TF-1b", "SC-1a", "FC-1a"],
+      "teach": [
+        "These three requirements build on each other: one night, then five activities with two overnight camps, then ten activities with three overnight camps. Meetings do not count.",
+        "Pitch your tent as a team: choose flat, well-drained ground, clear sharp objects, stake it down, and keep food out of it.",
+        "Other shelters count too: a lean-to, snow cave, or tepee you help build.",
+        "Keep your own record of activities, dates, and what you did, so signing off is easy later."
+      ],
+      "activity": [
+        "Tent-pitching race on the lawn: teams pitch, inspect, and take down, then talk about what made the tent solid.",
+        "Make a simple activity log (date, activity, indoors or outdoors, overnight or not) and fill in a few sample lines together."
+      ],
+      "check": [
+        "Does the Scout's record show the right number of activities for the rank?",
+        "Does it show the right number of outdoor activities and overnight camps, with meetings left out?",
+        "Did the Scout help pitch or build the shelter slept in?"
+      ]
+    },
+    {
+      "id": "site",
+      "title": "Choosing a patrol site and where to pitch a tent",
+      "reqs": ["SC-1c"],
+      "teach": [
+        "Look up: avoid dead branches overhead (\"widowmakers\"). Look down: pick durable, well-drained, level ground.",
+        "Stay away from water flow paths, anthills, and animal trails; think about wind, shade, and morning sun.",
+        "Arrange the site as a patrol: cooking area away from sleeping area, a clear path between them, and a spot to store packs and food.",
+        "Use land that is already used or durable, and follow the site rules for where you are camping."
+      ],
+      "activity": [
+        "Site walk: take a patrol around a camp area, have each Scout recommend a spot and give two reasons, and compare answers.",
+        "Draw a site map showing tents, kitchen, fire area, water, trash, and latrine, then explain why each is where it is."
+      ],
+      "check": [
+        "Did the Scout recommend a site to the patrol leader, senior patrol leader, or troop guide?",
+        "Can the Scout explain the factors for choosing a patrol site and where to pitch a tent?"
+      ]
+    },
+    {
+      "id": "lnt",
+      "title": "Outdoor Code and Leave No Trace",
+      "reqs": ["TF-1c", "SC-1b", "FC-1b"],
+      "teach": [
+        "Leave No Trace is awareness and an attitude, not just a list of rules. Learn the Seven Principles: Plan Ahead and Prepare; Travel and Camp on Durable Surfaces; Dispose of Waste Properly; Leave What You Find; Minimize Campfire Impacts; Respect Wildlife; Be Considerate of Other Visitors.",
+        "The Outdoor Code is a pledge about how Scouts treat the outdoors. Know it by heart and know how it differs from the Seven Principles.",
+        "Tenderfoot: explain how you showed these on campouts. Second Class: recite the principles and explain how you follow them. First Class: explain impacts of camping on the environment and on other users, and why the Outdoor Code and LNT matter.",
+        "Think about people, too: noise, light, and shared spaces affect other visitors."
+      ],
+      "activity": [
+        "Campsite scavenger hunt: leave a safe staged \"messy site\" and have patrols spot every LNT problem, then match each to a principle.",
+        "Principle charades: act out one of the seven, and the others guess which one it is.",
+        "Before and after photos or sketches of a campsite show the impact of a night out."
+      ],
+      "check": [
+        "Can the Scout name the Seven Principles from memory (Second Class)?",
+        "Can the Scout give real examples from a campout, not just recite a list (Tenderfoot, Second Class)?",
+        "Can the Scout explain impacts on the environment and on other users, and why the Outdoor Code and LNT matter (First Class)?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Leave No Trace (Scouting America)", "url": "https://www.scouting.org/outdoor-programs/leave-no-trace/" },
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" }
+  ]
+}

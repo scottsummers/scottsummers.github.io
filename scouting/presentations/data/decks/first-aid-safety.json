@@ -1,0 +1,248 @@
+{
+  "slug": "first-aid-safety",
+  "category": "first-aid",
+  "title": "First Aid, Safety & Emergency Preparedness",
+  "tagline": "First aid, emergencies, personal safety awareness, and being ready at home and on the trail.",
+  "safetyNote": "This deck is a teaching aid, not first aid training. First aid skills should be taught and practiced with a trained instructor (for example a first aid and CPR course) and checked against current guidance. In a real emergency, call 911 and get help.",
+  "lessons": [
+    {
+      "id": "minor",
+      "title": "First aid for common injuries",
+      "reqs": ["TF-4a"],
+      "teach": [
+        "General approach for every case: make the scene safe, stay calm, check the person, get help when needed, and treat what you can.",
+        "Cuts and scrapes: clean, protect, and cover. Blisters: reduce friction, protect, and avoid popping unless a trained person advises it.",
+        "Minor burns or scalds: cool with cool running water, then cover loosely. Bites and stings: watch for allergic reactions; for ticks, know the safe removal method.",
+        "Nosebleed, frostbite, sunburn, venomous snakebite, and choking each have a clear set of steps; learn them from a qualified instructor and practice with a partner."
+      ],
+      "safety": "Use gloves or a barrier when you can, and ask the injured person's permission before you help. Choking and snakebite are emergencies: get help right away.",
+      "activity": [
+        "Station rotation: patrols visit one station per injury, with a trained leader or instructor, and practice on a partner using props.",
+        "Scenario cards: each Scout draws a card, tells what they see, and shows the first aid steps."
+      ],
+      "check": [
+        "Does the Scout show first aid for every item listed in the requirement: cuts and scrapes, blisters, minor burns or scalds, bites or stings, venomous snakebite, nosebleed, frostbite and sunburn, and choking?",
+        "Does the Scout stay calm and explain each step as they go?"
+      ]
+    },
+    {
+      "id": "plants",
+      "title": "Poisonous and hazardous plants",
+      "reqs": ["TF-4b"],
+      "teach": [
+        "Learn the plants that cause problems in your region (for example plants that cause skin rashes or are poisonous to eat). Use a local field guide or a local expert to identify them.",
+        "\"Leaves of three, let it be\" is a start, but not a complete rule. Look at the whole plant and the habitat.",
+        "If you touch one: wash the skin with soap and cool water as soon as you can, wash clothes and gear, and avoid scratching.",
+        "Seek medical help for severe reactions, for reactions on the face, or if swelling or breathing problems start."
+      ],
+      "activity": [
+        "Photo ID game: show photos of local plants and have teams sort the hazardous ones from the harmless look-alikes.",
+        "Trail walk: look for hazardous plants near the camp or trail (without touching) and mark them on a sketch map."
+      ],
+      "check": [
+        "Can the Scout describe common poisonous or hazardous plants?",
+        "Can the Scout identify any that grow in the local area or campsite location?",
+        "Can the Scout tell how to treat for exposure to them?"
+      ]
+    },
+    {
+      "id": "prevent",
+      "title": "Preventing injuries and illness outdoors",
+      "reqs": ["TF-4c", "SC-6c"],
+      "teach": [
+        "Prevention is the best first aid. Match clothing and gear to the weather and activity, and plan ahead with a leader.",
+        "Footwear: break in boots, wear dry socks, and fix hot spots early. Sun: use hats, sunscreen, and shade. Bugs: use repellent and do tick checks.",
+        "Water and food: drink often, eat on schedule, and keep your pace within what the weakest member of the patrol can handle.",
+        "Know the plants, animals, and terrain; use the buddy system; and tell someone your plan."
+      ],
+      "activity": [
+        "Risk walk: look at a camp or hike plan and list each injury or exposure that could happen, then add a prevention step to each.",
+        "Pack-for-the-weather exercise: given a forecast, choose clothing and gear and justify the choices."
+      ],
+      "check": [
+        "Can the Scout say what to do on a campout or outdoor activity to prevent or reduce the injuries and exposures listed in Tenderfoot 4a and 4b?",
+        "Can the Scout do the same for the injuries listed in Second Class 6a and 6b?"
+      ]
+    },
+    {
+      "id": "kit",
+      "title": "Your personal first-aid kit",
+      "reqs": ["TF-4d"],
+      "teach": [
+        "Build a small kit you actually carry: bandages and gauze, tape, antiseptic wipes, gloves, tweezers, scissors, and a small notes card.",
+        "Carry any personal medication your parent or doctor has approved, and let your leader know about it.",
+        "Pack the kit so it stays clean and dry, and check it before each outing.",
+        "For each item, know what it is for and when to use it."
+      ],
+      "activity": [
+        "Kit lab: each Scout builds a kit and explains each item to a partner, who asks \"What would you use that for?\"",
+        "Kit inspection game: spot missing or expired items in a sample kit."
+      ],
+      "check": [
+        "Did the Scout assemble a personal first-aid kit for future campouts and hikes?",
+        "Can the Scout tell how each item in the kit would be used?"
+      ]
+    },
+    {
+      "id": "serious",
+      "title": "First aid for more serious injuries and heat or cold illness",
+      "reqs": ["SC-6a"],
+      "teach": [
+        "Object in the eye, bite of a warm-blooded animal, puncture wounds (splinter, nail, fishhook), and serious (partial-thickness) burns each need specific steps.",
+        "Heat exhaustion, heatstroke, dehydration, hypothermia, and hyperventilation can build quickly. Learn the early signs and how to respond.",
+        "Shock can follow many injuries: keep the person lying down, warm, and calm, and get help.",
+        "Know when to stop treating and call for emergency help."
+      ],
+      "safety": "Many of these cases need medical care. Teach and practice them with a trained instructor, and use the Guide to Safe Scouting and current first aid guidance.",
+      "activity": [
+        "Simulation stations: use a trained leader, moulage props, and role-play so Scouts practice noticing signs and responding.",
+        "Heat and cold card sort: match signs and symptoms to the condition, then to the right response."
+      ],
+      "check": [
+        "Does the Scout demonstrate first aid for each condition listed in Second Class 6a?",
+        "Does the Scout recognize when a case needs emergency help?"
+      ]
+    },
+    {
+      "id": "hurry",
+      "title": "\"Hurry\" cases",
+      "reqs": ["SC-6b"],
+      "teach": [
+        "\"Hurry\" cases are life-threatening: stopped breathing, stroke, severe bleeding, and ingested poisoning.",
+        "Check the scene, check the person, call for help (911), and start care. Keep your steps simple and in order.",
+        "Severe bleeding: direct pressure. Poisoning: call poison control and follow their direction.",
+        "Learn rescue breathing and the signs of stroke from a trained instructor."
+      ],
+      "safety": "These skills need hands-on training from a qualified instructor. Don't rely on slides alone.",
+      "activity": [
+        "Timed scenario drills with a trained instructor: each Scout practices checking the scene, calling for help, and starting care.",
+        "\"What would you say to 911?\" practice call with a partner."
+      ],
+      "check": [
+        "Does the Scout show what to do for stopped breathing, stroke, severe bleeding, and ingested poisoning?",
+        "Does the Scout act in a sensible order and call for help early?"
+      ]
+    },
+    {
+      "id": "emergency",
+      "title": "Emergencies at home and in the backcountry",
+      "reqs": ["SC-6d", "SC-6e"],
+      "teach": [
+        "An emergency is a situation where life, health, or safety is at risk and fast outside help is needed.",
+        "Know what to tell a responder: who you are, exactly where you are, what happened, how many people are hurt, and what you have done so far. Stay on the line.",
+        "In the backcountry, plan for delays: know the nearest road and the route out, and carry a way to call for help, a whistle, and a light.",
+        "At a vehicle accident: stay out of traffic, make the scene safe if you can, call 911, and give the responder clear information. Do not put yourself in danger."
+      ],
+      "activity": [
+        "Role-play calls: one Scout is the dispatcher, one is the caller. Swap and critique what was said.",
+        "Map a trip: mark the nearest help and the best location to meet responders."
+      ],
+      "check": [
+        "Can the Scout explain what to do in an emergency at home and in the backcountry, what counts as an emergency, and what information a responder needs (6d)?",
+        "Can the Scout tell how to respond at the scene of a vehicular accident (6e)?"
+      ]
+    },
+    {
+      "id": "bandages",
+      "title": "Bandages for common injuries",
+      "reqs": ["FC-7a"],
+      "teach": [
+        "A good bandage covers the injury, is snug but not tight, and does not cut off circulation. Check fingers or toes for color, warmth, and feeling.",
+        "Sprained ankle: support and immobilize with a wrap or cravat. Head, upper arm, and collarbone injuries each use triangular bandages or slings in different ways.",
+        "Use clean materials. Practice with a partner and keep the injured person comfortable."
+      ],
+      "activity": [
+        "Bandage stations with triangular bandages and roller gauze: partners take turns being the \"patient.\"",
+        "Speed-and-quality challenge: who can make the neatest sling that still passes a circulation check?"
+      ],
+      "check": [
+        "Does the Scout demonstrate bandages for a sprained ankle, and for injuries on the head, the upper arm, and the collarbone?",
+        "Does the Scout check circulation after bandaging?"
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "Moving an injured person",
+      "reqs": ["FC-7b"],
+      "teach": [
+        "Move a person only when needed for safety (for example smoke or fire). If there is a spine injury risk, do not move them unless danger forces it.",
+        "Smoke-filled room: stay low, where the air is better, and use a drag or carry that keeps the person's head low.",
+        "Sprained ankle: you can use a two-person carry or support walk for at least 25 yards. Communicate clearly and go at the pace of the person being helped.",
+        "Do each carry by yourself and with a partner, as the requirement says."
+      ],
+      "safety": "Practice with a trained instructor, on a clear, safe surface, with a light and willing partner. Never practice real smoke or fire.",
+      "activity": [
+        "Practice drags and carries on a clear surface with partners of similar size.",
+        "25-yard carry course marked with cones; discuss what made each carry comfortable or hard."
+      ],
+      "check": [
+        "Does the Scout show how to transport a person from a smoke-filled room, by themselves and with a partner?",
+        "Does the Scout transport a person with a sprained ankle for at least 25 yards, by themselves and with a partner?"
+      ]
+    },
+    {
+      "id": "heart",
+      "title": "Heart attack signals and CPR",
+      "reqs": ["FC-7c"],
+      "teach": [
+        "Learn the five most common signals of a heart attack and what to do: call 911 first.",
+        "Know the steps in cardiopulmonary resuscitation (CPR), including checking for response, calling for help, compressions, and when to use an AED.",
+        "CPR must be taught hands-on by a certified instructor. Many councils, camps, and community groups offer courses.",
+        "The requirement is to tell the five signals and explain the CPR steps."
+      ],
+      "safety": "Slides do not replace a certified CPR course. Get hands-on practice with a qualified instructor.",
+      "activity": [
+        "Flashcard game: Scouts put the signals and steps in order.",
+        "Invite a certified instructor to teach and practice CPR with manikins."
+      ],
+      "check": [
+        "Can the Scout tell the five most common signals of a heart attack?",
+        "Can the Scout explain the steps (procedures) in CPR?"
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Home emergencies, utilities, and emergency water",
+      "reqs": ["FC-7d", "FC-7e", "FC-7f"],
+      "teach": [
+        "Know your utilities: where the main water shutoff, electrical panel, and gas shutoff (if any) are, in your home or meeting place. Ask an adult before touching any of them.",
+        "Hazards include gas leaks, electrical shock and fires, and flooding. Know how to respond: leave, call, and shut off only what you were taught to shut off.",
+        "An emergency action plan covers fire, storm, power outage, and water outage: exits, meeting spot, contact numbers, supplies, and roles.",
+        "In an emergency, drinking water can be made safer by methods you learn from reliable sources, such as boiling or approved treatment."
+      ],
+      "activity": [
+        "Home safety walk-through: each Scout makes a floor-plan sketch with exits and shutoff locations.",
+        "Write and practice a family plan, then run a quick drill."
+      ],
+      "check": [
+        "Can the Scout tell what utility services exist in the home or meeting place, describe the hazards, and tell how to respond (7d)?",
+        "Is there an emergency action plan for the home that covers fire, storm, power outage, and water outage (7e)?",
+        "Can the Scout explain how to obtain potable water in an emergency (7f)?"
+      ]
+    },
+    {
+      "id": "personal-safety",
+      "title": "Personal safety awareness",
+      "reqs": ["SC-9a", "SC-9b"],
+      "teach": [
+        "The three R's of personal safety and protection are Recognize, Resist, and Report.",
+        "Recognize situations that place someone at risk. Resist unwanted and inappropriate attention. Report to a parent, guardian, or other trusted adult. You will never be blamed for what someone else does.",
+        "Bullying is repeated, unwelcome behavior meant to hurt someone, in person or online. If you are bullied, or see it, speak up safely, stay with others, and tell a trusted adult.",
+        "Scouting has strong youth protection rules, including no one-on-one contact between adults and youth."
+      ],
+      "safety": "Some Scouts may have personal experiences with these topics. Keep discussion respectful and give anyone the option to talk to a trusted adult privately. Follow the Youth Protection guidance in the Guide to Safe Scouting.",
+      "activity": [
+        "Scenario discussion: read short everyday situations and sort them into \"okay\" and \"not okay,\" then talk through what to do.",
+        "Role-play how to say no, walk away, and tell a trusted adult."
+      ],
+      "check": [
+        "Can the Scout explain the three R's of personal safety and protection?",
+        "Can the Scout describe bullying and tell the appropriate response to someone bullying them or another person?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" },
+    { "title": "Youth Protection and Adult Leadership (Guide to Safe Scouting)", "url": "https://www.scouting.org/health-and-safety/gss/gss01/" }
+  ]
+}

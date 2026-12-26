@@ -1,0 +1,164 @@
+{
+  "slug": "navigation-hiking",
+  "category": "navigation",
+  "title": "Navigation & Hiking",
+  "tagline": "Buddy system, safe hiking, being lost, map and compass, orienteering, and GPS.",
+  "lessons": [
+    {
+      "id": "buddy",
+      "title": "The buddy system",
+      "reqs": ["TF-5a"],
+      "teach": [
+        "A buddy is someone who knows where you are, watches out for you, and is watched out for by you. Use it on outings and in everyday life.",
+        "Stay within sight or calling distance, check in often, and never go off alone, even to the latrine or the water source.",
+        "Buddies share the load: one carries the map, one carries water, and both watch the weather and each other's health.",
+        "It also protects your personal safety where you live: tell your buddy, tell a parent, and stay in groups."
+      ],
+      "activity": [
+        "Buddy check game: leader calls \"Buddies!\" at random and teams must pair up and report in under ten seconds.",
+        "Discuss: when might you need a buddy at home, at school, or online?"
+      ],
+      "check": [
+        "Can the Scout explain why the buddy system matters on outings and where they live?",
+        "Did the Scout use the buddy system on a troop or patrol outing?"
+      ]
+    },
+    {
+      "id": "lost",
+      "title": "What to do if you are lost",
+      "reqs": ["TF-5b"],
+      "teach": [
+        "S.T.O.P.: Stop, Think, Observe, Plan. Panic is the biggest danger.",
+        "Stay where you are in most cases. Make yourself easy to find: a whistle (three blasts is a common signal), bright clothing, and a visible spot.",
+        "Stay warm, dry, and hydrated. Use what is in your pack and keep your buddy with you.",
+        "Before any hike, tell your leaders and buddy where you are going so searchers know where to look."
+      ],
+      "activity": [
+        "Whistle practice: a leader hides in a safe area and Scouts follow whistle blasts to find them.",
+        "Role-play: each Scout explains aloud what they would do after getting separated on a trail."
+      ],
+      "check": [
+        "Can the Scout describe what to do if lost on a hike or campout?",
+        "Does the Scout's answer include staying calm, staying put, and signaling for help?"
+      ]
+    },
+    {
+      "id": "safe-hiking",
+      "title": "Safe and responsible hiking",
+      "reqs": ["TF-5c", "TF-5d"],
+      "teach": [
+        "On roads: walk facing traffic where there is no sidewalk, in single file, and wear bright or reflective clothing at night.",
+        "Cross-country: stay with your group, keep a steady pace, watch footing, and use a leader at the front and an adult or older Scout at the back.",
+        "At night: use lights, stay together, and slow down. Be careful with unfamiliar ground.",
+        "Hike on trails and other durable surfaces (rock, gravel, packed soil, dry grass) to protect plants and soil; avoid creating shortcuts."
+      ],
+      "safety": "Follow the Guide to Safe Scouting's guidance for hiking, and make sure a leader approves the route.",
+      "activity": [
+        "Trail talk: on a short hike, stop at several spots and have Scouts point out durable surfaces versus fragile ones.",
+        "Safety quiz at the trailhead: each Scout gives one rule for hiking on the road and one for cross-country."
+      ],
+      "check": [
+        "Can the Scout explain safe and responsible hiking rules for highway and cross-country travel, in day and at night (5c)?",
+        "Can the Scout explain why it matters to hike on trails or durable surfaces and give examples seen on an outing (5d)?"
+      ]
+    },
+    {
+      "id": "map-compass",
+      "title": "Map and compass basics",
+      "reqs": ["SC-3a"],
+      "teach": [
+        "A compass needle points to magnetic north. Hold it flat, away from metal, and turn your body until the needle lines up with the orienting arrow.",
+        "To orient a map: lay it flat, place the compass on it, and turn the map until north on the map matches north on the compass.",
+        "Map symbols tell you what is on the ground: trails, roads, water, buildings, forests, and contour lines. Learn the legend.",
+        "Contour lines show elevation: close lines mean steep, wide lines mean gentle."
+      ],
+      "activity": [
+        "Symbol scavenger hunt: Scouts find real features that match symbols on a local map.",
+        "Compass course: practice setting and following bearings on a short, open field."
+      ],
+      "check": [
+        "Can the Scout demonstrate how a compass works and how to orient a map?",
+        "Can the Scout point out and tell the meaning of five map symbols?"
+      ]
+    },
+    {
+      "id": "hike",
+      "title": "Hiking with map and compass",
+      "reqs": ["SC-3b", "SC-3c"],
+      "teach": [
+        "Plan the hike with your adult leader and parent or guardian: route, distance, turnaround time, water, weather, and who is going.",
+        "Use the map and compass together on the hike: check your position at landmarks, and keep track of the next one.",
+        "Think about hazards on the route: heat, blisters, wrong turns, poor footing, wildlife, and road crossings. Decide how to prevent each.",
+        "If you use a wheelchair or crutches or have trouble getting around, the requirement allows a \"trip\" in place of a \"hike\"."
+      ],
+      "activity": [
+        "Hike planning meeting: draw the route on a map, estimate time, and list hazards and prevention steps.",
+        "On the hike, take turns being navigator and have the patrol check positions at each landmark."
+      ],
+      "check": [
+        "Did the Scout take a 5-mile hike (or 10 miles by bike) using a compass and map together, approved by an adult leader and a parent or guardian?",
+        "Can the Scout describe hazards or injuries on the hike and how to help prevent them?"
+      ]
+    },
+    {
+      "id": "no-compass",
+      "title": "Finding directions without a compass",
+      "reqs": ["SC-3d"],
+      "teach": [
+        "Day: use a stick and shadow. Mark the shadow tip, wait 15 minutes, mark it again; the line between the marks runs roughly west to east. A watch can help too, with the right method.",
+        "Night: find the North Star using the Big Dipper's pointer stars, or use the Southern Cross if you are in the southern hemisphere.",
+        "Other clues (moss, wind, sun position) are unreliable on their own; use them only to double-check.",
+        "Practice at home first. It builds confidence for when you need it."
+      ],
+      "activity": [
+        "Shadow-stick challenge: mark the shadows during a meeting or a morning at camp and compare with a compass.",
+        "Star night: with a leader or a star app at a safe site, find the North Star."
+      ],
+      "check": [
+        "Can the Scout find directions during the day without a compass or electronic device?",
+        "Can the Scout find directions at night without a compass or electronic device?"
+      ]
+    },
+    {
+      "id": "orienteering",
+      "title": "Orienteering and measuring",
+      "reqs": ["FC-4a"],
+      "teach": [
+        "An orienteering course is a series of control points found by map and compass. Take bearings, count paces, and move from point to point.",
+        "The course must cover at least one mile and include measuring the height or width of designated items, such as a tree, tower, canyon, or ditch.",
+        "Learn a method for estimating height and width (for example the stick method or similar-triangles methods), and practice it before the course.",
+        "Work as a team with a navigator, a pace counter, and a recorder."
+      ],
+      "activity": [
+        "Set up a mini course in a park or camp with marked control points and measuring tasks.",
+        "Pace-count calibration: measure a known distance and count steps to find each Scout's pace."
+      ],
+      "check": [
+        "Did the Scout complete an orienteering course of at least one mile using a map and compass?",
+        "Did the Scout measure the height and/or width of designated items on the course?"
+      ]
+    },
+    {
+      "id": "gps",
+      "title": "Using GPS",
+      "reqs": ["FC-4b"],
+      "teach": [
+        "A GPS unit or phone app uses satellites to show your location. Know how to find your current location, set a destination, and follow a route.",
+        "Electronics can fail: batteries die, signals drop, and screens break. Carry a map and compass as a backup.",
+        "Choose a destination, review the route, and follow it to arrive. Check against landmarks, not just the screen.",
+        "Respect privacy and safety when sharing locations."
+      ],
+      "activity": [
+        "Geo-hunt: give each patrol coordinates for a destination; they use GPS to find it and report back.",
+        "Compare the GPS route to the same route on a paper map."
+      ],
+      "check": [
+        "Can the Scout use a handheld GPS, a GPS app, or other electronic navigation system to find a current location, a destination, and the route to take?",
+        "Did the Scout follow the route to arrive at the destination?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" }
+  ]
+}

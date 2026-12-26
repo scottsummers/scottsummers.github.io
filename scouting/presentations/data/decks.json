@@ -1,0 +1,74 @@
+{
+ "decks": [
+  {
+   "slug": "camping-outdoor-ethics",
+   "category": "camping",
+   "title": "Camping & Outdoor Ethics",
+   "tagline": "Packing, camping nights, campsites, and caring for the outdoors.",
+   "file": "decks/camping-outdoor-ethics.json"
+  },
+  {
+   "slug": "cooking-fire-stoves",
+   "category": "cooking",
+   "title": "Cooking, Fire & Stoves",
+   "tagline": "Camp meals, cleanup, fires, stoves, menus, and food safety.",
+   "file": "decks/cooking-fire-stoves.json"
+  },
+  {
+   "slug": "tools-knots-lashings",
+   "category": "tools",
+   "title": "Tools, Knots & Lashings",
+   "tagline": "Knots, hitches, lashings, and safe use of the knife, saw, and ax.",
+   "file": "decks/tools-knots-lashings.json"
+  },
+  {
+   "slug": "first-aid-safety",
+   "category": "first-aid",
+   "title": "First Aid, Safety & Emergency Preparedness",
+   "tagline": "First aid, emergencies, personal safety awareness, and being ready at home and on the trail.",
+   "file": "decks/first-aid-safety.json"
+  },
+  {
+   "slug": "navigation-hiking",
+   "category": "navigation",
+   "title": "Navigation & Hiking",
+   "tagline": "Buddy system, safe hiking, being lost, map and compass, orienteering, and GPS.",
+   "file": "decks/navigation-hiking.json"
+  },
+  {
+   "slug": "nature-weather",
+   "category": "nature",
+   "title": "Nature & Weather",
+   "tagline": "Wild animals, native plants, and weather you can plan for.",
+   "file": "decks/nature-weather.json"
+  },
+  {
+   "slug": "aquatics-swimming",
+   "category": "aquatics",
+   "title": "Aquatics & Swimming",
+   "tagline": "Safe swimming, swim tests, rescues from shore, and safe time afloat.",
+   "file": "decks/aquatics-swimming.json"
+  },
+  {
+   "slug": "citizenship-service",
+   "category": "citizenship",
+   "title": "Citizenship & Service",
+   "tagline": "The flag, service projects, earning and saving, citizen rights, and caring for the community.",
+   "file": "decks/citizenship-service.json"
+  },
+  {
+   "slug": "fitness",
+   "category": "fitness",
+   "title": "Fitness",
+   "tagline": "Testing, improving, and keeping up a healthy, active life.",
+   "file": "decks/fitness.json"
+  },
+  {
+   "slug": "scout-spirit-leadership",
+   "category": "spirit",
+   "title": "Scout Spirit, Leadership & Advancement",
+   "tagline": "Teaching EDGE, living the Oath and Law, inviting others, and the Scoutmaster conference and board of review.",
+   "file": "decks/scout-spirit-leadership.json"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "nature-weather",
+  "category": "nature",
+  "title": "Nature & Weather",
+  "tagline": "Wild animals, native plants, and weather you can plan for.",
+  "lessons": [
+    {
+      "id": "animals",
+      "title": "Wild animals and their signs",
+      "reqs": ["SC-4"],
+      "teach": [
+        "Go for evidence as well as sightings: tracks, scat, nests, feathers, burrows, chewed plants, and calls count if photographed or recorded.",
+        "Use a field guide or an app for your region. Ten kinds of wild animals from birds, mammals, reptiles, fish, or mollusks, found in your local area or camp.",
+        "Keep your distance; never feed or chase animals. Watch quietly and use binoculars when you can.",
+        "Record what you find: the animal, the evidence, the date, and the place."
+      ],
+      "safety": "Never touch wild animals or their droppings, and keep a safe distance.",
+      "activity": [
+        "Track plaster or track-sketch hike: find and sketch or photograph signs, then identify them back at camp.",
+        "Wildlife bingo: a card of animals and signs to spot during a hike or campout."
+      ],
+      "check": [
+        "Did the Scout identify or show evidence of at least 10 kinds of wild animals found in the local area or camping location?",
+        "Is the evidence tracks, signs, or photographs the Scout took?"
+      ]
+    },
+    {
+      "id": "plants",
+      "title": "Native plants",
+      "reqs": ["FC-5a"],
+      "teach": [
+        "Native plants grow naturally in your region without people planting them. They support local wildlife.",
+        "Identify ten kinds using leaves, bark, fruit, flowers, and where they grow. Fallen leaves or fruit, a collection, or your own photographs can serve as evidence.",
+        "Collect only what has already fallen and where it is allowed. Leave living plants where they are.",
+        "Bring a local plant guide and note down the features that helped you identify each one."
+      ],
+      "safety": "Don't eat any plant you can't identify with certainty. Watch out for hazardous plants such as poison ivy.",
+      "activity": [
+        "Leaf rubbing or photo collection from a short hike, labeled with names.",
+        "Plant ID relay: teams race to match a plant sample or photo to a guide entry."
+      ],
+      "check": [
+        "Did the Scout identify or show evidence of at least 10 kinds of native plants found in the local area or campsite location?",
+        "Is the evidence fallen leaves or fruit found in the field, a collection, or photographs the Scout took?"
+      ]
+    },
+    {
+      "id": "weather",
+      "title": "Weather forecasts, warning signs, and extreme weather",
+      "reqs": ["FC-5b", "FC-5c", "FC-5d"],
+      "teach": [
+        "Two ways to get a forecast: a national weather service website or app, and local TV, radio, or NOAA weather radio. Check before and during an outing.",
+        "Forecasts help you pack, choose activities and routes, decide on shelter, and know when to change plans.",
+        "Natural warning signs: darkening and building clouds, a sudden wind shift, a drop in temperature, a rapid pressure change, or distant thunder. Know the hazards that may follow (lightning, flash floods, high wind) and what to do.",
+        "Know your area's extreme weather (for example heat, storms, flooding, hurricanes, or winter storms) and plan ahead: check risk, make alternates, prepare, and respond."
+      ],
+      "safety": "Follow the Guide to Safe Scouting's weather guidance, and err on the side of caution. Leaders make the call to postpone or move indoors.",
+      "activity": [
+        "Forecast reading: compare two forecast sources for the same weekend and choose gear and a backup plan.",
+        "Weather-hazard scenario cards: patrol decides the response (shelter, move, cancel) and explains why."
+      ],
+      "check": [
+        "Can the Scout identify two ways to get a weather forecast and explain why forecasts matter (5b)?",
+        "Can the Scout describe three natural indicators of hazardous weather, what could result, and appropriate actions (5c)?",
+        "Can the Scout describe extreme weather for the local area and how to assess risk, plan alternatives, prepare, and respond (5d)?"
+      ]
+    }
+  ],
+  "resources": [
+    { "title": "National Weather Service", "url": "https://www.weather.gov/" },
+    { "title": "Guide to Safe Scouting (Scouting America)", "url": "https://www.scouting.org/health-and-safety/gss/" }
+  ]
+}

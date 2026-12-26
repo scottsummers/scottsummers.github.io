@@ -1,0 +1,1022 @@
+[
+ {
+  "rank": "Tenderfoot",
+  "number": "1a",
+  "key": "TF-1a",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Packing and presenting your gear",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "1b",
+  "key": "TF-1b",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Nights on patrol and troop campouts",
+  "slide": 6,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "1c",
+  "key": "TF-1c",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Outdoor Code and Leave No Trace",
+  "slide": 14,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "2a",
+  "key": "TF-2a",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Sharing meals and cleanup as a patrol",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "2b",
+  "key": "TF-2b",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Sharing meals and cleanup as a patrol",
+  "slide": 4,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "2c",
+  "key": "TF-2c",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Sharing meals and cleanup as a patrol",
+  "slide": 5,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "3a",
+  "key": "TF-3a",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Square knot, two half-hitches, and taut-line hitch",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "3b",
+  "key": "TF-3b",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Square knot, two half-hitches, and taut-line hitch",
+  "slide": 4,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "3c",
+  "key": "TF-3c",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Square knot, two half-hitches, and taut-line hitch",
+  "slide": 5,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "3d",
+  "key": "TF-3d",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Care, sharpening, and use of the knife, saw, and ax",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "4a",
+  "key": "TF-4a",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "First aid for common injuries",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "4b",
+  "key": "TF-4b",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Poisonous and hazardous plants",
+  "slide": 6,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "4c",
+  "key": "TF-4c",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Preventing injuries and illness outdoors",
+  "slide": 9,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "4d",
+  "key": "TF-4d",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Your personal first-aid kit",
+  "slide": 13,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "5a",
+  "key": "TF-5a",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "The buddy system",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "5b",
+  "key": "TF-5b",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "What to do if you are lost",
+  "slide": 6,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "5c",
+  "key": "TF-5c",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Safe and responsible hiking",
+  "slide": 9,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "5d",
+  "key": "TF-5d",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Safe and responsible hiking",
+  "slide": 10,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "6a",
+  "key": "TF-6a",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Fitness tests and a plan to improve",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "6b",
+  "key": "TF-6b",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Fitness tests and a plan to improve",
+  "slide": 4,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "6c",
+  "key": "TF-6c",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Fitness tests and a plan to improve",
+  "slide": 5,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "7a",
+  "key": "TF-7a",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "The U.S. flag",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "7b",
+  "key": "TF-7b",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Service projects",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "8",
+  "key": "TF-8",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Teaching EDGE",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "9",
+  "key": "TF-9",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scout spirit",
+  "slide": 6,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "10",
+  "key": "TF-10",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scoutmaster conference",
+  "slide": 14,
+  "verify": false
+ },
+ {
+  "rank": "Tenderfoot",
+  "number": "11",
+  "key": "TF-11",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Board of review",
+  "slide": 19,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "1a",
+  "key": "SC-1a",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Nights on patrol and troop campouts",
+  "slide": 7,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "1b",
+  "key": "SC-1b",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Outdoor Code and Leave No Trace",
+  "slide": 15,
+  "verify": true
+ },
+ {
+  "rank": "Second Class",
+  "number": "1c",
+  "key": "SC-1c",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Choosing a patrol site and where to pitch a tent",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2a",
+  "key": "SC-2a",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "When to use a fire, and when not to",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2b",
+  "key": "SC-2b",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Preparing wood and building a fire",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2c",
+  "key": "SC-2c",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Preparing wood and building a fire",
+  "slide": 12,
+  "verify": true
+ },
+ {
+  "rank": "Second Class",
+  "number": "2d",
+  "key": "SC-2d",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Lightweight and propane stoves",
+  "slide": 15,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2e",
+  "key": "SC-2e",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Cooking the meals on a campout",
+  "slide": 23,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2f",
+  "key": "SC-2f",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Sheet bend and bowline",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "2g",
+  "key": "SC-2g",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Sheet bend and bowline",
+  "slide": 12,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "3a",
+  "key": "SC-3a",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Map and compass basics",
+  "slide": 13,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "3b",
+  "key": "SC-3b",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Hiking with map and compass",
+  "slide": 16,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "3c",
+  "key": "SC-3c",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Hiking with map and compass",
+  "slide": 17,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "3d",
+  "key": "SC-3d",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Finding directions without a compass",
+  "slide": 20,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "4",
+  "key": "SC-4",
+  "deck": "Nature & Weather",
+  "deckSlug": "nature-weather",
+  "lesson": "Wild animals and their signs",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "5a",
+  "key": "SC-5a",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Safe swim precautions",
+  "slide": 3,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "5b",
+  "key": "SC-5b",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Beginner and swimmer tests",
+  "slide": 6,
+  "verify": true
+ },
+ {
+  "rank": "Second Class",
+  "number": "5c",
+  "key": "SC-5c",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Rescues from shore",
+  "slide": 10,
+  "verify": true
+ },
+ {
+  "rank": "Second Class",
+  "number": "5d",
+  "key": "SC-5d",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Rescues from shore",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "6a",
+  "key": "SC-6a",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "First aid for more serious injuries and heat or cold illness",
+  "slide": 16,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "6b",
+  "key": "SC-6b",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "\"Hurry\" cases",
+  "slide": 19,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "6c",
+  "key": "SC-6c",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Preventing injuries and illness outdoors",
+  "slide": 10,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "6d",
+  "key": "SC-6d",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Emergencies at home and in the backcountry",
+  "slide": 22,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "6e",
+  "key": "SC-6e",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Emergencies at home and in the backcountry",
+  "slide": 23,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "7a",
+  "key": "SC-7a",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Staying active",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "7b",
+  "key": "SC-7b",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Staying active",
+  "slide": 9,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "7c",
+  "key": "SC-7c",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Healthy choices: drugs, alcohol, and tobacco",
+  "slide": 14,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "8a",
+  "key": "SC-8a",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "The U.S. flag",
+  "slide": 4,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "8b",
+  "key": "SC-8b",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "The U.S. flag",
+  "slide": 5,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "8c",
+  "key": "SC-8c",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Earning, saving, and comparing prices",
+  "slide": 13,
+  "verify": true
+ },
+ {
+  "rank": "Second Class",
+  "number": "8d",
+  "key": "SC-8d",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Earning, saving, and comparing prices",
+  "slide": 14,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "8e",
+  "key": "SC-8e",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Service projects",
+  "slide": 9,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "9a",
+  "key": "SC-9a",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Personal safety awareness",
+  "slide": 40,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "9b",
+  "key": "SC-9b",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Personal safety awareness",
+  "slide": 41,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "10",
+  "key": "SC-10",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scout spirit",
+  "slide": 7,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "11",
+  "key": "SC-11",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scoutmaster conference",
+  "slide": 15,
+  "verify": false
+ },
+ {
+  "rank": "Second Class",
+  "number": "12",
+  "key": "SC-12",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Board of review",
+  "slide": 20,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "1a",
+  "key": "FC-1a",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Nights on patrol and troop campouts",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "1b",
+  "key": "FC-1b",
+  "deck": "Camping & Outdoor Ethics",
+  "deckSlug": "camping-outdoor-ethics",
+  "lesson": "Outdoor Code and Leave No Trace",
+  "slide": 16,
+  "verify": true
+ },
+ {
+  "rank": "First Class",
+  "number": "2a",
+  "key": "FC-2a",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Planning menus, budgets, and gear",
+  "slide": 18,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "2b",
+  "key": "FC-2b",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Planning menus, budgets, and gear",
+  "slide": 19,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "2c",
+  "key": "FC-2c",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Planning menus, budgets, and gear",
+  "slide": 20,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "2d",
+  "key": "FC-2d",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Food safety and camp waste",
+  "slide": 27,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "2e",
+  "key": "FC-2e",
+  "deck": "Cooking, Fire & Stoves",
+  "deckSlug": "cooking-fire-stoves",
+  "lesson": "Cooking the meals on a campout",
+  "slide": 24,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "3a",
+  "key": "FC-3a",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Lashings and camp gadgets",
+  "slide": 18,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "3b",
+  "key": "FC-3b",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Timber hitch and clove hitch",
+  "slide": 15,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "3c",
+  "key": "FC-3c",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Lashings and camp gadgets",
+  "slide": 19,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "3d",
+  "key": "FC-3d",
+  "deck": "Tools, Knots & Lashings",
+  "deckSlug": "tools-knots-lashings",
+  "lesson": "Lashings and camp gadgets",
+  "slide": 20,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "4a",
+  "key": "FC-4a",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Orienteering and measuring",
+  "slide": 23,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "4b",
+  "key": "FC-4b",
+  "deck": "Navigation & Hiking",
+  "deckSlug": "navigation-hiking",
+  "lesson": "Using GPS",
+  "slide": 26,
+  "verify": true
+ },
+ {
+  "rank": "First Class",
+  "number": "5a",
+  "key": "FC-5a",
+  "deck": "Nature & Weather",
+  "deckSlug": "nature-weather",
+  "lesson": "Native plants",
+  "slide": 6,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "5b",
+  "key": "FC-5b",
+  "deck": "Nature & Weather",
+  "deckSlug": "nature-weather",
+  "lesson": "Weather forecasts, warning signs, and extreme weather",
+  "slide": 9,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "5c",
+  "key": "FC-5c",
+  "deck": "Nature & Weather",
+  "deckSlug": "nature-weather",
+  "lesson": "Weather forecasts, warning signs, and extreme weather",
+  "slide": 10,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "5d",
+  "key": "FC-5d",
+  "deck": "Nature & Weather",
+  "deckSlug": "nature-weather",
+  "lesson": "Weather forecasts, warning signs, and extreme weather",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "6a",
+  "key": "FC-6a",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Beginner and swimmer tests",
+  "slide": 7,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "6b",
+  "key": "FC-6b",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Safe trips afloat",
+  "slide": 15,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "6c",
+  "key": "FC-6c",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Boat parts and body position",
+  "slide": 18,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "6d",
+  "key": "FC-6d",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Boat parts and body position",
+  "slide": 19,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "6e",
+  "key": "FC-6e",
+  "deck": "Aquatics & Swimming",
+  "deckSlug": "aquatics-swimming",
+  "lesson": "Rescues from shore",
+  "slide": 12,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7a",
+  "key": "FC-7a",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Bandages for common injuries",
+  "slide": 26,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7b",
+  "key": "FC-7b",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Moving an injured person",
+  "slide": 29,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7c",
+  "key": "FC-7c",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Heart attack signals and CPR",
+  "slide": 32,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7d",
+  "key": "FC-7d",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Home emergencies, utilities, and emergency water",
+  "slide": 35,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7e",
+  "key": "FC-7e",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Home emergencies, utilities, and emergency water",
+  "slide": 36,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "7f",
+  "key": "FC-7f",
+  "deck": "First Aid, Safety & Emergency Preparedness",
+  "deckSlug": "first-aid-safety",
+  "lesson": "Home emergencies, utilities, and emergency water",
+  "slide": 37,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "8a",
+  "key": "FC-8a",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Staying active",
+  "slide": 10,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "8b",
+  "key": "FC-8b",
+  "deck": "Fitness",
+  "deckSlug": "fitness",
+  "lesson": "Staying active",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "9a",
+  "key": "FC-9a",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Rights and obligations of a U.S. citizen",
+  "slide": 17,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "9b",
+  "key": "FC-9b",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Environmental issues and reducing trash",
+  "slide": 20,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "9c",
+  "key": "FC-9c",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Environmental issues and reducing trash",
+  "slide": 21,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "9d",
+  "key": "FC-9d",
+  "deck": "Citizenship & Service",
+  "deckSlug": "citizenship-service",
+  "lesson": "Service projects",
+  "slide": 10,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "10",
+  "key": "FC-10",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Inviting someone to join Scouting",
+  "slide": 11,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "11",
+  "key": "FC-11",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scout spirit",
+  "slide": 8,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "12",
+  "key": "FC-12",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Scoutmaster conference",
+  "slide": 16,
+  "verify": false
+ },
+ {
+  "rank": "First Class",
+  "number": "13",
+  "key": "FC-13",
+  "deck": "Scout Spirit, Leadership & Advancement",
+  "deckSlug": "scout-spirit-leadership",
+  "lesson": "Board of review",
+  "slide": 21,
+  "verify": false
+ }
+]
